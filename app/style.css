@@ -134,3 +134,6 @@ form .btn,form button.btn{min-height:48px}
 .fc .th img,.catc .th img{object-fit:contain;background:#1d1d1d;padding:0}
 .fc.boxc .th img{background:#1d1d1d}
 .mbox .th{background:#1d1d1d}
+
+.fc .in h3{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;line-height:1.6!important;max-height:1.6em}
+.fc .in p{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
