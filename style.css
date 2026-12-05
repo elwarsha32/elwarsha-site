@@ -95,3 +95,27 @@ input,select,textarea{background:var(--in)!important;border-color:var(--line)!im
 .fc .in{padding:10px 12px 8px}.fc .in h3{font-size:15px}
 .fc .fdl{display:flex;gap:8px;padding:0 12px 12px;margin-top:auto}
 .note{font-size:13px;color:var(--mut);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+
+/* ===== buttons: one consistent size, spacing and alignment (site-wide) ===== */
+.btn{min-height:44px;padding:11px 20px;border-radius:12px;font-size:15px;line-height:1.2;white-space:nowrap;box-sizing:border-box}
+.btn.o{border-width:1px}
+.btn.s{min-height:36px;padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:active{transform:none}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.acts{gap:10px;align-items:center;flex-wrap:wrap}
+#hcta{min-height:40px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px}
+.hero .acts{justify-content:center;gap:12px;margin-top:4px}
+.card .in .btn.s,.fdl .btn{min-height:36px}
+.fc .fdl{gap:8px;align-items:stretch}
+.fc .fdl .btn{flex:1 1 0;justify-content:center}
+.pagehead .actions{gap:10px;align-items:center}
+form .btn,form button.btn{min-height:48px}
+@media(max-width:560px){
+  .btn{min-height:46px;padding:12px 18px}
+  #hcta{min-height:38px;padding:0 14px;font-size:13px}
+  .hero .acts{flex-direction:column;align-items:stretch;max-width:340px;margin-inline:auto;gap:10px}
+  .hero .acts .btn{width:100%}
+  .acts>.btn{flex:1 1 auto;justify-content:center}
+  .fc .fdl .btn{min-height:40px}
+  .pagehead .actions .btn{flex:1 1 auto;justify-content:center}
+}

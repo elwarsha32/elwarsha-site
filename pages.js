@@ -20,7 +20,7 @@
     let C=null;
     try{C=await loadContent(B)}catch(e){}
     chrome();
-    if(C){try{basketBar()}catch(e){}}
+    if(C&&P==='designs'){try{basketBar()}catch(e){}}
     try{
       if(P==='home'&&C){
         const g=$i('newgrid');
