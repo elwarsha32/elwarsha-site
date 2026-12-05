@@ -1,1 +1,28 @@
-LyogbGl2aW5naGluZ2UuanMgLSBsaXZpbmcgaGluZ2UgKNmF2YHYtdmE2Kkg2K3ZitipKSBjdXQgcGF0dGVybi4gR2xvYmFsOiBMaXZpbmdIaW5nZQogICBCZW5kIGF4aXMgPSB2ZXJ0aWNhbC4gUmV0dXJucyBsaW5lczogW1tbeDEseTFdLFt4Mix5Ml1dLi5dIChvcGVuKSAqLwooZnVuY3Rpb24gKCkgewogIGNvbnN0IExIID0ge307CiAgLy8gdyxoOiBhcmVhLiBzbG90OiBzbG90IGxlbmd0aCBhbG9uZyBheGlzLiBsaW5rOiBzb2xpZCBnYXAgYmV0d2VlbiBzbG90cyBpbiBhIGNvbHVtbi4KICAvLyBwaXRjaFg6IGNvbHVtbiBzcGFjaW5nLiBwaXRjaFkgPSBzbG90K2xpbmsgaW1wbGllZC4gb2Zmc2V0IHJvd3MgYWx0ZXJuYXRlLgogIExILmdlbmVyYXRlID0gZnVuY3Rpb24gKG8pIHsKICAgIGNvbnN0IHcgPSBvLncsIGggPSBvLmg7CiAgICBjb25zdCBzbG90ID0gTWF0aC5tYXgoNSwgby5zbG90IHx8IDMwKTsKICAgIGNvbnN0IGxpbmsgPSBNYXRoLm1heCgxLCBvLmxpbmsgfHwgMyk7CiAgICBjb25zdCBwaXRjaFggPSBNYXRoLm1heCgyLCBvLnBpdGNoWCB8fCA2KTsKICAgIGNvbnN0IGxpbmVzID0gW107CiAgICBjb25zdCBjb2xzID0gTWF0aC5tYXgoMSwgTWF0aC5mbG9vcih3IC8gcGl0Y2hYKSk7CiAgICBjb25zdCB4U3RhcnQgPSAodyAtIChjb2xzIC0gMSkgKiBwaXRjaFgpIC8gMjsKICAgIGZvciAobGV0IGMgPSAwOyBjIDwgY29sczsgYysrKSB7CiAgICAgIGNvbnN0IHggPSB4U3RhcnQgKyBjICogcGl0Y2hYOwogICAgICBjb25zdCBvZmZzZXQgPSBjICUgMiA9PT0gMSA/IChzbG90ICsgbGluaykgLyAyIDogMDsKICAgICAgbGV0IHkgPSBvZmZzZXQ7CiAgICAgIGlmICh5ID4gMCAmJiB5ICsgc2xvdCA+IGgpIHkgPSAwOyAvLyBrZWVwIGluc2lkZQogICAgICB3aGlsZSAoeSArIHNsb3QgPD0gaCArIDFlLTkpIHsKICAgICAgICBsaW5lcy5wdXNoKFtbeCwgeV0sIFt4LCBNYXRoLm1pbih5ICsgc2xvdCwgaCldXSk7CiAgICAgICAgeSArPSBzbG90ICsgbGluazsKICAgICAgfQogICAgfQogICAgcmV0dXJuIGxpbmVzOwogIH07CiAgd2luZG93LkxpdmluZ0hpbmdlID0gTEg7Cn0pKCk7Cg==
+/* livinghinge.js - living hinge (مفصلة حية) cut pattern. Global: LivingHinge
+   Bend axis = vertical. Returns lines: [[[x1,y1],[x2,y2]]..] (open) */
+(function () {
+  const LH = {};
+  // w,h: area. slot: slot length along axis. link: solid gap between slots in a column.
+  // pitchX: column spacing. pitchY = slot+link implied. offset rows alternate.
+  LH.generate = function (o) {
+    const w = o.w, h = o.h;
+    const slot = Math.max(5, o.slot || 30);
+    const link = Math.max(1, o.link || 3);
+    const pitchX = Math.max(2, o.pitchX || 6);
+    const lines = [];
+    const cols = Math.max(1, Math.floor(w / pitchX));
+    const xStart = (w - (cols - 1) * pitchX) / 2;
+    for (let c = 0; c < cols; c++) {
+      const x = xStart + c * pitchX;
+      const offset = c % 2 === 1 ? (slot + link) / 2 : 0;
+      let y = offset;
+      if (y > 0 && y + slot > h) y = 0; // keep inside
+      while (y + slot <= h + 1e-9) {
+        lines.push([[x, y], [x, Math.min(y + slot, h)]]);
+        y += slot + link;
+      }
+    }
+    return lines;
+  };
+  window.LivingHinge = LH;
+})();

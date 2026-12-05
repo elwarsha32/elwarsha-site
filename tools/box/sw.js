@@ -1,1 +1,27 @@
-Lyogc3cuanMgLSBvZmZsaW5lIGNhY2hlICovCmNvbnN0IENBQ0hFID0gJ2xhc2VyYm94LXY1JzsKY29uc3QgQVNTRVRTID0gWwogICcuLycsICcuL2luZGV4Lmh0bWwnLCAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vY3NzL3N0eWxlLmNzcycsCiAgJy4vanMvZ2VvbWV0cnkuanMnLCAnLi9qcy9ib3hlcy5qcycsICcuL2pzL3ZpZXczZC5qcycsICcuL2pzL2ltcG9ydGVyLmpzJywgJy4vanMvdGV4dC5qcycsICcuL2pzL2V4cG9ydC5qcycsCiAgJy4vanMvbmVzdGluZy5qcycsICcuL2pzL2xpdmluZ2hpbmdlLmpzJywgJy4vanMvcHJlc2V0cy5qcycsICcuL2pzL2FwcC5qcycsCiAgJy4vdmVuZG9yL2hiLmpzJywgJy4vdmVuZG9yL2hianMuanMnLCAnLi92ZW5kb3IvaGIud2FzbScsCiAgJy4vZm9udHMvQW1pcmkudHRmJywgJy4vZm9udHMvQ2Fpcm8udHRmJywKICAnLi9pY29ucy9pY29uLTE5Mi5wbmcnLCAnLi9pY29ucy9pY29uLTUxMi5wbmcnLApdOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLCBlID0+IHsKICBlLndhaXRVbnRpbChjYWNoZXMub3BlbihDQUNIRSkudGhlbihjID0+IGMuYWRkQWxsKEFTU0VUUykpLnRoZW4oKCkgPT4gc2VsZi5za2lwV2FpdGluZygpKSk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZSA9PiB7CiAgZS53YWl0VW50aWwoY2FjaGVzLmtleXMoKS50aGVuKGtleXMgPT4gUHJvbWlzZS5hbGwoa2V5cy5maWx0ZXIoayA9PiBrICE9PSBDQUNIRSkubWFwKGsgPT4gY2FjaGVzLmRlbGV0ZShrKSkpKS50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKSk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZSA9PiB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oaGl0ID0+IGhpdCB8fCBmZXRjaChlLnJlcXVlc3QpLnRoZW4ocmVzID0+IHsKICAgICAgY29uc3QgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihjID0+IGMucHV0KGUucmVxdWVzdCwgY29weSkpLmNhdGNoKCgpID0+IHt9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pLmNhdGNoKCgpID0+IGNhY2hlcy5tYXRjaCgnLi9pbmRleC5odG1sJykpKQogICk7Cn0pOwo=
+/* sw.js - offline cache */
+const CACHE = 'laserbox-v5';
+const ASSETS = [
+  './', './index.html', './manifest.webmanifest',
+  './css/style.css',
+  './js/geometry.js', './js/boxes.js', './js/view3d.js', './js/importer.js', './js/text.js', './js/export.js',
+  './js/nesting.js', './js/livinghinge.js', './js/presets.js', './js/app.js',
+  './vendor/hb.js', './vendor/hbjs.js', './vendor/hb.wasm',
+  './fonts/Amiri.ttf', './fonts/Cairo.ttf',
+  './icons/icon-192.png', './icons/icon-512.png',
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match('./index.html')))
+  );
+});

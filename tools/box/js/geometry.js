@@ -1,1 +1,97 @@
-LyogZ2VvbWV0cnkuanMgLSBmaW5nZXItam9pbnQgZWRnZS9wYW5lbCBnZW5lcmF0aW9uLiBVbml0czogbW0uIEdsb2JhbDogQm94R2VvICovCihmdW5jdGlvbiAoKSB7CiAgY29uc3QgRyA9IHt9OwoKICAvLyBFZGdlIG9mIGxlbmd0aCBsZW4gZnJvbSAoMCwwKSB0byAobGVuLDApOyB5KyA9IG91dHdhcmQgZnJvbSB0aGUgcGFuZWwuCiAgLy8gdHlwZTogJ21hbGUnICh0YWJzIG91dCkgfCAnZmVtYWxlJyAobm90Y2hlcyBpbikgfCAnZmxhdCcuCiAgLy8gTWFsZSB0YWJzIGFyZSBkcmF3biBrZXJmIHdpZGVyLCBmZW1hbGUgbm90Y2hlcyBrZXJmIG5hcnJvd2VyLCBzbyB0aGUKICAvLyBsYXNlcidzIGJlYW0gd2lkdGggYnJpbmdzIGJvdGggYmFjayB0byBub21pbmFsIChzbnVnIGZpdCkuCiAgLy8gbWFudWFsIGZpbmdlci1qb2ludCBvdmVycmlkZSAoMCA9IGF1dG8pLiBTZXQgYmVmb3JlIGJ1aWxkaW5nLgogIEcudGFiID0geyB3OiAwLCBuOiAwIH07CiAgRy5zZXRUYWIgPSBmdW5jdGlvbiAodywgbikgeyBHLnRhYi53ID0gK3cgfHwgMDsgRy50YWIubiA9IE1hdGgucm91bmQoK24pIHx8IDA7IH07CgogIEcuZWRnZSA9IGZ1bmN0aW9uIChsZW4sIHR5cGUsIHQsIGtlcmYsIHRhcmdldFRhYiwgY291bnQpIHsKICAgIGlmICh0eXBlID09PSAnZmxhdCcpIHJldHVybiBbWzAsIDBdLCBbbGVuLCAwXV07CiAgICBjb25zdCB0YXJnZXQgPSB0YXJnZXRUYWIgfHwgRy50YWIudyB8fCBNYXRoLm1heCgzICogdCwgNik7CiAgICBsZXQgbjsKICAgIGNvbnN0IHdhbnQgPSBjb3VudCB8fCBHLnRhYi5uOwogICAgaWYgKHdhbnQgPiAwKSB7CiAgICAgIG4gPSBNYXRoLm1heCgxLCBNYXRoLnJvdW5kKHdhbnQpKTsKICAgIH0gZWxzZSB7CiAgICAgIG4gPSBNYXRoLm1heCgxLCBNYXRoLnJvdW5kKGxlbiAvIHRhcmdldCkpOwogICAgICBpZiAobiAlIDIgPT09IDApIG4gKz0gMTsgLy8gb2RkOiBib3RoIGVuZCBkaXZpc2lvbnMgbWF0Y2gKICAgIH0KICAgIGNvbnN0IGQgPSBsZW4gLyBuLCBrID0gKGtlcmYgfHwgMCkgLyAyOwogICAgY29uc3QgcHRzID0gW1swLCAwXV07CiAgICBmb3IgKGxldCBpID0gMDsgaSA8IG47IGkrKykgewogICAgICBjb25zdCB4MCA9IGkgKiBkLCB4MSA9IChpICsgMSkgKiBkLCBldmVuID0gaSAlIDIgPT09IDA7CiAgICAgIGxldCBkZXB0aCwgYXgsIGJ4OwogICAgICBpZiAodHlwZSA9PT0gJ21hbGUnKSB7CiAgICAgICAgZGVwdGggPSBldmVuID8gdCA6IDA7CiAgICAgICAgYXggPSBldmVuID8geDAgLSBrIDogeDAgKyBrOwogICAgICAgIGJ4ID0gZXZlbiA/IHgxICsgayA6IHgxIC0gazsKICAgICAgfSBlbHNlIHsgLy8gZmVtYWxlCiAgICAgICAgZGVwdGggPSBldmVuID8gLXQgOiAwOwogICAgICAgIGF4ID0gZXZlbiA/IHgwICsgayA6IHgwIC0gazsKICAgICAgICBieCA9IGV2ZW4gPyB4MSAtIGsgOiB4MSArIGs7CiAgICAgIH0KICAgICAgaWYgKGkgPT09IDApIGF4ID0geDA7CiAgICAgIGlmIChpID09PSBuIC0gMSkgYnggPSB4MTsKICAgICAgcHRzLnB1c2goW2F4LCBkZXB0aF0sIFtieCwgZGVwdGhdKTsKICAgIH0KICAgIHB0cy5wdXNoKFtsZW4sIDBdKTsKICAgIGNvbnN0IG91dCA9IFtdOwogICAgZm9yIChjb25zdCBwIG9mIHB0cykgewogICAgICBjb25zdCBxID0gb3V0W291dC5sZW5ndGggLSAxXTsKICAgICAgaWYgKCFxIHx8IE1hdGguYWJzKHFbMF0gLSBwWzBdKSA+IDFlLTkgfHwgTWF0aC5hYnMocVsxXSAtIHBbMV0pID4gMWUtOSkgb3V0LnB1c2gocCk7CiAgICB9CiAgICByZXR1cm4gb3V0OwogIH07CgogIC8vIGRyb3AgcmVwZWF0ZWQgcG9pbnRzIChhbmQgYSByZXBlYXRlZCBjbG9zaW5nIHBvaW50KSBzbyBjdXQgZmlsZXMgc3RheSBjbGVhbgogIEcuY2xlYW4gPSBmdW5jdGlvbiAocHRzKSB7CiAgICBjb25zdCBvdXQgPSBbXTsKICAgIGZvciAoY29uc3QgcCBvZiBwdHMpIHsKICAgICAgY29uc3QgcSA9IG91dFtvdXQubGVuZ3RoIC0gMV07CiAgICAgIGlmICghcSB8fCBNYXRoLmh5cG90KHFbMF0gLSBwWzBdLCBxWzFdIC0gcFsxXSkgPiAxZS05KSBvdXQucHVzaChbcFswXSwgcFsxXV0pOwogICAgfQogICAgd2hpbGUgKG91dC5sZW5ndGggPiAxICYmIE1hdGguaHlwb3Qob3V0WzBdWzBdIC0gb3V0W291dC5sZW5ndGggLSAxXVswXSwgb3V0WzBdWzFdIC0gb3V0W291dC5sZW5ndGggLSAxXVsxXSkgPCAxZS05KSBvdXQucG9wKCk7CiAgICByZXR1cm4gb3V0OwogIH07CgogIC8vIENsb3NlZCBwYW5lbCBwb2x5Z29uLiBlZGdlcyA9IFt0b3AscmlnaHQsYm90dG9tLGxlZnRdIHR5cGVzLgogIEcucGFuZWwgPSBmdW5jdGlvbiAodywgaCwgZWRnZXMsIHQsIGtlcmYsIHRhcmdldFRhYiwgY291bnQpIHsKICAgIGNvbnN0IHNlcXMgPSBbCiAgICAgIEcuZWRnZSh3LCBlZGdlc1swXSwgdCwga2VyZiwgdGFyZ2V0VGFiLCBjb3VudCksCiAgICAgIEcuZWRnZShoLCBlZGdlc1sxXSwgdCwga2VyZiwgdGFyZ2V0VGFiLCBjb3VudCksCiAgICAgIEcuZWRnZSh3LCBlZGdlc1syXSwgdCwga2VyZiwgdGFyZ2V0VGFiLCBjb3VudCksCiAgICAgIEcuZWRnZShoLCBlZGdlc1szXSwgdCwga2VyZiwgdGFyZ2V0VGFiLCBjb3VudCksCiAgICBdOwogICAgY29uc3QgeGYgPSBbCiAgICAgIHAgPT4gW3BbMF0sIC1wWzFdXSwKICAgICAgcCA9PiBbdyArIHBbMV0sIHBbMF1dLAogICAgICBwID0+IFt3IC0gcFswXSwgaCArIHBbMV1dLAogICAgICBwID0+IFstcFsxXSwgaCAtIHBbMF1dLAogICAgXTsKICAgIGNvbnN0IHB0cyA9IFtdOwogICAgZm9yIChsZXQgZSA9IDA7IGUgPCA0OyBlKyspIHsKICAgICAgY29uc3QgcyA9IHNlcXNbZV0ubWFwKHhmW2VdKTsKICAgICAgZm9yIChsZXQgaSA9IChlID09PSAwID8gMCA6IDEpOyBpIDwgcy5sZW5ndGg7IGkrKykgcHRzLnB1c2goc1tpXSk7CiAgICB9CiAgICByZXR1cm4gRy5jbGVhbihwdHMpOwogIH07CgogIEcuYmJveCA9IGZ1bmN0aW9uIChwb2x5cykgewogICAgbGV0IHgwID0gMWUxOCwgeTAgPSAxZTE4LCB4MSA9IC0xZTE4LCB5MSA9IC0xZTE4OwogICAgZm9yIChjb25zdCBwb2x5IG9mIHBvbHlzKSBmb3IgKGNvbnN0IHAgb2YgcG9seS5wdHMpIHsKICAgICAgaWYgKHBbMF0gPCB4MCkgeDAgPSBwWzBdOyBpZiAocFsxXSA8IHkwKSB5MCA9IHBbMV07CiAgICAgIGlmIChwWzBdID4geDEpIHgxID0gcFswXTsgaWYgKHBbMV0gPiB5MSkgeTEgPSBwWzFdOwogICAgfQogICAgcmV0dXJuIHsgeDAsIHkwLCB4MSwgeTEsIHc6IHgxIC0geDAsIGg6IHkxIC0geTAgfTsKICB9OwoKICAvLyBBeGlzLWFsaWduZWQgcmVjdGFuZ2xlIHBhdGggaGVscGVyIChzbG90cywgbGl2aW5nIGhpbmdlIGN1dHMpCiAgRy5yZWN0ID0gZnVuY3Rpb24gKHgsIHksIHcsIGgpIHsgcmV0dXJuIFtbeCwgeV0sIFt4ICsgdywgeV0sIFt4ICsgdywgeSArIGhdLCBbeCwgeSArIGhdXTsgfTsKCiAgd2luZG93LkJveEdlbyA9IEc7Cn0pKCk7Cg==
+/* geometry.js - finger-joint edge/panel generation. Units: mm. Global: BoxGeo */
+(function () {
+  const G = {};
+
+  // Edge of length len from (0,0) to (len,0); y+ = outward from the panel.
+  // type: 'male' (tabs out) | 'female' (notches in) | 'flat'.
+  // Male tabs are drawn kerf wider, female notches kerf narrower, so the
+  // laser's beam width brings both back to nominal (snug fit).
+  // manual finger-joint override (0 = auto). Set before building.
+  G.tab = { w: 0, n: 0 };
+  G.setTab = function (w, n) { G.tab.w = +w || 0; G.tab.n = Math.round(+n) || 0; };
+
+  G.edge = function (len, type, t, kerf, targetTab, count) {
+    if (type === 'flat') return [[0, 0], [len, 0]];
+    const target = targetTab || G.tab.w || Math.max(3 * t, 6);
+    let n;
+    const want = count || G.tab.n;
+    if (want > 0) {
+      n = Math.max(1, Math.round(want));
+    } else {
+      n = Math.max(1, Math.round(len / target));
+      if (n % 2 === 0) n += 1; // odd: both end divisions match
+    }
+    const d = len / n, k = (kerf || 0) / 2;
+    const pts = [[0, 0]];
+    for (let i = 0; i < n; i++) {
+      const x0 = i * d, x1 = (i + 1) * d, even = i % 2 === 0;
+      let depth, ax, bx;
+      if (type === 'male') {
+        depth = even ? t : 0;
+        ax = even ? x0 - k : x0 + k;
+        bx = even ? x1 + k : x1 - k;
+      } else { // female
+        depth = even ? -t : 0;
+        ax = even ? x0 + k : x0 - k;
+        bx = even ? x1 - k : x1 + k;
+      }
+      if (i === 0) ax = x0;
+      if (i === n - 1) bx = x1;
+      pts.push([ax, depth], [bx, depth]);
+    }
+    pts.push([len, 0]);
+    const out = [];
+    for (const p of pts) {
+      const q = out[out.length - 1];
+      if (!q || Math.abs(q[0] - p[0]) > 1e-9 || Math.abs(q[1] - p[1]) > 1e-9) out.push(p);
+    }
+    return out;
+  };
+
+  // drop repeated points (and a repeated closing point) so cut files stay clean
+  G.clean = function (pts) {
+    const out = [];
+    for (const p of pts) {
+      const q = out[out.length - 1];
+      if (!q || Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-9) out.push([p[0], p[1]]);
+    }
+    while (out.length > 1 && Math.hypot(out[0][0] - out[out.length - 1][0], out[0][1] - out[out.length - 1][1]) < 1e-9) out.pop();
+    return out;
+  };
+
+  // Closed panel polygon. edges = [top,right,bottom,left] types.
+  G.panel = function (w, h, edges, t, kerf, targetTab, count) {
+    const seqs = [
+      G.edge(w, edges[0], t, kerf, targetTab, count),
+      G.edge(h, edges[1], t, kerf, targetTab, count),
+      G.edge(w, edges[2], t, kerf, targetTab, count),
+      G.edge(h, edges[3], t, kerf, targetTab, count),
+    ];
+    const xf = [
+      p => [p[0], -p[1]],
+      p => [w + p[1], p[0]],
+      p => [w - p[0], h + p[1]],
+      p => [-p[1], h - p[0]],
+    ];
+    const pts = [];
+    for (let e = 0; e < 4; e++) {
+      const s = seqs[e].map(xf[e]);
+      for (let i = (e === 0 ? 0 : 1); i < s.length; i++) pts.push(s[i]);
+    }
+    return G.clean(pts);
+  };
+
+  G.bbox = function (polys) {
+    let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+    for (const poly of polys) for (const p of poly.pts) {
+      if (p[0] < x0) x0 = p[0]; if (p[1] < y0) y0 = p[1];
+      if (p[0] > x1) x1 = p[0]; if (p[1] > y1) y1 = p[1];
+    }
+    return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+  };
+
+  // Axis-aligned rectangle path helper (slots, living hinge cuts)
+  G.rect = function (x, y, w, h) { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; };
+
+  window.BoxGeo = G;
+})();

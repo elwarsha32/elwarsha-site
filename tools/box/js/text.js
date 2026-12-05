@@ -1,1 +1,122 @@
-LyogdGV4dC5qcyAtIEFyYWJpYy9MYXRpbiB0ZXh0IC0+IHZlY3RvciBsb29wcyAobW0sIHktZG93bikuIEdsb2JhbDogVGV4dEtpdAogICBVc2VzIEhhcmZCdXp6ICh2ZW5kb3IvaGIuanMgKyBoYi53YXNtICsgaGJqcy5qcykgZm9yIHNoYXBpbmcgYW5kIGdseXBoIG91dGxpbmVzLiAqLwooZnVuY3Rpb24gKCkgewogIGNvbnN0IFQgPSB7fTsKICBsZXQgaGJQcm9taXNlID0gbnVsbDsKICBjb25zdCBmb250Q2FjaGUgPSB7fTsgLy8gbmFtZSAtPiB7Zm9udCwgZmFjZSwgYmxvYiwgdXBlbX0KCiAgZnVuY3Rpb24gYjY0VG9CdWYoYjY0KSB7CiAgICBjb25zdCBiaW4gPSBhdG9iKGI2NCk7CiAgICBjb25zdCBidWYgPSBuZXcgVWludDhBcnJheShiaW4ubGVuZ3RoKTsKICAgIGZvciAobGV0IGkgPSAwOyBpIDwgYmluLmxlbmd0aDsgaSsrKSBidWZbaV0gPSBiaW4uY2hhckNvZGVBdChpKTsKICAgIHJldHVybiBidWYuYnVmZmVyOwogIH0KICBmdW5jdGlvbiBlbWJlZGRlZChuYW1lKSB7CiAgICByZXR1cm4gKHdpbmRvdy5FTUJFRERFRF9BU1NFVFMgJiYgd2luZG93LkVNQkVEREVEX0FTU0VUU1tuYW1lXSkgPyBiNjRUb0J1Zih3aW5kb3cuRU1CRURERURfQVNTRVRTW25hbWVdKSA6IG51bGw7CiAgfQogIFQucmVhZHkgPSBmdW5jdGlvbiAobW9kdWxlQXJnKSB7CiAgICBpZiAoIWhiUHJvbWlzZSkgewogICAgICBjb25zdCBhcmcgPSBtb2R1bGVBcmcgfHwge307CiAgICAgIGNvbnN0IGVtYiA9IGVtYmVkZGVkKCd2ZW5kb3IvaGIud2FzbScpOwogICAgICBpZiAoZW1iKSBhcmcud2FzbUJpbmFyeSA9IGVtYjsKICAgICAgaGJQcm9taXNlID0gY3JlYXRlSGFyZkJ1enooYXJnKS50aGVuKGluc3QgPT4gaGJqcyhpbnN0KSk7CiAgICB9CiAgICByZXR1cm4gaGJQcm9taXNlOwogIH07CgogIFQuRk9OVFMgPSB7CiAgICBhbWlyaTogeyBsYWJlbDogJ9ij2YXZitix2YogKNmD2YTYp9iz2YrZg9mKKScsIHVybDogJ2ZvbnRzL0FtaXJpLnR0ZicgfSwKICAgIGNhaXJvOiB7IGxhYmVsOiAn2KfZhNmC2KfZh9ix2KkgKNit2K/ZitirKScsIHVybDogJ2ZvbnRzL0NhaXJvLnR0ZicgfSwKICB9OwoKICBULmdldEZvbnQgPSBhc3luYyBmdW5jdGlvbiAobmFtZSkgewogICAgY29uc3QgaGIgPSBhd2FpdCBULnJlYWR5KCk7CiAgICBpZiAoIWZvbnRDYWNoZVtuYW1lXSkgewogICAgICBjb25zdCBkZWYgPSBULkZPTlRTW25hbWVdOwogICAgICBjb25zdCBidWYgPSBlbWJlZGRlZChkZWYudXJsKSB8fCBhd2FpdCBmZXRjaChkZWYudXJsKS50aGVuKHIgPT4gci5hcnJheUJ1ZmZlcigpKTsKICAgICAgY29uc3QgYmxvYiA9IGhiLmNyZWF0ZUJsb2IoYnVmKTsKICAgICAgY29uc3QgZmFjZSA9IGhiLmNyZWF0ZUZhY2UoYmxvYiwgMCk7CiAgICAgIGNvbnN0IGZvbnQgPSBoYi5jcmVhdGVGb250KGZhY2UpOwogICAgICBjb25zdCB1cGVtID0gZmFjZS51cGVtOwogICAgICBmb250LnNldFNjYWxlKHVwZW0sIHVwZW0pOwogICAgICBmb250Q2FjaGVbbmFtZV0gPSB7IGZvbnQsIGZhY2UsIGJsb2IsIHVwZW0gfTsKICAgIH0KICAgIHJldHVybiBmb250Q2FjaGVbbmFtZV07CiAgfTsKCiAgLy8gUGFyc2UgcGF0aCBzdHJpbmcgKE0sTCxRLEMsWikgaW50byBmbGF0dGVuZWQgbG9vcHMuIEZvbnQgdW5pdHMsIHktdXAuCiAgZnVuY3Rpb24gZmxhdHRlbihkLCB0b2wpIHsKICAgIGNvbnN0IGxvb3BzID0gW107CiAgICBsZXQgY3VyID0gbnVsbCwgeCA9IDAsIHkgPSAwLCBzeCA9IDAsIHN5ID0gMDsKICAgIGNvbnN0IHRvayA9IGQubWF0Y2goL1tNTFFDWm1scWN6XXwtP1xkKlwuP1xkKyg/OmVbLStdP1xkKyk/L2cpIHx8IFtdOwogICAgbGV0IGkgPSAwLCBjbWQgPSAnJzsKICAgIGNvbnN0IG51bSA9ICgpID0+IHBhcnNlRmxvYXQodG9rW2krK10pOwogICAgY29uc3QgYWRkUHQgPSAocHgsIHB5KSA9PiB7IGlmIChjdXIpIGN1ci5wdXNoKFtweCwgcHldKTsgfTsKICAgIHdoaWxlIChpIDwgdG9rLmxlbmd0aCkgewogICAgICBpZiAoL1tNTFFDWl0vLnRlc3QodG9rW2ldKSkgeyBjbWQgPSB0b2tbaSsrXTsgfQogICAgICBpZiAoY21kID09PSAnTScpIHsgaWYgKGN1ciAmJiBjdXIubGVuZ3RoID4gMSkgbG9vcHMucHVzaChjdXIpOyBjdXIgPSBbXTsgeCA9IHN4ID0gbnVtKCk7IHkgPSBzeSA9IG51bSgpOyBhZGRQdCh4LCB5KTsgY21kID0gJ0wnOyB9CiAgICAgIGVsc2UgaWYgKGNtZCA9PT0gJ0wnKSB7IHggPSBudW0oKTsgeSA9IG51bSgpOyBhZGRQdCh4LCB5KTsgfQogICAgICBlbHNlIGlmIChjbWQgPT09ICdRJykgewogICAgICAgIGNvbnN0IGN4ID0gbnVtKCksIGN5ID0gbnVtKCksIGV4ID0gbnVtKCksIGV5ID0gbnVtKCk7CiAgICAgICAgY29uc3QgZGlzdCA9IE1hdGguaHlwb3QoZXggLSB4LCBleSAtIHkpICsgTWF0aC5oeXBvdChjeCAtIHgsIGN5IC0geSk7CiAgICAgICAgY29uc3QgbiA9IE1hdGgubWF4KDIsIE1hdGguY2VpbChkaXN0IC8gdG9sKSk7CiAgICAgICAgZm9yIChsZXQgcyA9IDE7IHMgPD0gbjsgcysrKSB7CiAgICAgICAgICBjb25zdCB1ID0gcyAvIG4sIHYgPSAxIC0gdTsKICAgICAgICAgIGFkZFB0KHYgKiB2ICogeCArIDIgKiB2ICogdSAqIGN4ICsgdSAqIHUgKiBleCwgdiAqIHYgKiB5ICsgMiAqIHYgKiB1ICogY3kgKyB1ICogdSAqIGV5KTsKICAgICAgICB9CiAgICAgICAgeCA9IGV4OyB5ID0gZXk7CiAgICAgIH0KICAgICAgZWxzZSBpZiAoY21kID09PSAnQycpIHsKICAgICAgICBjb25zdCBjMXggPSBudW0oKSwgYzF5ID0gbnVtKCksIGMyeCA9IG51bSgpLCBjMnkgPSBudW0oKSwgZXggPSBudW0oKSwgZXkgPSBudW0oKTsKICAgICAgICBjb25zdCBkaXN0ID0gTWF0aC5oeXBvdChleCAtIHgsIGV5IC0geSkgKyBNYXRoLmh5cG90KGMxeCAtIHgsIGMxeSAtIHkpICsgTWF0aC5oeXBvdChjMnggLSB4LCBjMnkgLSB5KTsKICAgICAgICBjb25zdCBuID0gTWF0aC5tYXgoMiwgTWF0aC5jZWlsKGRpc3QgLyB0b2wpKTsKICAgICAgICBmb3IgKGxldCBzID0gMTsgcyA8PSBuOyBzKyspIHsKICAgICAgICAgIGNvbnN0IHUgPSBzIC8gbiwgdiA9IDEgLSB1OwogICAgICAgICAgYWRkUHQodiAqIHYgKiB2ICogeCArIDMgKiB2ICogdiAqIHUgKiBjMXggKyAzICogdiAqIHUgKiB1ICogYzJ4ICsgdSAqIHUgKiB1ICogZXgsCiAgICAgICAgICAgICAgICB2ICogdiAqIHYgKiB5ICsgMyAqIHYgKiB2ICogdSAqIGMxeSArIDMgKiB2ICogdSAqIHUgKiBjMnkgKyB1ICogdSAqIHUgKiBleSk7CiAgICAgICAgfQogICAgICAgIHggPSBleDsgeSA9IGV5OwogICAgICB9CiAgICAgIGVsc2UgaWYgKGNtZCA9PT0gJ1onKSB7IGlmIChjdXIgJiYgY3VyLmxlbmd0aCA+IDEpIHsgbG9vcHMucHVzaChjdXIpOyB9IGN1ciA9IG51bGw7IHggPSBzeDsgeSA9IHN5OyB9CiAgICAgIGVsc2UgeyBpKys7IH0KICAgIH0KICAgIGlmIChjdXIgJiYgY3VyLmxlbmd0aCA+IDEpIGxvb3BzLnB1c2goY3VyKTsKICAgIHJldHVybiBsb29wczsKICB9CiAgVC5mbGF0dGVuID0gZmxhdHRlbjsKCiAgLy8gU2hhcGUgdGV4dCAtPiB7bG9vcHM6W1tbeCx5XS4uXS4uXSwgdywgaH0gaW4gbW0sIHktZG93biwgdG9wLWxlZnQgb3JpZ2luLgogIFQuc2hhcGUgPSBhc3luYyBmdW5jdGlvbiAodGV4dCwgZm9udE5hbWUsIHNpemVNbSkgewogICAgY29uc3QgaGIgPSBhd2FpdCBULnJlYWR5KCk7CiAgICBjb25zdCBGID0gYXdhaXQgVC5nZXRGb250KGZvbnROYW1lKTsKICAgIGNvbnN0IGJ1ZmZlciA9IGhiLmNyZWF0ZUJ1ZmZlcigpOwogICAgYnVmZmVyLmFkZFRleHQodGV4dCk7CiAgICBidWZmZXIuZ3Vlc3NTZWdtZW50UHJvcGVydGllcygpOwogICAgaGIuc2hhcGUoRi5mb250LCBidWZmZXIpOwogICAgY29uc3Qgc2hhcGVkID0gYnVmZmVyLmpzb24oRi5mb250KTsKICAgIGJ1ZmZlci5kZXN0cm95KCk7CiAgICBjb25zdCBzY2FsZSA9IHNpemVNbSAvIEYudXBlbTsKICAgIGNvbnN0IHRvbCA9IDAuMDggLyBzY2FsZTsgLy8gfjAuMDhtbSBmbGF0dGVuIHRvbGVyYW5jZQogICAgY29uc3QgbG9vcHMgPSBbXTsKICAgIGxldCBjeCA9IDAsIGN5ID0gMDsKICAgIGZvciAoY29uc3QgZyBvZiBzaGFwZWQpIHsKICAgICAgY29uc3QgZCA9IEYuZm9udC5nbHlwaFRvUGF0aChnLmcpOwogICAgICBjb25zdCBnbCA9IGZsYXR0ZW4oZCwgdG9sKTsKICAgICAgZm9yIChjb25zdCBsb29wIG9mIGdsKSB7CiAgICAgICAgbG9vcHMucHVzaChsb29wLm1hcChwID0+IFsocFswXSArIGN4ICsgZy5keCkgKiBzY2FsZSwgLShwWzFdICsgY3kgKyBnLmR5KSAqIHNjYWxlXSkpOwogICAgICB9CiAgICAgIGN4ICs9IGcuYXg7IGN5ICs9IGcuYXk7CiAgICB9CiAgICAvLyBub3JtYWxpemUgdG8gdG9wLWxlZnQKICAgIGxldCB4MCA9IDFlMTgsIHkwID0gMWUxOCwgeDEgPSAtMWUxOCwgeTEgPSAtMWUxODsKICAgIGZvciAoY29uc3QgbCBvZiBsb29wcykgZm9yIChjb25zdCBwIG9mIGwpIHsKICAgICAgaWYgKHBbMF0gPCB4MCkgeDAgPSBwWzBdOyBpZiAocFsxXSA8IHkwKSB5MCA9IHBbMV07CiAgICAgIGlmIChwWzBdID4geDEpIHgxID0gcFswXTsgaWYgKHBbMV0gPiB5MSkgeTEgPSBwWzFdOwogICAgfQogICAgaWYgKCFsb29wcy5sZW5ndGgpIHsgeDAgPSB5MCA9IHgxID0geTEgPSAwOyB9CiAgICBjb25zdCBvdXQgPSBsb29wcy5tYXAobCA9PiBsLm1hcChwID0+IFtwWzBdIC0geDAsIHBbMV0gLSB5MF0pKTsKICAgIHJldHVybiB7IGxvb3BzOiBvdXQsIHc6IHgxIC0geDAsIGg6IHkxIC0geTAgfTsKICB9OwoKICB3aW5kb3cuVGV4dEtpdCA9IFQ7Cn0pKCk7Cg==
+/* text.js - Arabic/Latin text -> vector loops (mm, y-down). Global: TextKit
+   Uses HarfBuzz (vendor/hb.js + hb.wasm + hbjs.js) for shaping and glyph outlines. */
+(function () {
+  const T = {};
+  let hbPromise = null;
+  const fontCache = {}; // name -> {font, face, blob, upem}
+
+  function b64ToBuf(b64) {
+    const bin = atob(b64);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return buf.buffer;
+  }
+  function embedded(name) {
+    return (window.EMBEDDED_ASSETS && window.EMBEDDED_ASSETS[name]) ? b64ToBuf(window.EMBEDDED_ASSETS[name]) : null;
+  }
+  T.ready = function (moduleArg) {
+    if (!hbPromise) {
+      const arg = moduleArg || {};
+      const emb = embedded('vendor/hb.wasm');
+      if (emb) arg.wasmBinary = emb;
+      hbPromise = createHarfBuzz(arg).then(inst => hbjs(inst));
+    }
+    return hbPromise;
+  };
+
+  T.FONTS = {
+    amiri: { label: 'أميري (كلاسيكي)', url: 'fonts/Amiri.ttf' },
+    cairo: { label: 'القاهرة (حديث)', url: 'fonts/Cairo.ttf' },
+  };
+
+  T.getFont = async function (name) {
+    const hb = await T.ready();
+    if (!fontCache[name]) {
+      const def = T.FONTS[name];
+      const buf = embedded(def.url) || await fetch(def.url).then(r => r.arrayBuffer());
+      const blob = hb.createBlob(buf);
+      const face = hb.createFace(blob, 0);
+      const font = hb.createFont(face);
+      const upem = face.upem;
+      font.setScale(upem, upem);
+      fontCache[name] = { font, face, blob, upem };
+    }
+    return fontCache[name];
+  };
+
+  // Parse path string (M,L,Q,C,Z) into flattened loops. Font units, y-up.
+  function flatten(d, tol) {
+    const loops = [];
+    let cur = null, x = 0, y = 0, sx = 0, sy = 0;
+    const tok = d.match(/[MLQCZmlqcz]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [];
+    let i = 0, cmd = '';
+    const num = () => parseFloat(tok[i++]);
+    const addPt = (px, py) => { if (cur) cur.push([px, py]); };
+    while (i < tok.length) {
+      if (/[MLQCZ]/.test(tok[i])) { cmd = tok[i++]; }
+      if (cmd === 'M') { if (cur && cur.length > 1) loops.push(cur); cur = []; x = sx = num(); y = sy = num(); addPt(x, y); cmd = 'L'; }
+      else if (cmd === 'L') { x = num(); y = num(); addPt(x, y); }
+      else if (cmd === 'Q') {
+        const cx = num(), cy = num(), ex = num(), ey = num();
+        const dist = Math.hypot(ex - x, ey - y) + Math.hypot(cx - x, cy - y);
+        const n = Math.max(2, Math.ceil(dist / tol));
+        for (let s = 1; s <= n; s++) {
+          const u = s / n, v = 1 - u;
+          addPt(v * v * x + 2 * v * u * cx + u * u * ex, v * v * y + 2 * v * u * cy + u * u * ey);
+        }
+        x = ex; y = ey;
+      }
+      else if (cmd === 'C') {
+        const c1x = num(), c1y = num(), c2x = num(), c2y = num(), ex = num(), ey = num();
+        const dist = Math.hypot(ex - x, ey - y) + Math.hypot(c1x - x, c1y - y) + Math.hypot(c2x - x, c2y - y);
+        const n = Math.max(2, Math.ceil(dist / tol));
+        for (let s = 1; s <= n; s++) {
+          const u = s / n, v = 1 - u;
+          addPt(v * v * v * x + 3 * v * v * u * c1x + 3 * v * u * u * c2x + u * u * u * ex,
+                v * v * v * y + 3 * v * v * u * c1y + 3 * v * u * u * c2y + u * u * u * ey);
+        }
+        x = ex; y = ey;
+      }
+      else if (cmd === 'Z') { if (cur && cur.length > 1) { loops.push(cur); } cur = null; x = sx; y = sy; }
+      else { i++; }
+    }
+    if (cur && cur.length > 1) loops.push(cur);
+    return loops;
+  }
+  T.flatten = flatten;
+
+  // Shape text -> {loops:[[[x,y]..]..], w, h} in mm, y-down, top-left origin.
+  T.shape = async function (text, fontName, sizeMm) {
+    const hb = await T.ready();
+    const F = await T.getFont(fontName);
+    const buffer = hb.createBuffer();
+    buffer.addText(text);
+    buffer.guessSegmentProperties();
+    hb.shape(F.font, buffer);
+    const shaped = buffer.json(F.font);
+    buffer.destroy();
+    const scale = sizeMm / F.upem;
+    const tol = 0.08 / scale; // ~0.08mm flatten tolerance
+    const loops = [];
+    let cx = 0, cy = 0;
+    for (const g of shaped) {
+      const d = F.font.glyphToPath(g.g);
+      const gl = flatten(d, tol);
+      for (const loop of gl) {
+        loops.push(loop.map(p => [(p[0] + cx + g.dx) * scale, -(p[1] + cy + g.dy) * scale]));
+      }
+      cx += g.ax; cy += g.ay;
+    }
+    // normalize to top-left
+    let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+    for (const l of loops) for (const p of l) {
+      if (p[0] < x0) x0 = p[0]; if (p[1] < y0) y0 = p[1];
+      if (p[0] > x1) x1 = p[0]; if (p[1] > y1) y1 = p[1];
+    }
+    if (!loops.length) { x0 = y0 = x1 = y1 = 0; }
+    const out = loops.map(l => l.map(p => [p[0] - x0, p[1] - y0]));
+    return { loops: out, w: x1 - x0, h: y1 - y0 };
+  };
+
+  window.TextKit = T;
+})();

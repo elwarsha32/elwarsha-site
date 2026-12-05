@@ -1,1 +1,79 @@
-LyogZXhwb3J0LmpzIC0gU1ZHIGFuZCBEWEYgd3JpdGVycy4gR2xvYmFsOiBFeHBvcnRLaXQKICAgaXRlbXM6IFt7bG9vcHM6IFtbW3gseV0uLl0uLl0sIGxheWVyOiAnY3V0J3wnZW5ncmF2ZSd9XSAgKG1tLCB5LWRvd24pICovCihmdW5jdGlvbiAoKSB7CiAgY29uc3QgRSA9IHt9OwogIGNvbnN0IHIzID0gdiA9PiBNYXRoLnJvdW5kKHYgKiAxMDAwKSAvIDEwMDA7CgogIEUuYmJveCA9IGZ1bmN0aW9uIChpdGVtcykgewogICAgbGV0IHgwID0gMWUxOCwgeTAgPSAxZTE4LCB4MSA9IC0xZTE4LCB5MSA9IC0xZTE4OwogICAgZm9yIChjb25zdCBpdCBvZiBpdGVtcykgZm9yIChjb25zdCBsIG9mIGl0Lmxvb3BzKSBmb3IgKGNvbnN0IHAgb2YgbCkgewogICAgICBpZiAocFswXSA8IHgwKSB4MCA9IHBbMF07IGlmIChwWzFdIDwgeTApIHkwID0gcFsxXTsKICAgICAgaWYgKHBbMF0gPiB4MSkgeDEgPSBwWzBdOyBpZiAocFsxXSA+IHkxKSB5MSA9IHBbMV07CiAgICB9CiAgICBpZiAoeDAgPiB4MSkgeyB4MCA9IHkwID0gMDsgeDEgPSB5MSA9IDE7IH0KICAgIHJldHVybiB7IHgwLCB5MCwgeDEsIHkxIH07CiAgfTsKCiAgY29uc3QgQ09MT1JTID0geyBjdXQ6ICcjZmYwMDAwJywgZW5ncmF2ZTogJyMwMDAwZmYnLCBtYXJrOiAnIzAwYWEwMCcgfTsKCiAgRS5zdmcgPSBmdW5jdGlvbiAoaXRlbXMsIG9wdHMpIHsKICAgIG9wdHMgPSBvcHRzIHx8IHt9OwogICAgY29uc3QgYiA9IEUuYmJveChpdGVtcyk7CiAgICBjb25zdCBwYWQgPSBvcHRzLnBhZCAhPSBudWxsID8gb3B0cy5wYWQgOiA1OwogICAgY29uc3QgdyA9IGIueDEgLSBiLngwICsgMiAqIHBhZCwgaCA9IGIueTEgLSBiLnkwICsgMiAqIHBhZDsKICAgIGxldCBzID0gJzw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+XG4nOwogICAgcyArPSAnPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSInICsgcjModykgKyAnbW0iIGhlaWdodD0iJyArIHIzKGgpICsgJ21tIiB2aWV3Qm94PSIwIDAgJyArIHIzKHcpICsgJyAnICsgcjMoaCkgKyAnIj5cbic7CiAgICBpZiAob3B0cy5zaGVldCkgewogICAgICBzICs9ICc8cmVjdCB4PSInICsgcjMocGFkKSArICciIHk9IicgKyByMyhwYWQpICsgJyIgd2lkdGg9IicgKyByMyhvcHRzLnNoZWV0LncpICsgJyIgaGVpZ2h0PSInICsgcjMob3B0cy5zaGVldC5oKSArICciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk5OTk5OSIgc3Ryb2tlLXdpZHRoPSIwLjIiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMiIvPlxuJzsKICAgIH0KICAgIGxldCBpZG4gPSAxOwogICAgZm9yIChjb25zdCBpdCBvZiBpdGVtcykgewogICAgICBsZXQgZCA9ICcnOwogICAgICBmb3IgKGNvbnN0IGwgb2YgaXQubG9vcHMpIHsKICAgICAgICBkICs9ICdNJyArIHIzKGxbMF1bMF0gLSBiLngwICsgcGFkKSArICcgJyArIHIzKGxbMF1bMV0gLSBiLnkwICsgcGFkKTsKICAgICAgICBmb3IgKGxldCBpID0gMTsgaSA8IGwubGVuZ3RoOyBpKyspIGQgKz0gJ0wnICsgcjMobFtpXVswXSAtIGIueDAgKyBwYWQpICsgJyAnICsgcjMobFtpXVsxXSAtIGIueTAgKyBwYWQpOwogICAgICAgIGlmICghaXQub3BlbikgZCArPSAnWic7CiAgICAgIH0KICAgICAgY29uc3QgY29sID0gQ09MT1JTW2l0LmxheWVyXSB8fCBDT0xPUlMuY3V0OwogICAgICBzICs9ICc8cGF0aCBpZD0iJyArIChpdC5pZCA/IGl0LmlkICsgJy0nICsgKGlkbisrKSA6ICdpdGVtJyArIChpZG4rKykpICsgJyIgZD0iJyArIGQgKyAnIiBmaWxsPSInICsgKGl0LmxheWVyID09PSAnZW5ncmF2ZScgPyBjb2wgOiAnbm9uZScpICsgJyIgZmlsbC1vcGFjaXR5PSIwLjI1IiBzdHJva2U9IicgKyBjb2wgKyAnIiBzdHJva2Utd2lkdGg9IjAuMSIvPlxuJzsKICAgIH0KICAgIHMgKz0gJzwvc3ZnPlxuJzsKICAgIHJldHVybiBzOwogIH07CgogIC8vIE1pbmltYWwgQXV0b0NBRCAyMDAwIERYRiwgTFdQT0xZTElORSBvbiBsYXllcnMgQ1VUIC8gRU5HUkFWRSAvIE1BUksuIFkgZmxpcHBlZCAoRFhGIHktdXApLgogIEUuZHhmID0gZnVuY3Rpb24gKGl0ZW1zKSB7CiAgICBjb25zdCBiID0gRS5iYm94KGl0ZW1zKTsKICAgIGNvbnN0IEwgPSBbXTsKICAgIGNvbnN0IHB1c2ggPSAoLi4uYSkgPT4geyBmb3IgKGNvbnN0IHYgb2YgYSkgTC5wdXNoKFN0cmluZyh2KSk7IH07CiAgICBwdXNoKDAsICdTRUNUSU9OJywgMiwgJ0hFQURFUicsIDksICckQUNBRFZFUicsIDEsICdBQzEwMTUnLCA5LCAnJElOU1VOSVRTJywgNzAsIDQsIDAsICdFTkRTRUMnKTsKICAgIHB1c2goMCwgJ1NFQ1RJT04nLCAyLCAnVEFCTEVTJywgMCwgJ1RBQkxFJywgMiwgJ0xBWUVSJywgNzAsIDMpOwogICAgcHVzaCgwLCAnTEFZRVInLCAyLCAnQ1VUJywgNzAsIDAsIDYyLCAxLCA2LCAnQ09OVElOVU9VUycpOwogICAgcHVzaCgwLCAnTEFZRVInLCAyLCAnRU5HUkFWRScsIDcwLCAwLCA2MiwgNSwgNiwgJ0NPTlRJTlVPVVMnKTsKICAgIHB1c2goMCwgJ0xBWUVSJywgMiwgJ01BUksnLCA3MCwgMCwgNjIsIDMsIDYsICdDT05USU5VT1VTJyk7CiAgICBwdXNoKDAsICdFTkRUQUInLCAwLCAnRU5EU0VDJyk7CiAgICBwdXNoKDAsICdTRUNUSU9OJywgMiwgJ0VOVElUSUVTJyk7CiAgICBjb25zdCBsYXllck5hbWUgPSB7IGN1dDogJ0NVVCcsIGVuZ3JhdmU6ICdFTkdSQVZFJywgbWFyazogJ01BUksnIH07CiAgICBmb3IgKGNvbnN0IGl0IG9mIGl0ZW1zKSB7CiAgICAgIGZvciAoY29uc3QgbCBvZiBpdC5sb29wcykgewogICAgICAgIGlmIChsLmxlbmd0aCA8IDIpIGNvbnRpbnVlOwogICAgICAgIHB1c2goMCwgJ0xXUE9MWUxJTkUnLCAxMDAsICdBY0RiRW50aXR5JywgOCwgbGF5ZXJOYW1lW2l0LmxheWVyXSB8fCAnQ1VUJywgMTAwLCAnQWNEYlBvbHlsaW5lJywgOTAsIGwubGVuZ3RoLCA3MCwgaXQub3BlbiA/IDAgOiAxKTsKICAgICAgICBmb3IgKGNvbnN0IHAgb2YgbCkgcHVzaCgxMCwgcjMocFswXSAtIGIueDApLCAyMCwgcjMoLShwWzFdIC0gYi55MCkpKTsKICAgICAgfQogICAgfQogICAgcHVzaCgwLCAnRU5EU0VDJywgMCwgJ0VPRicpOwogICAgcmV0dXJuIEwuam9pbignXG4nKSArICdcbic7CiAgfTsKCiAgRS5kb3dubG9hZCA9IGZ1bmN0aW9uIChmaWxlbmFtZSwgY29udGVudCwgbWltZSkgewogICAgY29uc3QgYmxvYiA9IG5ldyBCbG9iKFtjb250ZW50XSwgeyB0eXBlOiBtaW1lIHx8ICdhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0nIH0pOwogICAgY29uc3QgYSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2EnKTsKICAgIGEuaHJlZiA9IFVSTC5jcmVhdGVPYmplY3RVUkwoYmxvYik7CiAgICBhLmRvd25sb2FkID0gZmlsZW5hbWU7CiAgICBkb2N1bWVudC5ib2R5LmFwcGVuZENoaWxkKGEpOwogICAgYS5jbGljaygpOwogICAgc2V0VGltZW91dCgoKSA9PiB7IFVSTC5yZXZva2VPYmplY3RVUkwoYS5ocmVmKTsgYS5yZW1vdmUoKTsgfSwgNTAwKTsKICB9OwoKICB3aW5kb3cuRXhwb3J0S2l0ID0gRTsKfSkoKTsK
+/* export.js - SVG and DXF writers. Global: ExportKit
+   items: [{loops: [[[x,y]..]..], layer: 'cut'|'engrave'}]  (mm, y-down) */
+(function () {
+  const E = {};
+  const r3 = v => Math.round(v * 1000) / 1000;
+
+  E.bbox = function (items) {
+    let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+    for (const it of items) for (const l of it.loops) for (const p of l) {
+      if (p[0] < x0) x0 = p[0]; if (p[1] < y0) y0 = p[1];
+      if (p[0] > x1) x1 = p[0]; if (p[1] > y1) y1 = p[1];
+    }
+    if (x0 > x1) { x0 = y0 = 0; x1 = y1 = 1; }
+    return { x0, y0, x1, y1 };
+  };
+
+  const COLORS = { cut: '#ff0000', engrave: '#0000ff', mark: '#00aa00' };
+
+  E.svg = function (items, opts) {
+    opts = opts || {};
+    const b = E.bbox(items);
+    const pad = opts.pad != null ? opts.pad : 5;
+    const w = b.x1 - b.x0 + 2 * pad, h = b.y1 - b.y0 + 2 * pad;
+    let s = '<?xml version="1.0" encoding="UTF-8"?>\n';
+    s += '<svg xmlns="http://www.w3.org/2000/svg" width="' + r3(w) + 'mm" height="' + r3(h) + 'mm" viewBox="0 0 ' + r3(w) + ' ' + r3(h) + '">\n';
+    if (opts.sheet) {
+      s += '<rect x="' + r3(pad) + '" y="' + r3(pad) + '" width="' + r3(opts.sheet.w) + '" height="' + r3(opts.sheet.h) + '" fill="none" stroke="#999999" stroke-width="0.2" stroke-dasharray="3 2"/>\n';
+    }
+    let idn = 1;
+    for (const it of items) {
+      let d = '';
+      for (const l of it.loops) {
+        d += 'M' + r3(l[0][0] - b.x0 + pad) + ' ' + r3(l[0][1] - b.y0 + pad);
+        for (let i = 1; i < l.length; i++) d += 'L' + r3(l[i][0] - b.x0 + pad) + ' ' + r3(l[i][1] - b.y0 + pad);
+        if (!it.open) d += 'Z';
+      }
+      const col = COLORS[it.layer] || COLORS.cut;
+      s += '<path id="' + (it.id ? it.id + '-' + (idn++) : 'item' + (idn++)) + '" d="' + d + '" fill="' + (it.layer === 'engrave' ? col : 'none') + '" fill-opacity="0.25" stroke="' + col + '" stroke-width="0.1"/>\n';
+    }
+    s += '</svg>\n';
+    return s;
+  };
+
+  // Minimal AutoCAD 2000 DXF, LWPOLYLINE on layers CUT / ENGRAVE / MARK. Y flipped (DXF y-up).
+  E.dxf = function (items) {
+    const b = E.bbox(items);
+    const L = [];
+    const push = (...a) => { for (const v of a) L.push(String(v)); };
+    push(0, 'SECTION', 2, 'HEADER', 9, '$ACADVER', 1, 'AC1015', 9, '$INSUNITS', 70, 4, 0, 'ENDSEC');
+    push(0, 'SECTION', 2, 'TABLES', 0, 'TABLE', 2, 'LAYER', 70, 3);
+    push(0, 'LAYER', 2, 'CUT', 70, 0, 62, 1, 6, 'CONTINUOUS');
+    push(0, 'LAYER', 2, 'ENGRAVE', 70, 0, 62, 5, 6, 'CONTINUOUS');
+    push(0, 'LAYER', 2, 'MARK', 70, 0, 62, 3, 6, 'CONTINUOUS');
+    push(0, 'ENDTAB', 0, 'ENDSEC');
+    push(0, 'SECTION', 2, 'ENTITIES');
+    const layerName = { cut: 'CUT', engrave: 'ENGRAVE', mark: 'MARK' };
+    for (const it of items) {
+      for (const l of it.loops) {
+        if (l.length < 2) continue;
+        push(0, 'LWPOLYLINE', 100, 'AcDbEntity', 8, layerName[it.layer] || 'CUT', 100, 'AcDbPolyline', 90, l.length, 70, it.open ? 0 : 1);
+        for (const p of l) push(10, r3(p[0] - b.x0), 20, r3(-(p[1] - b.y0)));
+      }
+    }
+    push(0, 'ENDSEC', 0, 'EOF');
+    return L.join('\n') + '\n';
+  };
+
+  E.download = function (filename, content, mime) {
+    const blob = new Blob([content], { type: mime || 'application/octet-stream' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+
+  window.ExportKit = E;
+})();

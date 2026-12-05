@@ -1,1 +1,12 @@
-LyogcHJlc2V0cy5qcyAtIG5hbWVkIHByZXNldHMgaW4gbG9jYWxTdG9yYWdlLiBHbG9iYWw6IFByZXNldHMgKi8KKGZ1bmN0aW9uICgpIHsKICBjb25zdCBLRVkgPSAnbGFzZXJib3gucHJlc2V0cy52MSc7CiAgY29uc3QgUCA9IHt9OwogIGZ1bmN0aW9uIHJlYWQoKSB7IHRyeSB7IHJldHVybiBKU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKEtFWSkgfHwgJ3t9Jyk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuIHt9OyB9IH0KICBmdW5jdGlvbiB3cml0ZShkKSB7IGxvY2FsU3RvcmFnZS5zZXRJdGVtKEtFWSwgSlNPTi5zdHJpbmdpZnkoZCkpOyB9CiAgUC5saXN0ID0gKCkgPT4gT2JqZWN0LmtleXMocmVhZCgpKS5zb3J0KCk7CiAgUC5zYXZlID0gKG5hbWUsIGRhdGEpID0+IHsgY29uc3QgZCA9IHJlYWQoKTsgZFtuYW1lXSA9IHsgZGF0YSwgYXQ6IERhdGUubm93KCkgfTsgd3JpdGUoZCk7IH07CiAgUC5sb2FkID0gKG5hbWUpID0+IHsgY29uc3QgZCA9IHJlYWQoKTsgcmV0dXJuIGRbbmFtZV0gPyBkW25hbWVdLmRhdGEgOiBudWxsOyB9OwogIFAucmVtb3ZlID0gKG5hbWUpID0+IHsgY29uc3QgZCA9IHJlYWQoKTsgZGVsZXRlIGRbbmFtZV07IHdyaXRlKGQpOyB9OwogIHdpbmRvdy5QcmVzZXRzID0gUDsKfSkoKTsK
+/* presets.js - named presets in localStorage. Global: Presets */
+(function () {
+  const KEY = 'laserbox.presets.v1';
+  const P = {};
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function write(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+  P.list = () => Object.keys(read()).sort();
+  P.save = (name, data) => { const d = read(); d[name] = { data, at: Date.now() }; write(d); };
+  P.load = (name) => { const d = read(); return d[name] ? d[name].data : null; };
+  P.remove = (name) => { const d = read(); delete d[name]; write(d); };
+  window.Presets = P;
+})();

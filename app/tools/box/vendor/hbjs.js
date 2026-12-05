@@ -1,1 +1,562 @@
-ZnVuY3Rpb24gaGJqcyhNb2R1bGUpIHsKICAndXNlIHN0cmljdCc7CgogIHZhciBleHBvcnRzID0gTW9kdWxlLndhc21FeHBvcnRzOwogIHZhciB1dGY4RGVjb2RlciA9IG5ldyBUZXh0RGVjb2RlcigidXRmOCIpOwogIGxldCBhZGRGdW5jdGlvbiA9IE1vZHVsZS5hZGRGdW5jdGlvbjsKICBsZXQgcmVtb3ZlRnVuY3Rpb24gPSBNb2R1bGUucmVtb3ZlRnVuY3Rpb247CgogIHZhciBmcmVlRnVuY1B0ciA9IGFkZEZ1bmN0aW9uKGZ1bmN0aW9uIChwdHIpIHsgZXhwb3J0cy5mcmVlKHB0cik7IH0sICd2aScpOwoKICB2YXIgSEJfTUVNT1JZX01PREVfV1JJVEFCTEUgPSAyOwogIHZhciBIQl9TRVRfVkFMVUVfSU5WQUxJRCA9IC0xOwogIHZhciBIQl9CVUZGRVJfQ09OVEVOVF9UWVBFX0dMWVBIUyA9IDI7CiAgdmFyIERPTlRfU1RPUCA9IDA7CiAgdmFyIEdTVUJfUEhBU0UgPSAxOwogIHZhciBHUE9TX1BIQVNFID0gMjsKCiAgZnVuY3Rpb24gaGJfdGFnKHMpIHsKICAgIHJldHVybiAoCiAgICAgIChzLmNoYXJDb2RlQXQoMCkgJiAweEZGKSA8PCAyNCB8CiAgICAgIChzLmNoYXJDb2RlQXQoMSkgJiAweEZGKSA8PCAxNiB8CiAgICAgIChzLmNoYXJDb2RlQXQoMikgJiAweEZGKSA8PCAgOCB8CiAgICAgIChzLmNoYXJDb2RlQXQoMykgJiAweEZGKSA8PCAgMAogICAgKTsKICB9CgogIHZhciBIQl9CVUZGRVJfU0VSSUFMSVpFX0ZPUk1BVF9KU09OCT0gaGJfdGFnKCdKU09OJyk7CiAgdmFyIEhCX0JVRkZFUl9TRVJJQUxJWkVfRkxBR19OT19HTFlQSF9OQU1FUwk9IDQ7CgogIGZ1bmN0aW9uIF9oYl91bnRhZyh0YWcpIHsKICAgIHJldHVybiBbCiAgICAgIFN0cmluZy5mcm9tQ2hhckNvZGUoKHRhZyA+PiAyNCkgJiAweEZGKSwKICAgICAgU3RyaW5nLmZyb21DaGFyQ29kZSgodGFnID4+IDE2KSAmIDB4RkYpLAogICAgICBTdHJpbmcuZnJvbUNoYXJDb2RlKCh0YWcgPj4gIDgpICYgMHhGRiksCiAgICAgIFN0cmluZy5mcm9tQ2hhckNvZGUoKHRhZyA+PiAgMCkgJiAweEZGKQogICAgXS5qb2luKCcnKTsKICB9CgogIGZ1bmN0aW9uIF9idWZmZXJfZmxhZyhzKSB7CiAgICBpZiAocyA9PSAiQk9UIikgeyByZXR1cm4gMHgxOyB9CiAgICBpZiAocyA9PSAiRU9UIikgeyByZXR1cm4gMHgyOyB9CiAgICBpZiAocyA9PSAiUFJFU0VSVkVfREVGQVVMVF9JR05PUkFCTEVTIikgeyByZXR1cm4gMHg0OyB9CiAgICBpZiAocyA9PSAiUkVNT1ZFX0RFRkFVTFRfSUdOT1JBQkxFUyIpIHsgcmV0dXJuIDB4ODsgfQogICAgaWYgKHMgPT0gIkRPX05PVF9JTlNFUlRfRE9UVEVEX0NJUkNMRSIpIHsgcmV0dXJuIDB4MTA7IH0KICAgIGlmIChzID09ICJQUk9EVUNFX1VOU0FGRV9UT19DT05DQVQiKSB7IHJldHVybiAweDQwOyB9CiAgICByZXR1cm4gMHgwOwogIH0KCiAgLyoqCiAgKiBDcmVhdGUgYW4gb2JqZWN0IHJlcHJlc2VudGluZyBhIEhhcmZidXp6IGJsb2IuCiAgKiBAcGFyYW0ge3N0cmluZ30gYmxvYiBBIGJsb2Igb2YgYmluYXJ5IGRhdGEgKHVzdWFsbHkgdGhlIGNvbnRlbnRzIG9mIGEgZm9udCBmaWxlKS4KICAqKi8KICBmdW5jdGlvbiBjcmVhdGVCbG9iKGJsb2IpIHsKICAgIHZhciBibG9iUHRyID0gZXhwb3J0cy5tYWxsb2MoYmxvYi5ieXRlTGVuZ3RoKTsKICAgIE1vZHVsZS5IRUFQVTguc2V0KG5ldyBVaW50OEFycmF5KGJsb2IpLCBibG9iUHRyKTsKICAgIHZhciBwdHIgPSBleHBvcnRzLmhiX2Jsb2JfY3JlYXRlKGJsb2JQdHIsIGJsb2IuYnl0ZUxlbmd0aCwgSEJfTUVNT1JZX01PREVfV1JJVEFCTEUsIGJsb2JQdHIsIGZyZWVGdW5jUHRyKTsKICAgIHJldHVybiB7CiAgICAgIHB0cjogcHRyLAogICAgICAvKioKICAgICAgKiBGcmVlIHRoZSBvYmplY3QuCiAgICAgICovCiAgICAgIGRlc3Ryb3k6IGZ1bmN0aW9uICgpIHsgZXhwb3J0cy5oYl9ibG9iX2Rlc3Ryb3kocHRyKTsgfQogICAgfTsKICB9CgogIC8qKgogICAqIFJldHVybiB0aGUgdHlwZWQgYXJyYXkgb2YgSGFyZkJ1enogc2V0IGNvbnRlbnRzLgogICAqIEBwYXJhbSB7bnVtYmVyfSBzZXRQdHIgUG9pbnRlciBvZiBzZXQKICAgKiBAcmV0dXJucyB7VWludDMyQXJyYXl9IFR5cGVkIGFycmF5IGluc3RhbmNlCiAgICovCiAgZnVuY3Rpb24gdHlwZWRBcnJheUZyb21TZXQoc2V0UHRyKSB7CiAgICBjb25zdCBzZXRDb3VudCA9IGV4cG9ydHMuaGJfc2V0X2dldF9wb3B1bGF0aW9uKHNldFB0cik7CiAgICBjb25zdCBhcnJheVB0ciA9IGV4cG9ydHMubWFsbG9jKHNldENvdW50IDw8IDIpOwogICAgY29uc3QgYXJyYXlPZmZzZXQgPSBhcnJheVB0ciA+PiAyOwogICAgY29uc3QgYXJyYXkgPSBNb2R1bGUuSEVBUFUzMi5zdWJhcnJheShhcnJheU9mZnNldCwgYXJyYXlPZmZzZXQgKyBzZXRDb3VudCk7CiAgICBNb2R1bGUuSEVBUFUzMi5zZXQoYXJyYXksIGFycmF5T2Zmc2V0KTsKICAgIGV4cG9ydHMuaGJfc2V0X25leHRfbWFueShzZXRQdHIsIEhCX1NFVF9WQUxVRV9JTlZBTElELCBhcnJheVB0ciwgc2V0Q291bnQpOwogICAgcmV0dXJuIGFycmF5OwogIH0KCiAgLyoqCiAgKiBDcmVhdGUgYW4gb2JqZWN0IHJlcHJlc2VudGluZyBhIEhhcmZidXp6IGZhY2UuCiAgKiBAcGFyYW0ge29iamVjdH0gYmxvYiBBbiBvYmplY3QgcmV0dXJuZWQgZnJvbSBgY3JlYXRlQmxvYmAuCiAgKiBAcGFyYW0ge251bWJlcn0gaW5kZXggVGhlIGluZGV4IG9mIHRoZSBmb250IGluIHRoZSBibG9iLiAoMCBmb3IgbW9zdCBmaWxlcywKICAqICBvciBhIDAtaW5kZXhlZCBmb250IG51bWJlciBpZiB0aGUgYGJsb2JgIGNhbWUgZm9ybSBhIFRUQy9PVEMgZmlsZS4pCiAgKiovCiAgZnVuY3Rpb24gY3JlYXRlRmFjZShibG9iLCBpbmRleCkgewogICAgdmFyIHB0ciA9IGV4cG9ydHMuaGJfZmFjZV9jcmVhdGUoYmxvYi5wdHIsIGluZGV4KTsKICAgIGNvbnN0IHVwZW0gPSBleHBvcnRzLmhiX2ZhY2VfZ2V0X3VwZW0ocHRyKTsKICAgIHJldHVybiB7CiAgICAgIHB0cjogcHRyLAogICAgICB1cGVtLAogICAgICAvKioKICAgICAgICogUmV0dXJuIHRoZSBiaW5hcnkgY29udGVudHMgb2YgYW4gT3BlblR5cGUgdGFibGUuCiAgICAgICAqIEBwYXJhbSB7c3RyaW5nfSB0YWJsZSBUYWJsZSBuYW1lCiAgICAgICAqLwogICAgICByZWZlcmVuY2VfdGFibGU6IGZ1bmN0aW9uKHRhYmxlKSB7CiAgICAgICAgdmFyIGJsb2IgPSBleHBvcnRzLmhiX2ZhY2VfcmVmZXJlbmNlX3RhYmxlKHB0ciwgaGJfdGFnKHRhYmxlKSk7CiAgICAgICAgdmFyIGxlbmd0aCA9IGV4cG9ydHMuaGJfYmxvYl9nZXRfbGVuZ3RoKGJsb2IpOwogICAgICAgIGlmICghbGVuZ3RoKSB7IHJldHVybjsgfQogICAgICAgIHZhciBibG9icHRyID0gZXhwb3J0cy5oYl9ibG9iX2dldF9kYXRhKGJsb2IsIG51bGwpOwogICAgICAgIHZhciB0YWJsZV9zdHJpbmcgPSBNb2R1bGUuSEVBUFU4LnN1YmFycmF5KGJsb2JwdHIsIGJsb2JwdHIrbGVuZ3RoKTsKICAgICAgICByZXR1cm4gdGFibGVfc3RyaW5nOwogICAgICB9LAogICAgICAvKioKICAgICAgICogUmV0dXJuIHZhcmlhdGlvbiBheGlzIGluZm9zCiAgICAgICAqLwogICAgICBnZXRBeGlzSW5mb3M6IGZ1bmN0aW9uKCkgewogICAgICAgIHZhciBheGlzID0gZXhwb3J0cy5tYWxsb2MoNjQgKiAzMik7CiAgICAgICAgdmFyIGMgPSBleHBvcnRzLm1hbGxvYyg0KTsKICAgICAgICBNb2R1bGUuSEVBUFUzMltjIC8gNF0gPSA2NDsKICAgICAgICBleHBvcnRzLmhiX290X3Zhcl9nZXRfYXhpc19pbmZvcyhwdHIsIDAsIGMsIGF4aXMpOwogICAgICAgIHZhciByZXN1bHQgPSB7fTsKICAgICAgICBBcnJheS5mcm9tKHsgbGVuZ3RoOiBNb2R1bGUuSEVBUFUzMltjIC8gNF0gfSkuZm9yRWFjaChmdW5jdGlvbiAoXywgaSkgewogICAgICAgICAgcmVzdWx0W19oYl91bnRhZyhNb2R1bGUuSEVBUFUzMltheGlzIC8gNCArIGkgKiA4ICsgMV0pXSA9IHsKICAgICAgICAgICAgbWluOiBNb2R1bGUuSEVBUEYzMltheGlzIC8gNCArIGkgKiA4ICsgNF0sCiAgICAgICAgICAgIGRlZmF1bHQ6IE1vZHVsZS5IRUFQRjMyW2F4aXMgLyA0ICsgaSAqIDggKyA1XSwKICAgICAgICAgICAgbWF4OiBNb2R1bGUuSEVBUEYzMltheGlzIC8gNCArIGkgKiA4ICsgNl0KICAgICAgICAgIH07CiAgICAgICAgfSk7CiAgICAgICAgZXhwb3J0cy5mcmVlKGMpOwogICAgICAgIGV4cG9ydHMuZnJlZShheGlzKTsKICAgICAgICByZXR1cm4gcmVzdWx0OwogICAgICB9LAogICAgICAvKioKICAgICAgICogUmV0dXJuIHVuaWNvZGVzIHRoZSBmYWNlIHN1cHBvcnRzCiAgICAgICAqLwogICAgICBjb2xsZWN0VW5pY29kZXM6IGZ1bmN0aW9uKCkgewogICAgICAgIHZhciB1bmljb2RlU2V0UHRyID0gZXhwb3J0cy5oYl9zZXRfY3JlYXRlKCk7CiAgICAgICAgZXhwb3J0cy5oYl9mYWNlX2NvbGxlY3RfdW5pY29kZXMocHRyLCB1bmljb2RlU2V0UHRyKTsKICAgICAgICB2YXIgcmVzdWx0ID0gdHlwZWRBcnJheUZyb21TZXQodW5pY29kZVNldFB0cik7CiAgICAgICAgZXhwb3J0cy5oYl9zZXRfZGVzdHJveSh1bmljb2RlU2V0UHRyKTsKICAgICAgICByZXR1cm4gcmVzdWx0OwogICAgICB9LAogICAgICAvKioKICAgICAgICogRnJlZSB0aGUgb2JqZWN0LgogICAgICAgKi8KICAgICAgZGVzdHJveTogZnVuY3Rpb24gKCkgewogICAgICAgIGV4cG9ydHMuaGJfZmFjZV9kZXN0cm95KHB0cik7CiAgICAgIH0sCiAgICB9OwogIH0KCiAgdmFyIHBhdGhCdWZmZXIgPSAiIjsKCiAgdmFyIG5hbWVCdWZmZXJTaXplID0gMjU2OyAvLyBzaG91bGQgYmUgZW5vdWdoIGZvciBtb3N0IGdseXBocwogIHZhciBuYW1lQnVmZmVyID0gZXhwb3J0cy5tYWxsb2MobmFtZUJ1ZmZlclNpemUpOyAvLyBwZXJtYW5lbnRseSBhbGxvY2F0ZWQKCiAgLyoqCiAgKiBDcmVhdGUgYW4gb2JqZWN0IHJlcHJlc2VudGluZyBhIEhhcmZidXp6IGZvbnQuCiAgKiBAcGFyYW0ge29iamVjdH0gYmxvYiBBbiBvYmplY3QgcmV0dXJuZWQgZnJvbSBgY3JlYXRlRmFjZWAuCiAgKiovCiAgZnVuY3Rpb24gY3JlYXRlRm9udChmYWNlKSB7CiAgICB2YXIgcHRyID0gZXhwb3J0cy5oYl9mb250X2NyZWF0ZShmYWNlLnB0cik7CiAgICB2YXIgZHJhd0Z1bmNzUHRyID0gbnVsbDsKICAgIHZhciBtb3ZlVG9QdHIgPSBudWxsOwogICAgdmFyIGxpbmVUb1B0ciA9IG51bGw7CiAgICB2YXIgY3ViaWNUb1B0ciA9IG51bGw7CiAgICB2YXIgcXVhZFRvUHRyID0gbnVsbDsKICAgIHZhciBjbG9zZVBhdGhQdHIgPSBudWxsOwoKICAgIC8qKgogICAgKiBSZXR1cm4gYSBnbHlwaCBhcyBhbiBTVkcgcGF0aCBzdHJpbmcuCiAgICAqIEBwYXJhbSB7bnVtYmVyfSBnbHlwaElkIElEIG9mIHRoZSByZXF1ZXN0ZWQgZ2x5cGggaW4gdGhlIGZvbnQuCiAgICAqKi8KICAgIGZ1bmN0aW9uIGdseXBoVG9QYXRoKGdseXBoSWQpIHsKICAgICAgaWYgKCFkcmF3RnVuY3NQdHIpIHsKICAgICAgICB2YXIgbW92ZVRvID0gZnVuY3Rpb24gKGRmdW5jcywgZHJhd19kYXRhLCBkcmF3X3N0YXRlLCB0b194LCB0b195LCB1c2VyX2RhdGEpIHsKICAgICAgICAgIHBhdGhCdWZmZXIgKz0gYE0ke3RvX3h9LCR7dG9feX1gOwogICAgICAgIH0KICAgICAgICB2YXIgbGluZVRvID0gZnVuY3Rpb24gKGRmdW5jcywgZHJhd19kYXRhLCBkcmF3X3N0YXRlLCB0b194LCB0b195LCB1c2VyX2RhdGEpIHsKICAgICAgICAgIHBhdGhCdWZmZXIgKz0gYEwke3RvX3h9LCR7dG9feX1gOwogICAgICAgIH0KICAgICAgICB2YXIgY3ViaWNUbyA9IGZ1bmN0aW9uIChkZnVuY3MsIGRyYXdfZGF0YSwgZHJhd19zdGF0ZSwgYzFfeCwgYzFfeSwgYzJfeCwgYzJfeSwgdG9feCwgdG9feSwgdXNlcl9kYXRhKSB7CiAgICAgICAgICBwYXRoQnVmZmVyICs9IGBDJHtjMV94fSwke2MxX3l9ICR7YzJfeH0sJHtjMl95fSAke3RvX3h9LCR7dG9feX1gOwogICAgICAgIH0KICAgICAgICB2YXIgcXVhZFRvID0gZnVuY3Rpb24gKGRmdW5jcywgZHJhd19kYXRhLCBkcmF3X3N0YXRlLCBjX3gsIGNfeSwgdG9feCwgdG9feSwgdXNlcl9kYXRhKSB7CiAgICAgICAgICBwYXRoQnVmZmVyICs9IGBRJHtjX3h9LCR7Y195fSAke3RvX3h9LCR7dG9feX1gOwogICAgICAgIH0KICAgICAgICB2YXIgY2xvc2VQYXRoID0gZnVuY3Rpb24gKGRmdW5jcywgZHJhd19kYXRhLCBkcmF3X3N0YXRlLCB1c2VyX2RhdGEpIHsKICAgICAgICAgIHBhdGhCdWZmZXIgKz0gJ1onOwogICAgICAgIH0KCiAgICAgICAgbW92ZVRvUHRyID0gYWRkRnVuY3Rpb24obW92ZVRvLCAndmlpaWZmaScpOwogICAgICAgIGxpbmVUb1B0ciA9IGFkZEZ1bmN0aW9uKGxpbmVUbywgJ3ZpaWlmZmknKTsKICAgICAgICBjdWJpY1RvUHRyID0gYWRkRnVuY3Rpb24oY3ViaWNUbywgJ3ZpaWlmZmZmZmZpJyk7CiAgICAgICAgcXVhZFRvUHRyID0gYWRkRnVuY3Rpb24ocXVhZFRvLCAndmlpaWZmZmZpJyk7CiAgICAgICAgY2xvc2VQYXRoUHRyID0gYWRkRnVuY3Rpb24oY2xvc2VQYXRoLCAndmlpaWknKTsKICAgICAgICBkcmF3RnVuY3NQdHIgPSBleHBvcnRzLmhiX2RyYXdfZnVuY3NfY3JlYXRlKCk7CiAgICAgICAgZXhwb3J0cy5oYl9kcmF3X2Z1bmNzX3NldF9tb3ZlX3RvX2Z1bmMoZHJhd0Z1bmNzUHRyLCBtb3ZlVG9QdHIsIDAsIDApOwogICAgICAgIGV4cG9ydHMuaGJfZHJhd19mdW5jc19zZXRfbGluZV90b19mdW5jKGRyYXdGdW5jc1B0ciwgbGluZVRvUHRyLCAwLCAwKTsKICAgICAgICBleHBvcnRzLmhiX2RyYXdfZnVuY3Nfc2V0X2N1YmljX3RvX2Z1bmMoZHJhd0Z1bmNzUHRyLCBjdWJpY1RvUHRyLCAwLCAwKTsKICAgICAgICBleHBvcnRzLmhiX2RyYXdfZnVuY3Nfc2V0X3F1YWRyYXRpY190b19mdW5jKGRyYXdGdW5jc1B0ciwgcXVhZFRvUHRyLCAwLCAwKTsKICAgICAgICBleHBvcnRzLmhiX2RyYXdfZnVuY3Nfc2V0X2Nsb3NlX3BhdGhfZnVuYyhkcmF3RnVuY3NQdHIsIGNsb3NlUGF0aFB0ciwgMCwgMCk7CiAgICAgIH0KCiAgICAgIHBhdGhCdWZmZXIgPSAiIjsKICAgICAgZXhwb3J0cy5oYl9mb250X2RyYXdfZ2x5cGgocHRyLCBnbHlwaElkLCBkcmF3RnVuY3NQdHIsIDApOwogICAgICByZXR1cm4gcGF0aEJ1ZmZlcjsKICAgIH0KCiAgICAvKioKICAgICAqIFJldHVybiBnbHlwaCBuYW1lLgogICAgICogQHBhcmFtIHtudW1iZXJ9IGdseXBoSWQgSUQgb2YgdGhlIHJlcXVlc3RlZCBnbHlwaCBpbiB0aGUgZm9udC4KICAgICAqKi8KICAgIGZ1bmN0aW9uIGdseXBoTmFtZShnbHlwaElkKSB7CiAgICAgIGV4cG9ydHMuaGJfZm9udF9nbHlwaF90b19zdHJpbmcoCiAgICAgICAgcHRyLAogICAgICAgIGdseXBoSWQsCiAgICAgICAgbmFtZUJ1ZmZlciwKICAgICAgICBuYW1lQnVmZmVyU2l6ZQogICAgICApOwogICAgICB2YXIgYXJyYXkgPSBNb2R1bGUuSEVBUFU4LnN1YmFycmF5KG5hbWVCdWZmZXIsIG5hbWVCdWZmZXIgKyBuYW1lQnVmZmVyU2l6ZSk7CiAgICAgIHJldHVybiB1dGY4RGVjb2Rlci5kZWNvZGUoYXJyYXkuc2xpY2UoMCwgYXJyYXkuaW5kZXhPZigwKSkpOwogICAgfQoKICAgIHJldHVybiB7CiAgICAgIHB0cjogcHRyLAogICAgICBnbHlwaE5hbWU6IGdseXBoTmFtZSwKICAgICAgZ2x5cGhUb1BhdGg6IGdseXBoVG9QYXRoLAogICAgICAvKioKICAgICAgKiBSZXR1cm4gYSBnbHlwaCBhcyBhIEpTT04gcGF0aCBzdHJpbmcKICAgICAgKiBiYXNlZCBvbiBmb3JtYXQgZGVzY3JpYmVkIG9uIGh0dHBzOi8vc3Znd2cub3JnL3NwZWNzL3BhdGhzLyNJbnRlcmZhY2VTVkdQYXRoU2VnbWVudAogICAgICAqIEBwYXJhbSB7bnVtYmVyfSBnbHlwaElkIElEIG9mIHRoZSByZXF1ZXN0ZWQgZ2x5cGggaW4gdGhlIGZvbnQuCiAgICAgICoqLwogICAgICBnbHlwaFRvSnNvbjogZnVuY3Rpb24gKGdseXBoSWQpIHsKICAgICAgICB2YXIgcGF0aCA9IGdseXBoVG9QYXRoKGdseXBoSWQpOwogICAgICAgIHJldHVybiBwYXRoLnJlcGxhY2UoLyhbTUxRQ1pdKS9nLCAnfCQxICcpLnNwbGl0KCd8JykuZmlsdGVyKGZ1bmN0aW9uICh4KSB7IHJldHVybiB4Lmxlbmd0aDsgfSkubWFwKGZ1bmN0aW9uICh4KSB7CiAgICAgICAgICB2YXIgcm93ID0geC5zcGxpdCgvWyAsXS9nKTsKICAgICAgICAgIHJldHVybiB7IHR5cGU6IHJvd1swXSwgdmFsdWVzOiByb3cuc2xpY2UoMSkuZmlsdGVyKGZ1bmN0aW9uICh4KSB7IHJldHVybiB4Lmxlbmd0aDsgfSkubWFwKGZ1bmN0aW9uICh4KSB7IHJldHVybiAreDsgfSkgfTsKICAgICAgICB9KTsKICAgICAgfSwKICAgICAgLyoqCiAgICAgICogU2V0IHRoZSBmb250J3Mgc2NhbGUgZmFjdG9yLCBhZmZlY3RpbmcgdGhlIHBvc2l0aW9uIHZhbHVlcyByZXR1cm5lZCBmcm9tCiAgICAgICogc2hhcGluZy4KICAgICAgKiBAcGFyYW0ge251bWJlcn0geFNjYWxlIFVuaXRzIHRvIHNjYWxlIGluIHRoZSBYIGRpbWVuc2lvbi4KICAgICAgKiBAcGFyYW0ge251bWJlcn0geVNjYWxlIFVuaXRzIHRvIHNjYWxlIGluIHRoZSBZIGRpbWVuc2lvbi4KICAgICAgKiovCiAgICAgIHNldFNjYWxlOiBmdW5jdGlvbiAoeFNjYWxlLCB5U2NhbGUpIHsKICAgICAgICBleHBvcnRzLmhiX2ZvbnRfc2V0X3NjYWxlKHB0ciwgeFNjYWxlLCB5U2NhbGUpOwogICAgICB9LAogICAgICAvKioKICAgICAgICogU2V0IHRoZSBmb250J3MgdmFyaWF0aW9ucy4KICAgICAgICogQHBhcmFtIHtvYmplY3R9IHZhcmlhdGlvbnMgRGljdGlvbmFyeSBvZiB2YXJpYXRpb25zIHRvIHNldAogICAgICAgKiovCiAgICAgIHNldFZhcmlhdGlvbnM6IGZ1bmN0aW9uICh2YXJpYXRpb25zKSB7CiAgICAgICAgdmFyIGVudHJpZXMgPSBPYmplY3QuZW50cmllcyh2YXJpYXRpb25zKTsKICAgICAgICB2YXIgdmFycyA9IGV4cG9ydHMubWFsbG9jKDggKiBlbnRyaWVzLmxlbmd0aCk7CiAgICAgICAgZW50cmllcy5mb3JFYWNoKGZ1bmN0aW9uIChlbnRyeSwgaSkgewogICAgICAgICAgTW9kdWxlLkhFQVBVMzJbdmFycyAvIDQgKyBpICogMiArIDBdID0gaGJfdGFnKGVudHJ5WzBdKTsKICAgICAgICAgIE1vZHVsZS5IRUFQRjMyW3ZhcnMgLyA0ICsgaSAqIDIgKyAxXSA9IGVudHJ5WzFdOwogICAgICAgIH0pOwogICAgICAgIGV4cG9ydHMuaGJfZm9udF9zZXRfdmFyaWF0aW9ucyhwdHIsIHZhcnMsIGVudHJpZXMubGVuZ3RoKTsKICAgICAgICBleHBvcnRzLmZyZWUodmFycyk7CiAgICAgIH0sCiAgICAgIC8qKgogICAgICAqIEZyZWUgdGhlIG9iamVjdC4KICAgICAgKi8KICAgICAgZGVzdHJveTogZnVuY3Rpb24gKCkgewogICAgICAgIGV4cG9ydHMuaGJfZm9udF9kZXN0cm95KHB0cik7CiAgICAgICAgaWYgKGRyYXdGdW5jc1B0cikgewogICAgICAgICAgZXhwb3J0cy5oYl9kcmF3X2Z1bmNzX2Rlc3Ryb3koZHJhd0Z1bmNzUHRyKTsKICAgICAgICAgIGRyYXdGdW5jc1B0ciA9IG51bGw7CiAgICAgICAgICByZW1vdmVGdW5jdGlvbihtb3ZlVG9QdHIpOwogICAgICAgICAgcmVtb3ZlRnVuY3Rpb24obGluZVRvUHRyKTsKICAgICAgICAgIHJlbW92ZUZ1bmN0aW9uKGN1YmljVG9QdHIpOwogICAgICAgICAgcmVtb3ZlRnVuY3Rpb24ocXVhZFRvUHRyKTsKICAgICAgICAgIHJlbW92ZUZ1bmN0aW9uKGNsb3NlUGF0aFB0cik7CiAgICAgICAgfQogICAgICB9CiAgICB9OwogIH0KCiAgLyoqCiAgKiBVc2Ugd2hlbiB5b3Uga25vdyB0aGUgaW5wdXQgcmFuZ2Ugc2hvdWxkIGJlIEFTQ0lJLgogICogRmFzdGVyIHRoYW4gZW5jb2RpbmcgdG8gVVRGLTgKICAqKi8KICBmdW5jdGlvbiBjcmVhdGVBc2NpaVN0cmluZyh0ZXh0KSB7CiAgICB2YXIgcHRyID0gZXhwb3J0cy5tYWxsb2ModGV4dC5sZW5ndGggKyAxKTsKICAgIGZvciAobGV0IGkgPSAwOyBpIDwgdGV4dC5sZW5ndGg7ICsraSkgewogICAgICBjb25zdCBjaGFyID0gdGV4dC5jaGFyQ29kZUF0KGkpOwogICAgICBpZiAoY2hhciA+IDEyNykgdGhyb3cgbmV3IEVycm9yKCdFeHBlY3RlZCBBU0NJSSB0ZXh0Jyk7CiAgICAgIE1vZHVsZS5IRUFQVThbcHRyICsgaV0gPSBjaGFyOwogICAgfQogICAgTW9kdWxlLkhFQVBVOFtwdHIgKyB0ZXh0Lmxlbmd0aF0gPSAwOwogICAgcmV0dXJuIHsKICAgICAgcHRyOiBwdHIsCiAgICAgIGxlbmd0aDogdGV4dC5sZW5ndGgsCiAgICAgIGZyZWU6IGZ1bmN0aW9uICgpIHsgZXhwb3J0cy5mcmVlKHB0cik7IH0KICAgIH07CiAgfQoKICBmdW5jdGlvbiBjcmVhdGVKc1N0cmluZyh0ZXh0KSB7CiAgICBjb25zdCBwdHIgPSBleHBvcnRzLm1hbGxvYyh0ZXh0Lmxlbmd0aCAqIDIpOwogICAgY29uc3Qgd29yZHMgPSBuZXcgVWludDE2QXJyYXkoTW9kdWxlLndhc21NZW1vcnkuYnVmZmVyLCBwdHIsIHRleHQubGVuZ3RoKTsKICAgIGZvciAobGV0IGkgPSAwOyBpIDwgd29yZHMubGVuZ3RoOyArK2kpIHdvcmRzW2ldID0gdGV4dC5jaGFyQ29kZUF0KGkpOwogICAgcmV0dXJuIHsKICAgICAgcHRyOiBwdHIsCiAgICAgIGxlbmd0aDogd29yZHMubGVuZ3RoLAogICAgICBmcmVlOiBmdW5jdGlvbiAoKSB7IGV4cG9ydHMuZnJlZShwdHIpOyB9CiAgICB9OwogIH0KCiAgLyoqCiAgKiBDcmVhdGUgYW4gb2JqZWN0IHJlcHJlc2VudGluZyBhIEhhcmZidXp6IGJ1ZmZlci4KICAqKi8KICBmdW5jdGlvbiBjcmVhdGVCdWZmZXIoKSB7CiAgICB2YXIgcHRyID0gZXhwb3J0cy5oYl9idWZmZXJfY3JlYXRlKCk7CiAgICByZXR1cm4gewogICAgICBwdHI6IHB0ciwKICAgICAgLyoqCiAgICAgICogQWRkIHRleHQgdG8gdGhlIGJ1ZmZlci4KICAgICAgKiBAcGFyYW0ge3N0cmluZ30gdGV4dCBUZXh0IHRvIGJlIGFkZGVkIHRvIHRoZSBidWZmZXIuCiAgICAgICoqLwogICAgICBhZGRUZXh0OiBmdW5jdGlvbiAodGV4dCkgewogICAgICAgIGNvbnN0IHN0ciA9IGNyZWF0ZUpzU3RyaW5nKHRleHQpOwogICAgICAgIGV4cG9ydHMuaGJfYnVmZmVyX2FkZF91dGYxNihwdHIsIHN0ci5wdHIsIHN0ci5sZW5ndGgsIDAsIHN0ci5sZW5ndGgpOwogICAgICAgIHN0ci5mcmVlKCk7CiAgICAgIH0sCiAgICAgIC8qKgogICAgICAqIFNldCBidWZmZXIgc2NyaXB0LCBsYW5ndWFnZSBhbmQgZGlyZWN0aW9uLgogICAgICAqCiAgICAgICogVGhpcyBuZWVkcyB0byBiZSBkb25lIGJlZm9yZSBzaGFwaW5nLgogICAgICAqKi8KICAgICAgZ3Vlc3NTZWdtZW50UHJvcGVydGllczogZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBleHBvcnRzLmhiX2J1ZmZlcl9ndWVzc19zZWdtZW50X3Byb3BlcnRpZXMocHRyKTsKICAgICAgfSwKICAgICAgLyoqCiAgICAgICogU2V0IGJ1ZmZlciBkaXJlY3Rpb24gZXhwbGljaXRseS4KICAgICAgKiBAcGFyYW0ge3N0cmluZ30gZGlyZWN0aW9uOiBPbmUgb2YgImx0ciIsICJydGwiLCAidHRiIiBvciAiYnR0IgogICAgICAqLwogICAgICBzZXREaXJlY3Rpb246IGZ1bmN0aW9uIChkaXIpIHsKICAgICAgICBleHBvcnRzLmhiX2J1ZmZlcl9zZXRfZGlyZWN0aW9uKHB0ciwgewogICAgICAgICAgbHRyOiA0LAogICAgICAgICAgcnRsOiA1LAogICAgICAgICAgdHRiOiA2LAogICAgICAgICAgYnR0OiA3CiAgICAgICAgfVtkaXJdIHx8IDApOwogICAgICB9LAogICAgICAvKioKICAgICAgKiBTZXQgYnVmZmVyIGZsYWdzIGV4cGxpY2l0bHkuCiAgICAgICogQHBhcmFtIHtzdHJpbmdbXX0gZmxhZ3M6IEEgbGlzdCBvZiBzdHJpbmdzIHdoaWNoIG1heSBiZSBlaXRoZXI6CiAgICAgICogIkJPVCIKICAgICAgKiAiRU9UIgogICAgICAqICJQUkVTRVJWRV9ERUZBVUxUX0lHTk9SQUJMRVMiCiAgICAgICogIlJFTU9WRV9ERUZBVUxUX0lHTk9SQUJMRVMiCiAgICAgICogIkRPX05PVF9JTlNFUlRfRE9UVEVEX0NJUkNMRSIKICAgICAgKiAiUFJPRFVDRV9VTlNBRkVfVE9fQ09OQ0FUIgogICAgICAqLwogICAgICBzZXRGbGFnczogZnVuY3Rpb24gKGZsYWdzKSB7CiAgICAgICAgdmFyIGZsYWdWYWx1ZSA9IDAKICAgICAgICBmbGFncy5mb3JFYWNoKGZ1bmN0aW9uIChzKSB7CiAgICAgICAgICBmbGFnVmFsdWUgfD0gX2J1ZmZlcl9mbGFnKHMpOwogICAgICAgIH0pCgogICAgICAgIGV4cG9ydHMuaGJfYnVmZmVyX3NldF9mbGFncyhwdHIsZmxhZ1ZhbHVlKTsKICAgICAgfSwKICAgICAgLyoqCiAgICAgICogU2V0IGJ1ZmZlciBsYW5ndWFnZSBleHBsaWNpdGx5LgogICAgICAqIEBwYXJhbSB7c3RyaW5nfSBsYW5ndWFnZTogVGhlIGJ1ZmZlciBsYW5ndWFnZQogICAgICAqLwogICAgICBzZXRMYW5ndWFnZTogZnVuY3Rpb24gKGxhbmd1YWdlKSB7CiAgICAgICAgdmFyIHN0ciA9IGNyZWF0ZUFzY2lpU3RyaW5nKGxhbmd1YWdlKTsKICAgICAgICBleHBvcnRzLmhiX2J1ZmZlcl9zZXRfbGFuZ3VhZ2UocHRyLCBleHBvcnRzLmhiX2xhbmd1YWdlX2Zyb21fc3RyaW5nKHN0ci5wdHIsLTEpKTsKICAgICAgICBzdHIuZnJlZSgpOwogICAgICB9LAogICAgICAvKioKICAgICAgKiBTZXQgYnVmZmVyIHNjcmlwdCBleHBsaWNpdGx5LgogICAgICAqIEBwYXJhbSB7c3RyaW5nfSBzY3JpcHQ6IFRoZSBidWZmZXIgc2NyaXB0CiAgICAgICovCiAgICAgIHNldFNjcmlwdDogZnVuY3Rpb24gKHNjcmlwdCkgewogICAgICAgIHZhciBzdHIgPSBjcmVhdGVBc2NpaVN0cmluZyhzY3JpcHQpOwogICAgICAgIGV4cG9ydHMuaGJfYnVmZmVyX3NldF9zY3JpcHQocHRyLCBleHBvcnRzLmhiX3NjcmlwdF9mcm9tX3N0cmluZyhzdHIucHRyLC0xKSk7CiAgICAgICAgc3RyLmZyZWUoKTsKICAgICAgfSwKCiAgICAgIC8qKgogICAgICAqIFNldCB0aGUgSGFyZmJ1enogY2x1c3RlcmluZyBsZXZlbC4KICAgICAgKgogICAgICAqIEFmZmVjdHMgdGhlIGNsdXN0ZXIgdmFsdWVzIHJldHVybmVkIGZyb20gc2hhcGluZy4KICAgICAgKiBAcGFyYW0ge251bWJlcn0gbGV2ZWw6IENsdXN0ZXJpbmcgbGV2ZWwuIFNlZSB0aGUgSGFyZmJ1enogbWFudWFsIGNoYXB0ZXIKICAgICAgKiBvbiBDbHVzdGVycy4KICAgICAgKiovCiAgICAgIHNldENsdXN0ZXJMZXZlbDogZnVuY3Rpb24gKGxldmVsKSB7CiAgICAgICAgZXhwb3J0cy5oYl9idWZmZXJfc2V0X2NsdXN0ZXJfbGV2ZWwocHRyLCBsZXZlbCkKICAgICAgfSwKICAgICAgLyoqCiAgICAgICogUmV0dXJuIHRoZSBidWZmZXIgY29udGVudHMgYXMgYSBKU09OIG9iamVjdC4KICAgICAgKgogICAgICAqIEFmdGVyIHNoYXBpbmcsIHRoaXMgZnVuY3Rpb24gd2lsbCByZXR1cm4gYW4gYXJyYXkgb2YgZ2x5cGggaW5mb3JtYXRpb24KICAgICAgKiBvYmplY3RzLiBFYWNoIG9iamVjdCB3aWxsIGhhdmUgdGhlIGZvbGxvd2luZyBhdHRyaWJ1dGVzOgogICAgICAqCiAgICAgICogICAtIGc6IFRoZSBnbHlwaCBJRAogICAgICAqICAgLSBjbDogVGhlIGNsdXN0ZXIgSUQKICAgICAgKiAgIC0gYXg6IEFkdmFuY2Ugd2lkdGggKHdpZHRoIHRvIGFkdmFuY2UgYWZ0ZXIgdGhpcyBnbHlwaCBpcyBwYWludGVkKQogICAgICAqICAgLSBheTogQWR2YW5jZSBoZWlnaHQgKGhlaWdodCB0byBhZHZhbmNlIGFmdGVyIHRoaXMgZ2x5cGggaXMgcGFpbnRlZCkKICAgICAgKiAgIC0gZHg6IFggZGlzcGxhY2VtZW50IChhZGp1c3RtZW50IGluIFggZGltZW5zaW9uIHdoZW4gcGFpbnRpbmcgdGhpcyBnbHlwaCkKICAgICAgKiAgIC0gZHk6IFkgZGlzcGxhY2VtZW50IChhZGp1c3RtZW50IGluIFkgZGltZW5zaW9uIHdoZW4gcGFpbnRpbmcgdGhpcyBnbHlwaCkKICAgICAgKiAgIC0gZmxhZ3M6IEdseXBoIGZsYWdzIGxpa2UgYEhCX0dMWVBIX0ZMQUdfVU5TQUZFX1RPX0JSRUFLYCAoMHgxKQogICAgICAqKi8KICAgICAganNvbjogZnVuY3Rpb24gKCkgewogICAgICAgIHZhciBsZW5ndGggPSBleHBvcnRzLmhiX2J1ZmZlcl9nZXRfbGVuZ3RoKHB0cik7CiAgICAgICAgdmFyIHJlc3VsdCA9IFtdOwogICAgICAgIHZhciBpbmZvc1B0ciA9IGV4cG9ydHMuaGJfYnVmZmVyX2dldF9nbHlwaF9pbmZvcyhwdHIsIDApOwogICAgICAgIHZhciBpbmZvc1B0cjMyID0gaW5mb3NQdHIgLyA0OwogICAgICAgIHZhciBwb3NpdGlvbnNQdHIzMiA9IGV4cG9ydHMuaGJfYnVmZmVyX2dldF9nbHlwaF9wb3NpdGlvbnMocHRyLCAwKSAvIDQ7CiAgICAgICAgdmFyIGluZm9zID0gTW9kdWxlLkhFQVBVMzIuc3ViYXJyYXkoaW5mb3NQdHIzMiwgaW5mb3NQdHIzMiArIDUgKiBsZW5ndGgpOwogICAgICAgIHZhciBwb3NpdGlvbnMgPSBNb2R1bGUuSEVBUDMyLnN1YmFycmF5KHBvc2l0aW9uc1B0cjMyLCBwb3NpdGlvbnNQdHIzMiArIDUgKiBsZW5ndGgpOwogICAgICAgIGZvciAodmFyIGkgPSAwOyBpIDwgbGVuZ3RoOyArK2kpIHsKICAgICAgICAgIHJlc3VsdC5wdXNoKHsKICAgICAgICAgICAgZzogaW5mb3NbaSAqIDUgKyAwXSwKICAgICAgICAgICAgY2w6IGluZm9zW2kgKiA1ICsgMl0sCiAgICAgICAgICAgIGF4OiBwb3NpdGlvbnNbaSAqIDUgKyAwXSwKICAgICAgICAgICAgYXk6IHBvc2l0aW9uc1tpICogNSArIDFdLAogICAgICAgICAgICBkeDogcG9zaXRpb25zW2kgKiA1ICsgMl0sCiAgICAgICAgICAgIGR5OiBwb3NpdGlvbnNbaSAqIDUgKyAzXSwKICAgICAgICAgICAgZmxhZ3M6IGV4cG9ydHMuaGJfZ2x5cGhfaW5mb19nZXRfZ2x5cGhfZmxhZ3MoaW5mb3NQdHIgKyBpICogMjApCiAgICAgICAgICB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlc3VsdDsKICAgICAgfSwKICAgICAgLyoqCiAgICAgICogRnJlZSB0aGUgb2JqZWN0LgogICAgICAqLwogICAgICBkZXN0cm95OiBmdW5jdGlvbiAoKSB7IGV4cG9ydHMuaGJfYnVmZmVyX2Rlc3Ryb3kocHRyKTsgfQogICAgfTsKICB9CgogIC8qKgogICogU2hhcGUgYSBidWZmZXIgd2l0aCBhIGdpdmVuIGZvbnQuCiAgKgogICogVGhpcyByZXR1cm5zIG5vdGhpbmcsIGJ1dCBtb2RpZmllcyB0aGUgYnVmZmVyLgogICoKICAqIEBwYXJhbSB7b2JqZWN0fSBmb250OiBBIGZvbnQgcmV0dXJuZWQgZnJvbSBgY3JlYXRlRm9udGAKICAqIEBwYXJhbSB7b2JqZWN0fSBidWZmZXI6IEEgYnVmZmVyIHJldHVybmVkIGZyb20gYGNyZWF0ZUJ1ZmZlcmAgYW5kIHN1aXRhYmx5CiAgKiAgIHByZXBhcmVkLgogICogQHBhcmFtIHtvYmplY3R9IGZlYXR1cmVzOiBBIHN0cmluZyBvZiBjb21tYS1zZXBhcmF0ZWQgT3BlblR5cGUgZmVhdHVyZXMgdG8gYXBwbHkuCiAgKi8KICBmdW5jdGlvbiBzaGFwZShmb250LCBidWZmZXIsIGZlYXR1cmVzKSB7CiAgICB2YXIgZmVhdHVyZXNQdHIgPSAwOwogICAgdmFyIGZlYXR1cmVzTGVuID0gMDsKICAgIGlmIChmZWF0dXJlcykgewogICAgICBmZWF0dXJlcyA9IGZlYXR1cmVzLnNwbGl0KCIsIik7CiAgICAgIGZlYXR1cmVzUHRyID0gZXhwb3J0cy5tYWxsb2MoMTYgKiBmZWF0dXJlcy5sZW5ndGgpOwogICAgICBmZWF0dXJlcy5mb3JFYWNoKGZ1bmN0aW9uIChmZWF0dXJlLCBpKSB7CiAgICAgICAgdmFyIHN0ciA9IGNyZWF0ZUFzY2lpU3RyaW5nKGZlYXR1cmUpOwogICAgICAgIGlmIChleHBvcnRzLmhiX2ZlYXR1cmVfZnJvbV9zdHJpbmcoc3RyLnB0ciwgLTEsIGZlYXR1cmVzUHRyICsgZmVhdHVyZXNMZW4gKiAxNikpCiAgICAgICAgICBmZWF0dXJlc0xlbisrOwogICAgICAgIHN0ci5mcmVlKCk7CiAgICAgIH0pOwogICAgfQoKICAgIGV4cG9ydHMuaGJfc2hhcGUoZm9udC5wdHIsIGJ1ZmZlci5wdHIsIGZlYXR1cmVzUHRyLCBmZWF0dXJlc0xlbik7CiAgICBpZiAoZmVhdHVyZXNQdHIpCiAgICAgIGV4cG9ydHMuZnJlZShmZWF0dXJlc1B0cik7CiAgfQoKICAvKioKICAqIFNoYXBlIGEgYnVmZmVyIHdpdGggYSBnaXZlbiBmb250LCByZXR1cm5pbmcgYSBKU09OIHRyYWNlIG9mIHRoZSBzaGFwaW5nIHByb2Nlc3MuCiAgKgogICogVGhpcyBmdW5jdGlvbiBzdXBwb3J0cyAicGFydGlhbCBzaGFwaW5nIiwgd2hlcmUgdGhlIHNoYXBpbmcgcHJvY2VzcyBpcwogICogdGVybWluYXRlZCBhZnRlciBhIGdpdmVuIGxvb2t1cCBJRCBpcyByZWFjaGVkLiBJZiB0aGUgdXNlciByZXF1ZXN0cyB0aGUgZnVuY3Rpb24KICAqIHRvIHRlcm1pbmF0ZSBzaGFwaW5nIGFmdGVyIGFuIElEIGluIHRoZSBHU1VCIHBoYXNlLCBHUE9TIHRhYmxlIGxvb2t1cHMgd2lsbCBiZQogICogcHJvY2Vzc2VkIGFzIG5vcm1hbC4KICAqCiAgKiBAcGFyYW0ge29iamVjdH0gZm9udDogQSBmb250IHJldHVybmVkIGZyb20gYGNyZWF0ZUZvbnRgCiAgKiBAcGFyYW0ge29iamVjdH0gYnVmZmVyOiBBIGJ1ZmZlciByZXR1cm5lZCBmcm9tIGBjcmVhdGVCdWZmZXJgIGFuZCBzdWl0YWJseQogICogICBwcmVwYXJlZC4KICAqIEBwYXJhbSB7b2JqZWN0fSBmZWF0dXJlczogQSBzdHJpbmcgb2YgY29tbWEtc2VwYXJhdGVkIE9wZW5UeXBlIGZlYXR1cmVzIHRvIGFwcGx5LgogICogQHBhcmFtIHtudW1iZXJ9IHN0b3BfYXQ6IEEgbG9va3VwIElEIGF0IHdoaWNoIHRvIHRlcm1pbmF0ZSBzaGFwaW5nLgogICogQHBhcmFtIHtudW1iZXJ9IHN0b3BfcGhhc2U6IEVpdGhlciAwIChkb24ndCB0ZXJtaW5hdGUgc2hhcGluZyksIDEgKGBzdG9wX2F0YAogICAgICByZWZlcnMgdG8gYSBsb29rdXAgSUQgaW4gdGhlIEdTVUIgdGFibGUpLCAyIChgc3RvcF9hdGAgcmVmZXJzIHRvIGEgbG9va3VwCiAgICAgIElEIGluIHRoZSBHUE9TIHRhYmxlKS4KICAqLwogIGZ1bmN0aW9uIHNoYXBlV2l0aFRyYWNlKGZvbnQsIGJ1ZmZlciwgZmVhdHVyZXMsIHN0b3BfYXQsIHN0b3BfcGhhc2UpIHsKICAgIHZhciB0cmFjZSA9IFtdOwogICAgdmFyIGN1cnJlbnRQaGFzZSA9IERPTlRfU1RPUDsKICAgIHZhciBzdG9wcGluZyA9IGZhbHNlOwogICAgdmFyIGZhaWx1cmUgPSBmYWxzZTsKCiAgICB2YXIgdHJhY2VCdWZMZW4gPSAxMDI0ICogMTAyNDsKICAgIHZhciB0cmFjZUJ1ZlB0ciA9IGV4cG9ydHMubWFsbG9jKHRyYWNlQnVmTGVuKTsKCiAgICB2YXIgdHJhY2VGdW5jID0gZnVuY3Rpb24gKGJ1ZmZlclB0ciwgZm9udFB0ciwgbWVzc2FnZVB0ciwgdXNlcl9kYXRhKSB7CiAgICAgIHZhciBtZXNzYWdlID0gdXRmOERlY29kZXIuZGVjb2RlKE1vZHVsZS5IRUFQVTguc3ViYXJyYXkobWVzc2FnZVB0ciwgTW9kdWxlLkhFQVBVOC5pbmRleE9mKDAsIG1lc3NhZ2VQdHIpKSk7CiAgICAgIGlmIChtZXNzYWdlLnN0YXJ0c1dpdGgoInN0YXJ0IHRhYmxlIEdTVUIiKSkKICAgICAgICBjdXJyZW50UGhhc2UgPSBHU1VCX1BIQVNFOwogICAgICBlbHNlIGlmIChtZXNzYWdlLnN0YXJ0c1dpdGgoInN0YXJ0IHRhYmxlIEdQT1MiKSkKICAgICAgICBjdXJyZW50UGhhc2UgPSBHUE9TX1BIQVNFOwoKICAgICAgaWYgKGN1cnJlbnRQaGFzZSAhPSBzdG9wX3BoYXNlKQogICAgICAgIHN0b3BwaW5nID0gZmFsc2U7CgogICAgICBpZiAoZmFpbHVyZSkKICAgICAgICByZXR1cm4gMTsKCiAgICAgIGlmIChzdG9wX3BoYXNlICE9IERPTlRfU1RPUCAmJiBjdXJyZW50UGhhc2UgPT0gc3RvcF9waGFzZSAmJiBtZXNzYWdlLnN0YXJ0c1dpdGgoImVuZCBsb29rdXAgIiArIHN0b3BfYXQpKQogICAgICAgIHN0b3BwaW5nID0gdHJ1ZTsKCiAgICAgIGlmIChzdG9wcGluZykKICAgICAgICByZXR1cm4gMDsKCiAgICAgIGV4cG9ydHMuaGJfYnVmZmVyX3NlcmlhbGl6ZV9nbHlwaHMoCiAgICAgICAgYnVmZmVyUHRyLAogICAgICAgIDAsIGV4cG9ydHMuaGJfYnVmZmVyX2dldF9sZW5ndGgoYnVmZmVyUHRyKSwKICAgICAgICB0cmFjZUJ1ZlB0ciwgdHJhY2VCdWZMZW4sIDAsCiAgICAgICAgZm9udFB0ciwKICAgICAgICBIQl9CVUZGRVJfU0VSSUFMSVpFX0ZPUk1BVF9KU09OLAogICAgICAgIEhCX0JVRkZFUl9TRVJJQUxJWkVfRkxBR19OT19HTFlQSF9OQU1FUyk7CgogICAgICB0cmFjZS5wdXNoKHsKICAgICAgICBtOiBtZXNzYWdlLAogICAgICAgIHQ6IEpTT04ucGFyc2UodXRmOERlY29kZXIuZGVjb2RlKE1vZHVsZS5IRUFQVTguc3ViYXJyYXkodHJhY2VCdWZQdHIsIE1vZHVsZS5IRUFQVTguaW5kZXhPZigwLCB0cmFjZUJ1ZlB0cikpKSksCiAgICAgICAgZ2x5cGhzOiBleHBvcnRzLmhiX2J1ZmZlcl9nZXRfY29udGVudF90eXBlKGJ1ZmZlclB0cikgPT0gSEJfQlVGRkVSX0NPTlRFTlRfVFlQRV9HTFlQSFMsCiAgICAgIH0pOwoKICAgICAgcmV0dXJuIDE7CiAgICB9CgogICAgdmFyIHRyYWNlRnVuY1B0ciA9IGFkZEZ1bmN0aW9uKHRyYWNlRnVuYywgJ2lpaWlpJyk7CiAgICBleHBvcnRzLmhiX2J1ZmZlcl9zZXRfbWVzc2FnZV9mdW5jKGJ1ZmZlci5wdHIsIHRyYWNlRnVuY1B0ciwgMCwgMCk7CiAgICBzaGFwZShmb250LCBidWZmZXIsIGZlYXR1cmVzLCAwKTsKICAgIGV4cG9ydHMuZnJlZSh0cmFjZUJ1ZlB0cik7CiAgICByZW1vdmVGdW5jdGlvbih0cmFjZUZ1bmNQdHIpOwoKICAgIHJldHVybiB0cmFjZTsKICB9CgogIGZ1bmN0aW9uIHZlcnNpb24oKSB7CiAgICB2YXIgdmVyc2lvblB0ciA9IGV4cG9ydHMubWFsbG9jKDEyKTsKICAgIGV4cG9ydHMuaGJfdmVyc2lvbih2ZXJzaW9uUHRyLCB2ZXJzaW9uUHRyICsgNCwgdmVyc2lvblB0ciArIDgpOwogICAgdmFyIHZlcnNpb24gPSB7CiAgICAgIG1ham9yOiBNb2R1bGUuSEVBUFUzMlt2ZXJzaW9uUHRyIC8gNF0sCiAgICAgIG1pbm9yOiBNb2R1bGUuSEVBUFUzMlsodmVyc2lvblB0ciArIDQpIC8gNF0sCiAgICAgIG1pY3JvOiBNb2R1bGUuSEVBUFUzMlsodmVyc2lvblB0ciArIDgpIC8gNF0sCiAgICB9OwogICAgZXhwb3J0cy5mcmVlKHZlcnNpb25QdHIpOwogICAgcmV0dXJuIHZlcnNpb247CiAgfQoKICBmdW5jdGlvbiB2ZXJzaW9uX3N0cmluZygpIHsKICAgIHZhciB2ZXJzaW9uUHRyID0gZXhwb3J0cy5oYl92ZXJzaW9uX3N0cmluZygpOwogICAgdmFyIHZlcnNpb24gPSB1dGY4RGVjb2Rlci5kZWNvZGUoTW9kdWxlLkhFQVBVOC5zdWJhcnJheSh2ZXJzaW9uUHRyLCBNb2R1bGUuSEVBUFU4LmluZGV4T2YoMCwgdmVyc2lvblB0cikpKTsKICAgIHJldHVybiB2ZXJzaW9uOwogIH0KCiAgcmV0dXJuIHsKICAgIGNyZWF0ZUJsb2I6IGNyZWF0ZUJsb2IsCiAgICBjcmVhdGVGYWNlOiBjcmVhdGVGYWNlLAogICAgY3JlYXRlRm9udDogY3JlYXRlRm9udCwKICAgIGNyZWF0ZUJ1ZmZlcjogY3JlYXRlQnVmZmVyLAogICAgc2hhcGU6IHNoYXBlLAogICAgc2hhcGVXaXRoVHJhY2U6IHNoYXBlV2l0aFRyYWNlLAogICAgdmVyc2lvbjogdmVyc2lvbiwKICAgIHZlcnNpb25fc3RyaW5nOiB2ZXJzaW9uX3N0cmluZywKICB9Owp9CgovLyBTaG91bGQgYmUgcmVwbGFjZWQgd2l0aCBzb21ldGhpbmcgbW9yZSByZWxpYWJsZQp0cnkgewogIG1vZHVsZS5leHBvcnRzID0gaGJqczsKfSBjYXRjaCAoZSkge30K
+function hbjs(Module) {
+  'use strict';
+
+  var exports = Module.wasmExports;
+  var utf8Decoder = new TextDecoder("utf8");
+  let addFunction = Module.addFunction;
+  let removeFunction = Module.removeFunction;
+
+  var freeFuncPtr = addFunction(function (ptr) { exports.free(ptr); }, 'vi');
+
+  var HB_MEMORY_MODE_WRITABLE = 2;
+  var HB_SET_VALUE_INVALID = -1;
+  var HB_BUFFER_CONTENT_TYPE_GLYPHS = 2;
+  var DONT_STOP = 0;
+  var GSUB_PHASE = 1;
+  var GPOS_PHASE = 2;
+
+  function hb_tag(s) {
+    return (
+      (s.charCodeAt(0) & 0xFF) << 24 |
+      (s.charCodeAt(1) & 0xFF) << 16 |
+      (s.charCodeAt(2) & 0xFF) <<  8 |
+      (s.charCodeAt(3) & 0xFF) <<  0
+    );
+  }
+
+  var HB_BUFFER_SERIALIZE_FORMAT_JSON	= hb_tag('JSON');
+  var HB_BUFFER_SERIALIZE_FLAG_NO_GLYPH_NAMES	= 4;
+
+  function _hb_untag(tag) {
+    return [
+      String.fromCharCode((tag >> 24) & 0xFF),
+      String.fromCharCode((tag >> 16) & 0xFF),
+      String.fromCharCode((tag >>  8) & 0xFF),
+      String.fromCharCode((tag >>  0) & 0xFF)
+    ].join('');
+  }
+
+  function _buffer_flag(s) {
+    if (s == "BOT") { return 0x1; }
+    if (s == "EOT") { return 0x2; }
+    if (s == "PRESERVE_DEFAULT_IGNORABLES") { return 0x4; }
+    if (s == "REMOVE_DEFAULT_IGNORABLES") { return 0x8; }
+    if (s == "DO_NOT_INSERT_DOTTED_CIRCLE") { return 0x10; }
+    if (s == "PRODUCE_UNSAFE_TO_CONCAT") { return 0x40; }
+    return 0x0;
+  }
+
+  /**
+  * Create an object representing a Harfbuzz blob.
+  * @param {string} blob A blob of binary data (usually the contents of a font file).
+  **/
+  function createBlob(blob) {
+    var blobPtr = exports.malloc(blob.byteLength);
+    Module.HEAPU8.set(new Uint8Array(blob), blobPtr);
+    var ptr = exports.hb_blob_create(blobPtr, blob.byteLength, HB_MEMORY_MODE_WRITABLE, blobPtr, freeFuncPtr);
+    return {
+      ptr: ptr,
+      /**
+      * Free the object.
+      */
+      destroy: function () { exports.hb_blob_destroy(ptr); }
+    };
+  }
+
+  /**
+   * Return the typed array of HarfBuzz set contents.
+   * @param {number} setPtr Pointer of set
+   * @returns {Uint32Array} Typed array instance
+   */
+  function typedArrayFromSet(setPtr) {
+    const setCount = exports.hb_set_get_population(setPtr);
+    const arrayPtr = exports.malloc(setCount << 2);
+    const arrayOffset = arrayPtr >> 2;
+    const array = Module.HEAPU32.subarray(arrayOffset, arrayOffset + setCount);
+    Module.HEAPU32.set(array, arrayOffset);
+    exports.hb_set_next_many(setPtr, HB_SET_VALUE_INVALID, arrayPtr, setCount);
+    return array;
+  }
+
+  /**
+  * Create an object representing a Harfbuzz face.
+  * @param {object} blob An object returned from `createBlob`.
+  * @param {number} index The index of the font in the blob. (0 for most files,
+  *  or a 0-indexed font number if the `blob` came form a TTC/OTC file.)
+  **/
+  function createFace(blob, index) {
+    var ptr = exports.hb_face_create(blob.ptr, index);
+    const upem = exports.hb_face_get_upem(ptr);
+    return {
+      ptr: ptr,
+      upem,
+      /**
+       * Return the binary contents of an OpenType table.
+       * @param {string} table Table name
+       */
+      reference_table: function(table) {
+        var blob = exports.hb_face_reference_table(ptr, hb_tag(table));
+        var length = exports.hb_blob_get_length(blob);
+        if (!length) { return; }
+        var blobptr = exports.hb_blob_get_data(blob, null);
+        var table_string = Module.HEAPU8.subarray(blobptr, blobptr+length);
+        return table_string;
+      },
+      /**
+       * Return variation axis infos
+       */
+      getAxisInfos: function() {
+        var axis = exports.malloc(64 * 32);
+        var c = exports.malloc(4);
+        Module.HEAPU32[c / 4] = 64;
+        exports.hb_ot_var_get_axis_infos(ptr, 0, c, axis);
+        var result = {};
+        Array.from({ length: Module.HEAPU32[c / 4] }).forEach(function (_, i) {
+          result[_hb_untag(Module.HEAPU32[axis / 4 + i * 8 + 1])] = {
+            min: Module.HEAPF32[axis / 4 + i * 8 + 4],
+            default: Module.HEAPF32[axis / 4 + i * 8 + 5],
+            max: Module.HEAPF32[axis / 4 + i * 8 + 6]
+          };
+        });
+        exports.free(c);
+        exports.free(axis);
+        return result;
+      },
+      /**
+       * Return unicodes the face supports
+       */
+      collectUnicodes: function() {
+        var unicodeSetPtr = exports.hb_set_create();
+        exports.hb_face_collect_unicodes(ptr, unicodeSetPtr);
+        var result = typedArrayFromSet(unicodeSetPtr);
+        exports.hb_set_destroy(unicodeSetPtr);
+        return result;
+      },
+      /**
+       * Free the object.
+       */
+      destroy: function () {
+        exports.hb_face_destroy(ptr);
+      },
+    };
+  }
+
+  var pathBuffer = "";
+
+  var nameBufferSize = 256; // should be enough for most glyphs
+  var nameBuffer = exports.malloc(nameBufferSize); // permanently allocated
+
+  /**
+  * Create an object representing a Harfbuzz font.
+  * @param {object} blob An object returned from `createFace`.
+  **/
+  function createFont(face) {
+    var ptr = exports.hb_font_create(face.ptr);
+    var drawFuncsPtr = null;
+    var moveToPtr = null;
+    var lineToPtr = null;
+    var cubicToPtr = null;
+    var quadToPtr = null;
+    var closePathPtr = null;
+
+    /**
+    * Return a glyph as an SVG path string.
+    * @param {number} glyphId ID of the requested glyph in the font.
+    **/
+    function glyphToPath(glyphId) {
+      if (!drawFuncsPtr) {
+        var moveTo = function (dfuncs, draw_data, draw_state, to_x, to_y, user_data) {
+          pathBuffer += `M${to_x},${to_y}`;
+        }
+        var lineTo = function (dfuncs, draw_data, draw_state, to_x, to_y, user_data) {
+          pathBuffer += `L${to_x},${to_y}`;
+        }
+        var cubicTo = function (dfuncs, draw_data, draw_state, c1_x, c1_y, c2_x, c2_y, to_x, to_y, user_data) {
+          pathBuffer += `C${c1_x},${c1_y} ${c2_x},${c2_y} ${to_x},${to_y}`;
+        }
+        var quadTo = function (dfuncs, draw_data, draw_state, c_x, c_y, to_x, to_y, user_data) {
+          pathBuffer += `Q${c_x},${c_y} ${to_x},${to_y}`;
+        }
+        var closePath = function (dfuncs, draw_data, draw_state, user_data) {
+          pathBuffer += 'Z';
+        }
+
+        moveToPtr = addFunction(moveTo, 'viiiffi');
+        lineToPtr = addFunction(lineTo, 'viiiffi');
+        cubicToPtr = addFunction(cubicTo, 'viiiffffffi');
+        quadToPtr = addFunction(quadTo, 'viiiffffi');
+        closePathPtr = addFunction(closePath, 'viiii');
+        drawFuncsPtr = exports.hb_draw_funcs_create();
+        exports.hb_draw_funcs_set_move_to_func(drawFuncsPtr, moveToPtr, 0, 0);
+        exports.hb_draw_funcs_set_line_to_func(drawFuncsPtr, lineToPtr, 0, 0);
+        exports.hb_draw_funcs_set_cubic_to_func(drawFuncsPtr, cubicToPtr, 0, 0);
+        exports.hb_draw_funcs_set_quadratic_to_func(drawFuncsPtr, quadToPtr, 0, 0);
+        exports.hb_draw_funcs_set_close_path_func(drawFuncsPtr, closePathPtr, 0, 0);
+      }
+
+      pathBuffer = "";
+      exports.hb_font_draw_glyph(ptr, glyphId, drawFuncsPtr, 0);
+      return pathBuffer;
+    }
+
+    /**
+     * Return glyph name.
+     * @param {number} glyphId ID of the requested glyph in the font.
+     **/
+    function glyphName(glyphId) {
+      exports.hb_font_glyph_to_string(
+        ptr,
+        glyphId,
+        nameBuffer,
+        nameBufferSize
+      );
+      var array = Module.HEAPU8.subarray(nameBuffer, nameBuffer + nameBufferSize);
+      return utf8Decoder.decode(array.slice(0, array.indexOf(0)));
+    }
+
+    return {
+      ptr: ptr,
+      glyphName: glyphName,
+      glyphToPath: glyphToPath,
+      /**
+      * Return a glyph as a JSON path string
+      * based on format described on https://svgwg.org/specs/paths/#InterfaceSVGPathSegment
+      * @param {number} glyphId ID of the requested glyph in the font.
+      **/
+      glyphToJson: function (glyphId) {
+        var path = glyphToPath(glyphId);
+        return path.replace(/([MLQCZ])/g, '|$1 ').split('|').filter(function (x) { return x.length; }).map(function (x) {
+          var row = x.split(/[ ,]/g);
+          return { type: row[0], values: row.slice(1).filter(function (x) { return x.length; }).map(function (x) { return +x; }) };
+        });
+      },
+      /**
+      * Set the font's scale factor, affecting the position values returned from
+      * shaping.
+      * @param {number} xScale Units to scale in the X dimension.
+      * @param {number} yScale Units to scale in the Y dimension.
+      **/
+      setScale: function (xScale, yScale) {
+        exports.hb_font_set_scale(ptr, xScale, yScale);
+      },
+      /**
+       * Set the font's variations.
+       * @param {object} variations Dictionary of variations to set
+       **/
+      setVariations: function (variations) {
+        var entries = Object.entries(variations);
+        var vars = exports.malloc(8 * entries.length);
+        entries.forEach(function (entry, i) {
+          Module.HEAPU32[vars / 4 + i * 2 + 0] = hb_tag(entry[0]);
+          Module.HEAPF32[vars / 4 + i * 2 + 1] = entry[1];
+        });
+        exports.hb_font_set_variations(ptr, vars, entries.length);
+        exports.free(vars);
+      },
+      /**
+      * Free the object.
+      */
+      destroy: function () {
+        exports.hb_font_destroy(ptr);
+        if (drawFuncsPtr) {
+          exports.hb_draw_funcs_destroy(drawFuncsPtr);
+          drawFuncsPtr = null;
+          removeFunction(moveToPtr);
+          removeFunction(lineToPtr);
+          removeFunction(cubicToPtr);
+          removeFunction(quadToPtr);
+          removeFunction(closePathPtr);
+        }
+      }
+    };
+  }
+
+  /**
+  * Use when you know the input range should be ASCII.
+  * Faster than encoding to UTF-8
+  **/
+  function createAsciiString(text) {
+    var ptr = exports.malloc(text.length + 1);
+    for (let i = 0; i < text.length; ++i) {
+      const char = text.charCodeAt(i);
+      if (char > 127) throw new Error('Expected ASCII text');
+      Module.HEAPU8[ptr + i] = char;
+    }
+    Module.HEAPU8[ptr + text.length] = 0;
+    return {
+      ptr: ptr,
+      length: text.length,
+      free: function () { exports.free(ptr); }
+    };
+  }
+
+  function createJsString(text) {
+    const ptr = exports.malloc(text.length * 2);
+    const words = new Uint16Array(Module.wasmMemory.buffer, ptr, text.length);
+    for (let i = 0; i < words.length; ++i) words[i] = text.charCodeAt(i);
+    return {
+      ptr: ptr,
+      length: words.length,
+      free: function () { exports.free(ptr); }
+    };
+  }
+
+  /**
+  * Create an object representing a Harfbuzz buffer.
+  **/
+  function createBuffer() {
+    var ptr = exports.hb_buffer_create();
+    return {
+      ptr: ptr,
+      /**
+      * Add text to the buffer.
+      * @param {string} text Text to be added to the buffer.
+      **/
+      addText: function (text) {
+        const str = createJsString(text);
+        exports.hb_buffer_add_utf16(ptr, str.ptr, str.length, 0, str.length);
+        str.free();
+      },
+      /**
+      * Set buffer script, language and direction.
+      *
+      * This needs to be done before shaping.
+      **/
+      guessSegmentProperties: function () {
+        return exports.hb_buffer_guess_segment_properties(ptr);
+      },
+      /**
+      * Set buffer direction explicitly.
+      * @param {string} direction: One of "ltr", "rtl", "ttb" or "btt"
+      */
+      setDirection: function (dir) {
+        exports.hb_buffer_set_direction(ptr, {
+          ltr: 4,
+          rtl: 5,
+          ttb: 6,
+          btt: 7
+        }[dir] || 0);
+      },
+      /**
+      * Set buffer flags explicitly.
+      * @param {string[]} flags: A list of strings which may be either:
+      * "BOT"
+      * "EOT"
+      * "PRESERVE_DEFAULT_IGNORABLES"
+      * "REMOVE_DEFAULT_IGNORABLES"
+      * "DO_NOT_INSERT_DOTTED_CIRCLE"
+      * "PRODUCE_UNSAFE_TO_CONCAT"
+      */
+      setFlags: function (flags) {
+        var flagValue = 0
+        flags.forEach(function (s) {
+          flagValue |= _buffer_flag(s);
+        })
+
+        exports.hb_buffer_set_flags(ptr,flagValue);
+      },
+      /**
+      * Set buffer language explicitly.
+      * @param {string} language: The buffer language
+      */
+      setLanguage: function (language) {
+        var str = createAsciiString(language);
+        exports.hb_buffer_set_language(ptr, exports.hb_language_from_string(str.ptr,-1));
+        str.free();
+      },
+      /**
+      * Set buffer script explicitly.
+      * @param {string} script: The buffer script
+      */
+      setScript: function (script) {
+        var str = createAsciiString(script);
+        exports.hb_buffer_set_script(ptr, exports.hb_script_from_string(str.ptr,-1));
+        str.free();
+      },
+
+      /**
+      * Set the Harfbuzz clustering level.
+      *
+      * Affects the cluster values returned from shaping.
+      * @param {number} level: Clustering level. See the Harfbuzz manual chapter
+      * on Clusters.
+      **/
+      setClusterLevel: function (level) {
+        exports.hb_buffer_set_cluster_level(ptr, level)
+      },
+      /**
+      * Return the buffer contents as a JSON object.
+      *
+      * After shaping, this function will return an array of glyph information
+      * objects. Each object will have the following attributes:
+      *
+      *   - g: The glyph ID
+      *   - cl: The cluster ID
+      *   - ax: Advance width (width to advance after this glyph is painted)
+      *   - ay: Advance height (height to advance after this glyph is painted)
+      *   - dx: X displacement (adjustment in X dimension when painting this glyph)
+      *   - dy: Y displacement (adjustment in Y dimension when painting this glyph)
+      *   - flags: Glyph flags like `HB_GLYPH_FLAG_UNSAFE_TO_BREAK` (0x1)
+      **/
+      json: function () {
+        var length = exports.hb_buffer_get_length(ptr);
+        var result = [];
+        var infosPtr = exports.hb_buffer_get_glyph_infos(ptr, 0);
+        var infosPtr32 = infosPtr / 4;
+        var positionsPtr32 = exports.hb_buffer_get_glyph_positions(ptr, 0) / 4;
+        var infos = Module.HEAPU32.subarray(infosPtr32, infosPtr32 + 5 * length);
+        var positions = Module.HEAP32.subarray(positionsPtr32, positionsPtr32 + 5 * length);
+        for (var i = 0; i < length; ++i) {
+          result.push({
+            g: infos[i * 5 + 0],
+            cl: infos[i * 5 + 2],
+            ax: positions[i * 5 + 0],
+            ay: positions[i * 5 + 1],
+            dx: positions[i * 5 + 2],
+            dy: positions[i * 5 + 3],
+            flags: exports.hb_glyph_info_get_glyph_flags(infosPtr + i * 20)
+          });
+        }
+        return result;
+      },
+      /**
+      * Free the object.
+      */
+      destroy: function () { exports.hb_buffer_destroy(ptr); }
+    };
+  }
+
+  /**
+  * Shape a buffer with a given font.
+  *
+  * This returns nothing, but modifies the buffer.
+  *
+  * @param {object} font: A font returned from `createFont`
+  * @param {object} buffer: A buffer returned from `createBuffer` and suitably
+  *   prepared.
+  * @param {object} features: A string of comma-separated OpenType features to apply.
+  */
+  function shape(font, buffer, features) {
+    var featuresPtr = 0;
+    var featuresLen = 0;
+    if (features) {
+      features = features.split(",");
+      featuresPtr = exports.malloc(16 * features.length);
+      features.forEach(function (feature, i) {
+        var str = createAsciiString(feature);
+        if (exports.hb_feature_from_string(str.ptr, -1, featuresPtr + featuresLen * 16))
+          featuresLen++;
+        str.free();
+      });
+    }
+
+    exports.hb_shape(font.ptr, buffer.ptr, featuresPtr, featuresLen);
+    if (featuresPtr)
+      exports.free(featuresPtr);
+  }
+
+  /**
+  * Shape a buffer with a given font, returning a JSON trace of the shaping process.
+  *
+  * This function supports "partial shaping", where the shaping process is
+  * terminated after a given lookup ID is reached. If the user requests the function
+  * to terminate shaping after an ID in the GSUB phase, GPOS table lookups will be
+  * processed as normal.
+  *
+  * @param {object} font: A font returned from `createFont`
+  * @param {object} buffer: A buffer returned from `createBuffer` and suitably
+  *   prepared.
+  * @param {object} features: A string of comma-separated OpenType features to apply.
+  * @param {number} stop_at: A lookup ID at which to terminate shaping.
+  * @param {number} stop_phase: Either 0 (don't terminate shaping), 1 (`stop_at`
+      refers to a lookup ID in the GSUB table), 2 (`stop_at` refers to a lookup
+      ID in the GPOS table).
+  */
+  function shapeWithTrace(font, buffer, features, stop_at, stop_phase) {
+    var trace = [];
+    var currentPhase = DONT_STOP;
+    var stopping = false;
+    var failure = false;
+
+    var traceBufLen = 1024 * 1024;
+    var traceBufPtr = exports.malloc(traceBufLen);
+
+    var traceFunc = function (bufferPtr, fontPtr, messagePtr, user_data) {
+      var message = utf8Decoder.decode(Module.HEAPU8.subarray(messagePtr, Module.HEAPU8.indexOf(0, messagePtr)));
+      if (message.startsWith("start table GSUB"))
+        currentPhase = GSUB_PHASE;
+      else if (message.startsWith("start table GPOS"))
+        currentPhase = GPOS_PHASE;
+
+      if (currentPhase != stop_phase)
+        stopping = false;
+
+      if (failure)
+        return 1;
+
+      if (stop_phase != DONT_STOP && currentPhase == stop_phase && message.startsWith("end lookup " + stop_at))
+        stopping = true;
+
+      if (stopping)
+        return 0;
+
+      exports.hb_buffer_serialize_glyphs(
+        bufferPtr,
+        0, exports.hb_buffer_get_length(bufferPtr),
+        traceBufPtr, traceBufLen, 0,
+        fontPtr,
+        HB_BUFFER_SERIALIZE_FORMAT_JSON,
+        HB_BUFFER_SERIALIZE_FLAG_NO_GLYPH_NAMES);
+
+      trace.push({
+        m: message,
+        t: JSON.parse(utf8Decoder.decode(Module.HEAPU8.subarray(traceBufPtr, Module.HEAPU8.indexOf(0, traceBufPtr)))),
+        glyphs: exports.hb_buffer_get_content_type(bufferPtr) == HB_BUFFER_CONTENT_TYPE_GLYPHS,
+      });
+
+      return 1;
+    }
+
+    var traceFuncPtr = addFunction(traceFunc, 'iiiii');
+    exports.hb_buffer_set_message_func(buffer.ptr, traceFuncPtr, 0, 0);
+    shape(font, buffer, features, 0);
+    exports.free(traceBufPtr);
+    removeFunction(traceFuncPtr);
+
+    return trace;
+  }
+
+  function version() {
+    var versionPtr = exports.malloc(12);
+    exports.hb_version(versionPtr, versionPtr + 4, versionPtr + 8);
+    var version = {
+      major: Module.HEAPU32[versionPtr / 4],
+      minor: Module.HEAPU32[(versionPtr + 4) / 4],
+      micro: Module.HEAPU32[(versionPtr + 8) / 4],
+    };
+    exports.free(versionPtr);
+    return version;
+  }
+
+  function version_string() {
+    var versionPtr = exports.hb_version_string();
+    var version = utf8Decoder.decode(Module.HEAPU8.subarray(versionPtr, Module.HEAPU8.indexOf(0, versionPtr)));
+    return version;
+  }
+
+  return {
+    createBlob: createBlob,
+    createFace: createFace,
+    createFont: createFont,
+    createBuffer: createBuffer,
+    shape: shape,
+    shapeWithTrace: shapeWithTrace,
+    version: version,
+    version_string: version_string,
+  };
+}
+
+// Should be replaced with something more reliable
+try {
+  module.exports = hbjs;
+} catch (e) {}

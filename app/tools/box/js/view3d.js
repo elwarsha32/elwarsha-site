@@ -1,1 +1,199 @@
-LyogdmlldzNkLmpzIC0gc21hbGwgc2VsZi1jb250YWluZWQgM0QgcHJldmlldyAoY2FudmFzIDJELCBwYWludGVyJ3MgYWxnb3JpdGhtKS4KICAgTm8gZXh0ZXJuYWwgbGlicmFyeSwgd29ya3Mgb2ZmbGluZSBhbmQgZnJvbSBmaWxlOi8vLiBHbG9iYWw6IFZpZXczRAogICBTY2VuZToge3BhcnRzOlt7a2V5LG5hbWUscHRzOltbeCx5XV0sTyxVLFYsZGlyLHRoaWNrLHRleHQ6W1tbeCx5XV1dfV19ICB1bml0cyBtbSwgWiB1cC4gKi8KKGZ1bmN0aW9uICgpIHsKICBjb25zdCBWMyA9IHt9OwogIGNvbnN0IFdPT0QgPSBbMjE0LCAxODAsIDEzOF07CiAgY29uc3QgTElHSFQgPSAoZnVuY3Rpb24gKCkgeyBjb25zdCBsID0gWy0wLjM1LCAtMC41LCAwLjc4XSwgbiA9IE1hdGguaHlwb3QobFswXSwgbFsxXSwgbFsyXSk7IHJldHVybiBbbFswXSAvIG4sIGxbMV0gLyBuLCBsWzJdIC8gbl07IH0pKCk7CgogIGZ1bmN0aW9uIGNyb3NzKGEsIGIpIHsgcmV0dXJuIFthWzFdICogYlsyXSAtIGFbMl0gKiBiWzFdLCBhWzJdICogYlswXSAtIGFbMF0gKiBiWzJdLCBhWzBdICogYlsxXSAtIGFbMV0gKiBiWzBdXTsgfQoKICBWMy5idWlsZEZhY2VzID0gZnVuY3Rpb24gKHNjZW5lKSB7CiAgICBjb25zdCBmYWNlcyA9IFtdOwogICAgZm9yIChjb25zdCBwIG9mIHNjZW5lLnBhcnRzKSB7CiAgICAgIGNvbnN0IE8gPSBwLk8sIFUgPSBwLlUsIFYgPSBwLlYsIEQgPSBwLmRpciwgdGggPSBwLnRoaWNrIHx8IDE7CiAgICAgIGNvbnN0IGF0ID0gKHEsIGQpID0+IFsKICAgICAgICBPWzBdICsgVVswXSAqIHFbMF0gKyBWWzBdICogcVsxXSArIERbMF0gKiBkLAogICAgICAgIE9bMV0gKyBVWzFdICogcVswXSArIFZbMV0gKiBxWzFdICsgRFsxXSAqIGQsCiAgICAgICAgT1syXSArIFVbMl0gKiBxWzBdICsgVlsyXSAqIHFbMV0gKyBEWzJdICogZAogICAgICBdOwogICAgICBjb25zdCBuID0gcC5wdHMubGVuZ3RoOwogICAgICBmYWNlcy5wdXNoKHsgdjogcC5wdHMubWFwKHEgPT4gYXQocSwgMCkpLCBuOiBbLURbMF0sIC1EWzFdLCAtRFsyXV0sIHNpZGU6IGZhbHNlLCBwYXJ0OiBwLmtleSB9KTsKICAgICAgZmFjZXMucHVzaCh7IHY6IHAucHRzLm1hcChxID0+IGF0KHEsIHRoKSksIG46IFtEWzBdLCBEWzFdLCBEWzJdXSwgc2lkZTogZmFsc2UsIHBhcnQ6IHAua2V5IH0pOwogICAgICBmb3IgKGxldCBpID0gMDsgaSA8IG47IGkrKykgewogICAgICAgIGNvbnN0IGEgPSBwLnB0c1tpXSwgYiA9IHAucHRzWyhpICsgMSkgJSBuXTsKICAgICAgICBjb25zdCBxdWFkID0gW2F0KGEsIDApLCBhdChiLCAwKSwgYXQoYiwgdGgpLCBhdChhLCB0aCldOwogICAgICAgIGNvbnN0IGUxID0gW3F1YWRbMV1bMF0gLSBxdWFkWzBdWzBdLCBxdWFkWzFdWzFdIC0gcXVhZFswXVsxXSwgcXVhZFsxXVsyXSAtIHF1YWRbMF1bMl1dOwogICAgICAgIGNvbnN0IGUyID0gW3F1YWRbM11bMF0gLSBxdWFkWzBdWzBdLCBxdWFkWzNdWzFdIC0gcXVhZFswXVsxXSwgcXVhZFszXVsyXSAtIHF1YWRbMF1bMl1dOwogICAgICAgIGZhY2VzLnB1c2goeyB2OiBxdWFkLCBuOiBjcm9zcyhlMSwgZTIpLCBzaWRlOiB0cnVlLCBwYXJ0OiBwLmtleSB9KTsKICAgICAgfQogICAgfQogICAgcmV0dXJuIGZhY2VzOwogIH07CgogIFYzLmNyZWF0ZSA9IGZ1bmN0aW9uIChjYW52YXMpIHsKICAgIGNvbnN0IGN0eCA9IGNhbnZhcy5nZXRDb250ZXh0KCcyZCcpOwogICAgbGV0IHNjZW5lID0gbnVsbCwgZmFjZXMgPSBbXSwgeWF3ID0gLTAuNzIsIHBpdGNoID0gMC40Miwgem9vbSA9IDE7CiAgICBsZXQgY2VudGVyID0gWzAsIDAsIDBdLCByYWRpdXMgPSAxMDAsIHNwaW4gPSBmYWxzZSwgc3BpblJhZiA9IDAsIHBlbmQgPSAwOwogICAgY29uc3QgcG9pbnRlcnMgPSBuZXcgTWFwKCk7CiAgICBsZXQgcGluY2hTdGFydCA9IDAsIHpvb21TdGFydCA9IDE7CgogICAgZnVuY3Rpb24gYm91bmRzKCkgewogICAgICBsZXQgeDAgPSAxZTE4LCB5MCA9IDFlMTgsIHowID0gMWUxOCwgeDEgPSAtMWUxOCwgeTEgPSAtMWUxOCwgejEgPSAtMWUxODsKICAgICAgZm9yIChjb25zdCBmIG9mIGZhY2VzKSBmb3IgKGNvbnN0IHYgb2YgZi52KSB7CiAgICAgICAgaWYgKHZbMF0gPCB4MCkgeDAgPSB2WzBdOyBpZiAodlsxXSA8IHkwKSB5MCA9IHZbMV07IGlmICh2WzJdIDwgejApIHowID0gdlsyXTsKICAgICAgICBpZiAodlswXSA+IHgxKSB4MSA9IHZbMF07IGlmICh2WzFdID4geTEpIHkxID0gdlsxXTsgaWYgKHZbMl0gPiB6MSkgejEgPSB2WzJdOwogICAgICB9CiAgICAgIGlmICh4MCA+IHgxKSByZXR1cm4geyBjOiBbMCwgMCwgMF0sIHI6IDUwIH07CiAgICAgIGNvbnN0IGMgPSBbKHgwICsgeDEpIC8gMiwgKHkwICsgeTEpIC8gMiwgKHowICsgejEpIC8gMl07CiAgICAgIGxldCByID0gMTsKICAgICAgZm9yIChjb25zdCBmIG9mIGZhY2VzKSBmb3IgKGNvbnN0IHYgb2YgZi52KSByID0gTWF0aC5tYXgociwgTWF0aC5oeXBvdCh2WzBdIC0gY1swXSwgdlsxXSAtIGNbMV0sIHZbMl0gLSBjWzJdKSk7CiAgICAgIHJldHVybiB7IGMsIHIgfTsKICAgIH0KCiAgICBmdW5jdGlvbiByZXNpemUoKSB7CiAgICAgIGNvbnN0IGRwciA9IE1hdGgubWluKDIsIHdpbmRvdy5kZXZpY2VQaXhlbFJhdGlvIHx8IDEpOwogICAgICBjb25zdCB3ID0gTWF0aC5tYXgoMSwgTWF0aC5yb3VuZChjYW52YXMuY2xpZW50V2lkdGggKiBkcHIpKTsKICAgICAgY29uc3QgaCA9IE1hdGgubWF4KDEsIE1hdGgucm91bmQoY2FudmFzLmNsaWVudEhlaWdodCAqIGRwcikpOwogICAgICBpZiAoY2FudmFzLndpZHRoICE9PSB3IHx8IGNhbnZhcy5oZWlnaHQgIT09IGgpIHsgY2FudmFzLndpZHRoID0gdzsgY2FudmFzLmhlaWdodCA9IGg7IH0KICAgICAgY3R4LnNldFRyYW5zZm9ybShkcHIsIDAsIDAsIGRwciwgMCwgMCk7CiAgICAgIHJldHVybiB7IHc6IGNhbnZhcy5jbGllbnRXaWR0aCwgaDogY2FudmFzLmNsaWVudEhlaWdodCB9OwogICAgfQoKICAgIGZ1bmN0aW9uIGRyYXcoKSB7CiAgICAgIHBlbmQgPSAwOwogICAgICBjb25zdCBzaXplID0gcmVzaXplKCk7CiAgICAgIGNvbnN0IFcgPSBzaXplLncsIEggPSBzaXplLmg7CiAgICAgIGN0eC5jbGVhclJlY3QoMCwgMCwgVywgSCk7CiAgICAgIGlmICghZmFjZXMubGVuZ3RoKSByZXR1cm47CiAgICAgIGNvbnN0IGN5ID0gTWF0aC5jb3MoeWF3KSwgc3kgPSBNYXRoLnNpbih5YXcpLCBjcCA9IE1hdGguY29zKHBpdGNoKSwgc3AgPSBNYXRoLnNpbihwaXRjaCk7CiAgICAgIGNvbnN0IGYgPSByYWRpdXMgKiA0LjI7CiAgICAgIGNvbnN0IGsgPSBNYXRoLm1pbihXLCBIKSAqIDAuNDYgLyByYWRpdXMgKiB6b29tOwogICAgICBjb25zdCBwcm9qID0gdiA9PiB7CiAgICAgICAgY29uc3QgZHggPSB2WzBdIC0gY2VudGVyWzBdLCBkeSA9IHZbMV0gLSBjZW50ZXJbMV0sIGR6ID0gdlsyXSAtIGNlbnRlclsyXTsKICAgICAgICBjb25zdCB4MSA9IGR4ICogY3kgKyBkeSAqIHN5OwogICAgICAgIGNvbnN0IHkxID0gLWR4ICogc3kgKyBkeSAqIGN5OwogICAgICAgIGNvbnN0IFhzID0geDE7CiAgICAgICAgY29uc3QgWXMgPSAtKGR6ICogY3AgLSB5MSAqIHNwKTsKICAgICAgICBjb25zdCBacyA9IHkxICogY3AgKyBkeiAqIHNwOwogICAgICAgIGNvbnN0IHMgPSBmIC8gKGYgKyBacyk7CiAgICAgICAgcmV0dXJuIFtXIC8gMiArIFhzICogcyAqIGssIEggLyAyICsgWXMgKiBzICogaywgWnNdOwogICAgICB9OwogICAgICBjb25zdCBsaXN0ID0gW107CiAgICAgIGZvciAoY29uc3QgZmMgb2YgZmFjZXMpIHsKICAgICAgICBjb25zdCBwdHMgPSBbXSwgbiA9IGZjLnYubGVuZ3RoOwogICAgICAgIGxldCB6ID0gMCwgb2sgPSB0cnVlOwogICAgICAgIGZvciAoY29uc3QgdiBvZiBmYy52KSB7CiAgICAgICAgICBjb25zdCBwID0gcHJvaih2KTsKICAgICAgICAgIHB0cy5wdXNoKHApOyB6ICs9IHBbMl07CiAgICAgICAgICBpZiAoIWlzRmluaXRlKHBbMF0pIHx8ICFpc0Zpbml0ZShwWzFdKSkgb2sgPSBmYWxzZTsKICAgICAgICB9CiAgICAgICAgaWYgKCFvaykgY29udGludWU7CiAgICAgICAgbGlzdC5wdXNoKHsgcHRzLCB6OiB6IC8gbiwgZmMgfSk7CiAgICAgIH0KICAgICAgbGlzdC5zb3J0KChhLCBiKSA9PiBiLnogLSBhLnopOwogICAgICBmb3IgKGNvbnN0IGl0ZW0gb2YgbGlzdCkgewogICAgICAgIGNvbnN0IGZjID0gaXRlbS5mYzsKICAgICAgICBsZXQgbnYgPSBmYy5uOwogICAgICAgIGNvbnN0IG5sID0gTWF0aC5oeXBvdChudlswXSwgbnZbMV0sIG52WzJdKSB8fCAxOwogICAgICAgIGNvbnN0IGQgPSBNYXRoLmFicygobnZbMF0gKiBMSUdIVFswXSArIG52WzFdICogTElHSFRbMV0gKyBudlsyXSAqIExJR0hUWzJdKSAvIG5sKTsKICAgICAgICBjb25zdCBzaGFkZSA9IChmYy5zaWRlID8gMC41NSA6IDAuNjYpICsgMC40MiAqIGQ7CiAgICAgICAgY29uc3QgY29sID0gJ3JnYignICsgTWF0aC5yb3VuZChXT09EWzBdICogc2hhZGUpICsgJywnICsgTWF0aC5yb3VuZChXT09EWzFdICogc2hhZGUpICsgJywnICsgTWF0aC5yb3VuZChXT09EWzJdICogc2hhZGUpICsgJyknOwogICAgICAgIGN0eC5iZWdpblBhdGgoKTsKICAgICAgICBjdHgubW92ZVRvKGl0ZW0ucHRzWzBdWzBdLCBpdGVtLnB0c1swXVsxXSk7CiAgICAgICAgZm9yIChsZXQgaSA9IDE7IGkgPCBpdGVtLnB0cy5sZW5ndGg7IGkrKykgY3R4LmxpbmVUbyhpdGVtLnB0c1tpXVswXSwgaXRlbS5wdHNbaV1bMV0pOwogICAgICAgIGN0eC5jbG9zZVBhdGgoKTsKICAgICAgICBjdHguZmlsbFN0eWxlID0gY29sOwogICAgICAgIGN0eC5maWxsKCk7CiAgICAgICAgY3R4LmxpbmVXaWR0aCA9IDAuNzsKICAgICAgICBjdHguc3Ryb2tlU3R5bGUgPSAncmdiYSgxMjAsODgsNTIsMC41NSknOwogICAgICAgIGN0eC5zdHJva2UoKTsKICAgICAgfQogICAgICAvLyBlbmdyYXZlZCB0ZXh0IG9uIHRoZSBvdXRlciBmYWNlIG9mIGl0cyBwbGF0ZQogICAgICBmb3IgKGNvbnN0IHAgb2Ygc2NlbmUucGFydHMpIHsKICAgICAgICBpZiAoIXAudGV4dCB8fCAhcC50ZXh0Lmxlbmd0aCkgY29udGludWU7CiAgICAgICAgY29uc3QgTyA9IHAuTywgVSA9IHAuVSwgViA9IHAuViwgRCA9IHAuZGlyOwogICAgICAgIGNvbnN0IGF0ID0gKHEpID0+IFsKICAgICAgICAgIE9bMF0gKyBVWzBdICogcVswXSArIFZbMF0gKiBxWzFdIC0gRFswXSAqIDAuMjUsCiAgICAgICAgICBPWzFdICsgVVsxXSAqIHFbMF0gKyBWWzFdICogcVsxXSAtIERbMV0gKiAwLjI1LAogICAgICAgICAgT1syXSArIFVbMl0gKiBxWzBdICsgVlsyXSAqIHFbMV0gLSBEWzJdICogMC4yNQogICAgICAgIF07CiAgICAgICAgY3R4LnN0cm9rZVN0eWxlID0gJ3JnYmEoNzQsNDgsMjQsMC45KSc7CiAgICAgICAgY3R4LmxpbmVXaWR0aCA9IDAuODsKICAgICAgICBmb3IgKGNvbnN0IGxvb3Agb2YgcC50ZXh0KSB7CiAgICAgICAgICBpZiAoIWxvb3AubGVuZ3RoKSBjb250aW51ZTsKICAgICAgICAgIGN0eC5iZWdpblBhdGgoKTsKICAgICAgICAgIGZvciAobGV0IGkgPSAwOyBpIDwgbG9vcC5sZW5ndGg7IGkrKykgewogICAgICAgICAgICBjb25zdCBzID0gcHJvaihhdChsb29wW2ldKSk7CiAgICAgICAgICAgIGlmIChpID09PSAwKSBjdHgubW92ZVRvKHNbMF0sIHNbMV0pOyBlbHNlIGN0eC5saW5lVG8oc1swXSwgc1sxXSk7CiAgICAgICAgICB9CiAgICAgICAgICBjdHguY2xvc2VQYXRoKCk7CiAgICAgICAgICBjdHguc3Ryb2tlKCk7CiAgICAgICAgfQogICAgICB9CiAgICB9CgogICAgZnVuY3Rpb24gc2NoZWR1bGUoKSB7IGlmICghcGVuZCkgcGVuZCA9IHJlcXVlc3RBbmltYXRpb25GcmFtZShkcmF3KTsgfQoKICAgIFYzLnNldFNjZW5lID0gZnVuY3Rpb24gKHMpIHsKICAgICAgc2NlbmUgPSBzOwogICAgICBmYWNlcyA9IHMgJiYgcy5wYXJ0cyAmJiBzLnBhcnRzLmxlbmd0aCA/IFYzLmJ1aWxkRmFjZXMocykgOiBbXTsKICAgICAgY29uc3QgYiA9IGJvdW5kcygpOwogICAgICBjZW50ZXIgPSBiLmM7IHJhZGl1cyA9IGIucjsKICAgICAgem9vbSA9IDE7CiAgICAgIHNjaGVkdWxlKCk7CiAgICB9OwogICAgVjMuc3RhdHMgPSBmdW5jdGlvbiAoKSB7IHJldHVybiB7IHBhcnRzOiBzY2VuZSA/IHNjZW5lLnBhcnRzLmxlbmd0aCA6IDAsIGZhY2VzOiBmYWNlcy5sZW5ndGgsIHJhZGl1czogTWF0aC5yb3VuZChyYWRpdXMpIH07IH07CiAgICBWMy5zZXRWaWV3ID0gZnVuY3Rpb24gKHksIHAsIHopIHsgaWYgKHkgIT0gbnVsbCkgeWF3ID0geTsgaWYgKHAgIT0gbnVsbCkgcGl0Y2ggPSBwOyBpZiAoeiAhPSBudWxsKSB6b29tID0gejsgc2NoZWR1bGUoKTsgfTsKICAgIFYzLnJlc2V0VmlldyA9IGZ1bmN0aW9uICgpIHsgeWF3ID0gLTAuNzI7IHBpdGNoID0gMC40Mjsgem9vbSA9IDE7IHNjaGVkdWxlKCk7IH07CiAgICBWMy5zZXRTcGluID0gZnVuY3Rpb24gKG9uKSB7CiAgICAgIHNwaW4gPSAhIW9uOwogICAgICBjYW5jZWxBbmltYXRpb25GcmFtZShzcGluUmFmKTsKICAgICAgaWYgKCFzcGluKSByZXR1cm47CiAgICAgIGNvbnN0IHN0ZXAgPSAoKSA9PiB7IGlmICghc3BpbikgcmV0dXJuOyB5YXcgKz0gMC4wMTQ7IGRyYXcoKTsgc3BpblJhZiA9IHJlcXVlc3RBbmltYXRpb25GcmFtZShzdGVwKTsgfTsKICAgICAgc3BpblJhZiA9IHJlcXVlc3RBbmltYXRpb25GcmFtZShzdGVwKTsKICAgIH07CiAgICBWMy5pc1NwaW4gPSBmdW5jdGlvbiAoKSB7IHJldHVybiBzcGluOyB9OwogICAgVjMucmVkcmF3ID0gc2NoZWR1bGU7CiAgICBWMy5kcmF3Tm93ID0gZHJhdzsKCiAgICBjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcmRvd24nLCBlID0+IHsKICAgICAgY2FudmFzLnNldFBvaW50ZXJDYXB0dXJlKGUucG9pbnRlcklkKTsKICAgICAgcG9pbnRlcnMuc2V0KGUucG9pbnRlcklkLCB7IHg6IGUuY2xpZW50WCwgeTogZS5jbGllbnRZIH0pOwogICAgICBpZiAocG9pbnRlcnMuc2l6ZSA9PT0gMikgewogICAgICAgIGNvbnN0IGl0ID0gWy4uLnBvaW50ZXJzLnZhbHVlcygpXTsKICAgICAgICBwaW5jaFN0YXJ0ID0gTWF0aC5oeXBvdChpdFswXS54IC0gaXRbMV0ueCwgaXRbMF0ueSAtIGl0WzFdLnkpOwogICAgICAgIHpvb21TdGFydCA9IHpvb207CiAgICAgIH0KICAgIH0pOwogICAgY2FudmFzLmFkZEV2ZW50TGlzdGVuZXIoJ3BvaW50ZXJtb3ZlJywgZSA9PiB7CiAgICAgIGNvbnN0IHByZXYgPSBwb2ludGVycy5nZXQoZS5wb2ludGVySWQpOwogICAgICBpZiAoIXByZXYpIHJldHVybjsKICAgICAgY29uc3QgY3VyID0geyB4OiBlLmNsaWVudFgsIHk6IGUuY2xpZW50WSB9OwogICAgICBpZiAocG9pbnRlcnMuc2l6ZSA+PSAyKSB7CiAgICAgICAgcG9pbnRlcnMuc2V0KGUucG9pbnRlcklkLCBjdXIpOwogICAgICAgIGNvbnN0IGl0ID0gWy4uLnBvaW50ZXJzLnZhbHVlcygpXTsKICAgICAgICBjb25zdCBkID0gTWF0aC5oeXBvdChpdFswXS54IC0gaXRbMV0ueCwgaXRbMF0ueSAtIGl0WzFdLnkpOwogICAgICAgIGlmIChwaW5jaFN0YXJ0ID4gNCkgem9vbSA9IE1hdGgubWF4KDAuMzUsIE1hdGgubWluKDQsIHpvb21TdGFydCAqIGQgLyBwaW5jaFN0YXJ0KSk7CiAgICAgICAgc2NoZWR1bGUoKTsKICAgICAgICByZXR1cm47CiAgICAgIH0KICAgICAgcG9pbnRlcnMuc2V0KGUucG9pbnRlcklkLCBjdXIpOwogICAgICB5YXcgKz0gKGN1ci54IC0gcHJldi54KSAqIDAuMDEwOwogICAgICBwaXRjaCA9IE1hdGgubWF4KC0xLjM1LCBNYXRoLm1pbigxLjM1LCBwaXRjaCArIChjdXIueSAtIHByZXYueSkgKiAwLjAxMCkpOwogICAgICBzY2hlZHVsZSgpOwogICAgfSk7CiAgICBjb25zdCB1cCA9IGUgPT4geyBwb2ludGVycy5kZWxldGUoZS5wb2ludGVySWQpOyBwaW5jaFN0YXJ0ID0gMDsgfTsKICAgIGNhbnZhcy5hZGRFdmVudExpc3RlbmVyKCdwb2ludGVydXAnLCB1cCk7CiAgICBjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcmNhbmNlbCcsIHVwKTsKICAgIGNhbnZhcy5hZGRFdmVudExpc3RlbmVyKCd3aGVlbCcsIGUgPT4gewogICAgICBlLnByZXZlbnREZWZhdWx0KCk7CiAgICAgIHpvb20gPSBNYXRoLm1heCgwLjM1LCBNYXRoLm1pbig0LCB6b29tICogTWF0aC5leHAoLWUuZGVsdGFZICogMC4wMDE2KSkpOwogICAgICBzY2hlZHVsZSgpOwogICAgfSwgeyBwYXNzaXZlOiBmYWxzZSB9KTsKICAgIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLCBzY2hlZHVsZSk7CiAgICByZXR1cm4gVjM7CiAgfTsKCiAgd2luZG93LlZpZXczRCA9IFYzOwp9KSgpOwo=
+/* view3d.js - small self-contained 3D preview (canvas 2D, painter's algorithm).
+   No external library, works offline and from file://. Global: View3D
+   Scene: {parts:[{key,name,pts:[[x,y]],O,U,V,dir,thick,text:[[[x,y]]]}]}  units mm, Z up. */
+(function () {
+  const V3 = {};
+  const WOOD = [214, 180, 138];
+  const LIGHT = (function () { const l = [-0.35, -0.5, 0.78], n = Math.hypot(l[0], l[1], l[2]); return [l[0] / n, l[1] / n, l[2] / n]; })();
+
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+
+  V3.buildFaces = function (scene) {
+    const faces = [];
+    for (const p of scene.parts) {
+      const O = p.O, U = p.U, V = p.V, D = p.dir, th = p.thick || 1;
+      const at = (q, d) => [
+        O[0] + U[0] * q[0] + V[0] * q[1] + D[0] * d,
+        O[1] + U[1] * q[0] + V[1] * q[1] + D[1] * d,
+        O[2] + U[2] * q[0] + V[2] * q[1] + D[2] * d
+      ];
+      const n = p.pts.length;
+      faces.push({ v: p.pts.map(q => at(q, 0)), n: [-D[0], -D[1], -D[2]], side: false, part: p.key });
+      faces.push({ v: p.pts.map(q => at(q, th)), n: [D[0], D[1], D[2]], side: false, part: p.key });
+      for (let i = 0; i < n; i++) {
+        const a = p.pts[i], b = p.pts[(i + 1) % n];
+        const quad = [at(a, 0), at(b, 0), at(b, th), at(a, th)];
+        const e1 = [quad[1][0] - quad[0][0], quad[1][1] - quad[0][1], quad[1][2] - quad[0][2]];
+        const e2 = [quad[3][0] - quad[0][0], quad[3][1] - quad[0][1], quad[3][2] - quad[0][2]];
+        faces.push({ v: quad, n: cross(e1, e2), side: true, part: p.key });
+      }
+    }
+    return faces;
+  };
+
+  V3.create = function (canvas) {
+    const ctx = canvas.getContext('2d');
+    let scene = null, faces = [], yaw = -0.72, pitch = 0.42, zoom = 1;
+    let center = [0, 0, 0], radius = 100, spin = false, spinRaf = 0, pend = 0;
+    const pointers = new Map();
+    let pinchStart = 0, zoomStart = 1;
+
+    function bounds() {
+      let x0 = 1e18, y0 = 1e18, z0 = 1e18, x1 = -1e18, y1 = -1e18, z1 = -1e18;
+      for (const f of faces) for (const v of f.v) {
+        if (v[0] < x0) x0 = v[0]; if (v[1] < y0) y0 = v[1]; if (v[2] < z0) z0 = v[2];
+        if (v[0] > x1) x1 = v[0]; if (v[1] > y1) y1 = v[1]; if (v[2] > z1) z1 = v[2];
+      }
+      if (x0 > x1) return { c: [0, 0, 0], r: 50 };
+      const c = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+      let r = 1;
+      for (const f of faces) for (const v of f.v) r = Math.max(r, Math.hypot(v[0] - c[0], v[1] - c[1], v[2] - c[2]));
+      return { c, r };
+    }
+
+    function resize() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: canvas.clientWidth, h: canvas.clientHeight };
+    }
+
+    function draw() {
+      pend = 0;
+      const size = resize();
+      const W = size.w, H = size.h;
+      ctx.clearRect(0, 0, W, H);
+      if (!faces.length) return;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const f = radius * 4.2;
+      const k = Math.min(W, H) * 0.46 / radius * zoom;
+      const proj = v => {
+        const dx = v[0] - center[0], dy = v[1] - center[1], dz = v[2] - center[2];
+        const x1 = dx * cy + dy * sy;
+        const y1 = -dx * sy + dy * cy;
+        const Xs = x1;
+        const Ys = -(dz * cp - y1 * sp);
+        const Zs = y1 * cp + dz * sp;
+        const s = f / (f + Zs);
+        return [W / 2 + Xs * s * k, H / 2 + Ys * s * k, Zs];
+      };
+      const list = [];
+      for (const fc of faces) {
+        const pts = [], n = fc.v.length;
+        let z = 0, ok = true;
+        for (const v of fc.v) {
+          const p = proj(v);
+          pts.push(p); z += p[2];
+          if (!isFinite(p[0]) || !isFinite(p[1])) ok = false;
+        }
+        if (!ok) continue;
+        list.push({ pts, z: z / n, fc });
+      }
+      list.sort((a, b) => b.z - a.z);
+      for (const item of list) {
+        const fc = item.fc;
+        let nv = fc.n;
+        const nl = Math.hypot(nv[0], nv[1], nv[2]) || 1;
+        const d = Math.abs((nv[0] * LIGHT[0] + nv[1] * LIGHT[1] + nv[2] * LIGHT[2]) / nl);
+        const shade = (fc.side ? 0.55 : 0.66) + 0.42 * d;
+        const col = 'rgb(' + Math.round(WOOD[0] * shade) + ',' + Math.round(WOOD[1] * shade) + ',' + Math.round(WOOD[2] * shade) + ')';
+        ctx.beginPath();
+        ctx.moveTo(item.pts[0][0], item.pts[0][1]);
+        for (let i = 1; i < item.pts.length; i++) ctx.lineTo(item.pts[i][0], item.pts[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = 'rgba(120,88,52,0.55)';
+        ctx.stroke();
+      }
+      // engraved text on the outer face of its plate
+      for (const p of scene.parts) {
+        if (!p.text || !p.text.length) continue;
+        const O = p.O, U = p.U, V = p.V, D = p.dir;
+        const at = (q) => [
+          O[0] + U[0] * q[0] + V[0] * q[1] - D[0] * 0.25,
+          O[1] + U[1] * q[0] + V[1] * q[1] - D[1] * 0.25,
+          O[2] + U[2] * q[0] + V[2] * q[1] - D[2] * 0.25
+        ];
+        ctx.strokeStyle = 'rgba(74,48,24,0.9)';
+        ctx.lineWidth = 0.8;
+        for (const loop of p.text) {
+          if (!loop.length) continue;
+          ctx.beginPath();
+          for (let i = 0; i < loop.length; i++) {
+            const s = proj(at(loop[i]));
+            if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      }
+    }
+
+    function schedule() { if (!pend) pend = requestAnimationFrame(draw); }
+
+    V3.setScene = function (s) {
+      scene = s;
+      faces = s && s.parts && s.parts.length ? V3.buildFaces(s) : [];
+      const b = bounds();
+      center = b.c; radius = b.r;
+      zoom = 1;
+      schedule();
+    };
+    V3.stats = function () { return { parts: scene ? scene.parts.length : 0, faces: faces.length, radius: Math.round(radius) }; };
+    V3.setView = function (y, p, z) { if (y != null) yaw = y; if (p != null) pitch = p; if (z != null) zoom = z; schedule(); };
+    V3.resetView = function () { yaw = -0.72; pitch = 0.42; zoom = 1; schedule(); };
+    V3.setSpin = function (on) {
+      spin = !!on;
+      cancelAnimationFrame(spinRaf);
+      if (!spin) return;
+      const step = () => { if (!spin) return; yaw += 0.014; draw(); spinRaf = requestAnimationFrame(step); };
+      spinRaf = requestAnimationFrame(step);
+    };
+    V3.isSpin = function () { return spin; };
+    V3.redraw = schedule;
+    V3.drawNow = draw;
+
+    canvas.addEventListener('pointerdown', e => {
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const it = [...pointers.values()];
+        pinchStart = Math.hypot(it[0].x - it[1].x, it[0].y - it[1].y);
+        zoomStart = zoom;
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const cur = { x: e.clientX, y: e.clientY };
+      if (pointers.size >= 2) {
+        pointers.set(e.pointerId, cur);
+        const it = [...pointers.values()];
+        const d = Math.hypot(it[0].x - it[1].x, it[0].y - it[1].y);
+        if (pinchStart > 4) zoom = Math.max(0.35, Math.min(4, zoomStart * d / pinchStart));
+        schedule();
+        return;
+      }
+      pointers.set(e.pointerId, cur);
+      yaw += (cur.x - prev.x) * 0.010;
+      pitch = Math.max(-1.35, Math.min(1.35, pitch + (cur.y - prev.y) * 0.010));
+      schedule();
+    });
+    const up = e => { pointers.delete(e.pointerId); pinchStart = 0; };
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoom = Math.max(0.35, Math.min(4, zoom * Math.exp(-e.deltaY * 0.0016)));
+      schedule();
+    }, { passive: false });
+    window.addEventListener('resize', schedule);
+    return V3;
+  };
+
+  window.View3D = V3;
+})();
