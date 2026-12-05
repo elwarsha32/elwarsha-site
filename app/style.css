@@ -119,3 +119,12 @@ form .btn,form button.btn{min-height:48px}
   .fc .fdl .btn{min-height:40px}
   .pagehead .actions .btn{flex:1 1 auto;justify-content:center}
 }
+
+/* library cards: keep long titles on one line */
+.fc .in h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.fc .in p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* library previews: whole design on white */
+.fc .th,.catc .th{background:#fff}
+.fc .th img,.catc .th img{object-fit:contain;background:#fff;padding:2px}
+.fc.boxc .th img{background:#fff}
