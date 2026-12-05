@@ -8,7 +8,26 @@
 <link rel="icon" type="image/svg+xml" href="../icons/icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/icon-192.png">
 <meta name="theme-color" content="#17191D"><link rel=stylesheet href="../style.css">
 <style>
-header nav a.on{color:var(--goldt);background:#f5a62314}
+header nav a{padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+header nav a:hover{color:var(--goldt);background:#f5a62314;border-color:#f5a62333}
+header nav a.on{color:var(--goldt);background:#f5a6231a;border-color:#f5a62355;font-weight:700}
+.home-about{padding:28px 6% 0;max-width:1180px;margin:auto}
+.about{padding:24px 22px;max-width:840px;margin:auto;text-align:center}
+.about h2{margin:0 0 10px;font-size:clamp(20px,3vw,26px)}
+.about p{color:var(--mut);line-height:1.95;margin:0 0 14px;font-size:15px}
+.about .srv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.about .srv span{font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--tx);background:#ffffff06}
+.home-show{padding:28px 6% 34px;max-width:1180px;margin:auto}
+.showgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.showgrid{grid-template-columns:repeat(3,1fr)}}
+.card.sh{display:flex;flex-direction:column}
+.card.sh .th{position:relative;aspect-ratio:16/7;background:#111;overflow:hidden}
+.card.sh .th img{width:100%;height:100%;object-fit:cover;display:block}
+.card.sh .badge{position:absolute;inset-inline-start:8px;top:8px;background:#0b0d10cc;color:var(--goldt);border:1px solid #f5a62355;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
+.card.sh .in{padding:10px 12px;display:block}
+.card.sh h3{font-size:13px;margin:0}
+.card.sh p{font-size:11px;color:var(--mut);margin:3px 0 0}
+@media(max-width:560px){.showgrid{grid-template-columns:repeat(2,1fr)}.about{padding:20px 16px}}
 .pagehead{padding:34px 6% 10px;max-width:1180px;margin:auto}
 .pagehead h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px)}
 .pagehead p{margin:0;color:var(--mut);max-width:760px;line-height:1.8}
