@@ -18,7 +18,7 @@ home.addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)open
 mountDesigns(dl);
 const MR=(c.machinesRef||[]).some(x=>!x.hidden);
 tl.innerHTML=H('box','أدوات الورشة')+toolsHtml('')+(MR?H('laser','الماكينات')+'<div id=mz></div>':'');if(MR)mountMachines($('#mz'));
-fl.innerHTML=(hasWorks()?H('yt','أعمالنا')+worksHtml():'')+(casesHtml()?H('img','قصص شغل')+casesHtml():'')+(reviewsHtml()?H('star','آراء العملاء')+reviewsHtml():'')+filesHtml()+H('wa','تواصل')+contactHtml();
-rq.innerHTML=H('send','طلب شغل أو تصميم')+formHtml();bindForm();basketBar();show();startI18n()});
+fl.innerHTML=(hasWorks()?H('yt','أعمالنا')+worksHtml():'')+(casesHtml()?H('img','قصص شغل')+casesHtml():'')+(reviewsHtml()?H('star','آراء العملاء')+reviewsHtml():'')+H('folder','مكتبة ملفات القص')+'<div id=lib></div>'+H('wa','تواصل')+contactHtml();
+rq.innerHTML=H('send','طلب شغل أو تصميم')+formHtml();bindForm();basketBar();mountLibrary($('#lib'));show();startI18n()});
 addEventListener('hashchange',show);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></html>

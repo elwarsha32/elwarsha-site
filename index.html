@@ -25,12 +25,12 @@ m.innerHTML=S('new','جديد','أحدث التصاميم المضافة','laser
 +S('cases','قصص شغل','قبل وبعد','img',CA)
 +S('reviews','آراء العملاء','','star',RV)
 +S('tools','أدوات الورشة','مجانية وبتشتغل من غير إنترنت','box',toolsHtml(''))
-+S('files','الملفات والبرامج','حمّل الملفات والبرامج','folder',hasF?filesHtml():'')
++S('files','مكتبة ملفات القص','نزّل ملفات DXF وSVG جاهزة','folder','<div id=lib><p class=mut>جاري تحميل المكتبة…</p></div>')
 +S('req','طلبات الشغل والتصميم','املا البيانات ويوصلنا الطلب على واتساب','send',formHtml())
 +S('contact','تواصل معنا','','wa',contactHtml());
-nav.innerHTML=[['designs','التصاميم'],['services','الخدمات'],MF_||MR?['machines','الماكينات']:null,W?['works','أعمالنا']:null,CA?['cases','قصص شغل']:null,['tools','الأدوات'],['contact','تواصل']].filter(Boolean).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');
+nav.innerHTML=[['designs','التصاميم'],['files','الملفات'],['services','الخدمات'],MF_||MR?['machines','الماكينات']:null,W?['works','أعمالنا']:null,CA?['cases','قصص شغل']:null,['tools','الأدوات'],['contact','تواصل']].filter(Boolean).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');
 ft.innerHTML=`<div class=acts><a class=btn href="${wa('السلام عليكم')}" target="_blank" rel="noopener">${ic('wa',18)} واتساب</a>${c.contact.youtube?`<a class="btn o" href="${esc(c.contact.youtube)}" target="_blank" rel="noopener">${ic('yt',18)} يوتيوب</a>`:''}</div>${c.contact.address?`<p>${esc(c.contact.address)}${c.contact.hours?' · '+esc(c.contact.hours):''}</p>`:''}© الورشة`;
-mountDesigns(dz);if(MR)mountMachines(mz);basketBar();
+mountDesigns(dz);mountLibrary($('#lib'));if(MR)mountMachines(mz);basketBar();
 m.addEventListener('click',e=>{const d=e.target.closest('#new [data-d]');if(d)openDesign(+d.dataset.d)});bindForm();
 const t=$('#top');t.innerHTML=ic('up',20);t.onclick=()=>scrollTo({top:0});addEventListener('scroll',()=>t.style.display=scrollY>700?'grid':'none');
 const h=location.hash.match(/^#d(\d+)$/);if(h)openDesign(+h[1]);startI18n()})</script></html>
