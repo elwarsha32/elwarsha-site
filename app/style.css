@@ -128,3 +128,9 @@ form .btn,form button.btn{min-height:48px}
 .fc .th,.catc .th{background:#fff}
 .fc .th img,.catc .th img{object-fit:contain;background:#fff;padding:2px}
 .fc.boxc .th img{background:#fff}
+
+/* finished-piece previews on a dark stage */
+.fc .th,.catc .th{background:#1d1d1d}
+.fc .th img,.catc .th img{object-fit:contain;background:#1d1d1d;padding:0}
+.fc.boxc .th img{background:#1d1d1d}
+.mbox .th{background:#1d1d1d}
