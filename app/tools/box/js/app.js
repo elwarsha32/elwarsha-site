@@ -173,7 +173,7 @@
       view3d.setScene(lastBox.scene);
       view3d.drawNow();
     } else if (mode === 'flat' && lastBox) {
-      $('preview').innerHTML = window.ExportKit.svg(lastBox.items, { sheet: lastBox.sheet, pad: 5 });
+      $('preview').innerHTML = window.ExportKit.svg(lastBox.items, { sheet: lastBox.sheet, pad: 5, preview: true });
     }
   }
 
@@ -185,7 +185,7 @@
     lastBox = r;
     $('partsList').innerHTML = r.panels.map(p => '<span class="partchip">' + p.name + ' (' + Math.round(p.w) + '×' + Math.round(p.h) + ')</span>').join(' ') +
       '<span class="partchip">قطع: ' + r.panels.length + '</span>';
-    $('preview').innerHTML = window.ExportKit.svg(r.items, { sheet: r.sheet, pad: 5 });
+    $('preview').innerHTML = window.ExportKit.svg(r.items, { sheet: r.sheet, pad: 5, preview: true });
     if (view3d) view3d.setScene(r.scene);
     showView(viewMode);
     $('previewBoxBtn').disabled = false;
@@ -248,7 +248,7 @@
     const items = [{ loops: lines, layer: 'cut', open: true }];
     if ($('hgFrame').checked) items.push({ loops: [[[0, 0], [o.w, 0], [o.w, o.h], [0, o.h]]], layer: 'cut' });
     lastHinge = items;
-    $('preview').innerHTML = window.ExportKit.svg(items, { pad: 5 });
+    $('preview').innerHTML = window.ExportKit.svg(items, { pad: 5, preview: true });
     $('partsList').innerHTML = '<span class="partchip">خطوط قص: ' + lines.length + '</span>';
     showView('flat');
   }
@@ -276,6 +276,46 @@
   }
 
   const imported = [];
+  // Group loops into shapes: closed loops that sit inside another closed loop are holes/details of that shape.
+  function splitShapes(im) {
+    const withBB = im.loops.map(l => {
+      let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+      for (const p of l.pts) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+      return { l, x0, y0, x1, y1, area: (x1 - x0) * (y1 - y0) };
+    });
+    const outers = withBB.filter(o => !o.l.open).sort((a, b) => a.area - b.area);
+    const groups = new Map(); outers.forEach(o => groups.set(o, []));
+    function contains(c, o) {
+      const cx = (o.x0 + o.x1) / 2, cy = (o.y0 + o.y1) / 2, pts = c.l.pts;
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+        if (((yi > cy) !== (yj > cy)) && (cx < (xj - xi) * (cy - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    const shapes = [];
+    withBB.forEach(o => {
+      let host = null;
+      for (const c of outers) { if (c !== o && c.area > o.area && c.x0 <= o.x0 && c.y0 <= o.y0 && c.x1 >= o.x1 && c.y1 >= o.y1 && contains(c, o)) { host = c; break; } }
+      if (host) { groups.get(host).push(o.l); return; }
+      if (groups.has(o)) { groups.get(o).unshift(o.l); shapes.push({ loops: groups.get(o), w: 0, h: 0 }); }
+      else shapes.push({ loops: [o.l], w: 0, h: 0 });
+    });
+    shapes.forEach(sh => {
+      let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+      for (const l of sh.loops) for (const p of l.pts) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+      sh.w = x1 - x0; sh.h = y1 - y0;
+    });
+    return shapes;
+  }
+  function shapeThumb(sh) {
+    const W = 56, H = 40, k = Math.min(W / (sh.w || 1), H / (sh.h || 1));
+    let x0 = 1e18, y0 = 1e18;
+    for (const l of sh.loops) for (const p of l.pts) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); }
+    const d = sh.loops.map(l => 'M' + l.pts.map(p => ((p[0] - x0) * k).toFixed(2) + ',' + (H - (p[1] - y0) * k).toFixed(2)).join('L') + (l.open ? '' : 'Z')).join('');
+    return '<svg class="thumb" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"><path d="' + d + '" fill="none" stroke="#2b6cb0" stroke-width="1.2"/></svg>';
+  }
   function rotPlace(ls, pl, layer, items) {
     const rad = (pl.angle || 0) * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad), cx = pl.w / 2, cy = pl.h / 2;
     const rot = ls.map(l => ({ open: l.open, pts: l.pts.map(q => { const dx = q[0] - cx, dy = q[1] - cy; return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos]; }) }));
@@ -286,12 +326,19 @@
     for (const f of files) {
       try {
         const im = window.Importer.parse(await f.text(), f.name);
-        imported.push(im);
-        const row = document.createElement('div');
-        row.className = 'improw nestrow';
-        row.innerHTML = '<span dir="ltr">' + f.name.replace(/[<>&]/g, '') + ' (' + im.w.toFixed(1) + '×' + im.h.toFixed(1) + ' مم)</span> <small class="hint">' + im.unitNote + (im.warnings.length ? ' ⚠ ' + im.warnings.join('، ') : '') + '</small> × <input class="impq" type="number" value="1" min="0"> <select class="impl"><option value="cut">قص</option><option value="engrave">نقش</option></select> <button class="delbtn">✕</button>';
-        row.querySelector('.delbtn').onclick = () => { const k = Array.from($('impRows').children).indexOf(row); imported.splice(k, 1); row.remove(); };
-        $('impRows').appendChild(row);
+        const shapes = splitShapes(im);
+        const safe = f.name.replace(/[<>&]/g, '');
+        shapes.forEach((sh, si) => {
+          imported.push(sh);
+          const row = document.createElement('div');
+          row.className = 'improw nestrow';
+          const label = safe + (shapes.length > 1 ? ' — قطعة ' + (si + 1) : '') + ' (' + sh.w.toFixed(1) + '×' + sh.h.toFixed(1) + ' مم)';
+          row.innerHTML = '<span dir="ltr">' + label + '</span>' + shapeThumb(sh) +
+            (si === 0 ? ' <small class="hint">' + im.unitNote + (im.warnings.length ? ' ⚠ ' + im.warnings.join('، ') : '') + '</small>' : '') +
+            ' × <input class="impq" type="number" value="1" min="0"> <select class="impl"><option value="cut">قص</option><option value="engrave">نقش</option></select> <button class="delbtn">✕</button>';
+          row.querySelector('.delbtn').onclick = () => { const k = Array.from($('impRows').children).indexOf(row); imported.splice(k, 1); row.remove(); };
+          $('impRows').appendChild(row);
+        });
       } catch (e) { alert('مقدرتش أقرا ' + f.name + ': ' + e.message); }
     }
     $('impFile').value = '';
@@ -301,11 +348,16 @@
   async function runNesting() {
     const sheet = { w: num('nsSheetW'), h: num('nsSheetH') };
     if (sheet.w <= 0 || sheet.h <= 0) { alert('دخل مقاس اللوح'); return; }
-    let angles = Array.from(document.querySelectorAll('.angchk:checked')).map(c => parseFloat(c.value));
-    ($('nsAngCustom').value || '').split(/[,،\s]+/).forEach(s => { const v = parseFloat(s); if (!isNaN(v)) angles.push(v); });
-    const stp = parseFloat($('nsAngStep').value);
-    if (stp > 0) for (let v = 0; v < 360; v += stp) angles.push(v);
-    angles = Array.from(new Set(angles.map(v => ((v % 360) + 360) % 360)));
+    let angles;
+    if ($('nsAngAuto') && $('nsAngAuto').checked) {
+      angles = []; for (let v = 0; v < 360; v += 15) angles.push(v);
+    } else {
+      angles = Array.from(document.querySelectorAll('.angchk:checked')).map(c => parseFloat(c.value));
+      ($('nsAngCustom').value || '').split(/[,،\s]+/).forEach(s => { const v = parseFloat(s); if (!isNaN(v)) angles.push(v); });
+      const stp = parseFloat($('nsAngStep').value);
+      if (stp > 0) for (let v = 0; v < 360; v += stp) angles.push(v);
+      angles = Array.from(new Set(angles.map(v => ((v % 360) + 360) % 360)));
+    }
     if (!angles.length) angles = [0];
     const pieces = [];
     document.querySelectorAll('#pieceRows .nestrow').forEach((r, i) => {
@@ -352,7 +404,7 @@
       }
     }
     lastNest = { items, sheet };
-    $('preview').innerHTML = window.ExportKit.svg(items, { sheet, pad: 5 });
+    $('preview').innerHTML = window.ExportKit.svg(items, { sheet, pad: 5, preview: true });
     const eff = (100 * used / (sheet.w * sheet.h)).toFixed(1);
     $('partsList').innerHTML = '<span class="partchip">ألواح: ' + res.sheets.length + '</span> <span class="partchip">استغلال: ' + eff + '%</span>' +
       (res.unplaced.length ? ' <span class="partchip warn">مفيش مكان لـ ' + res.unplaced.length + ' قطعة</span>' : '');
@@ -385,7 +437,7 @@
     }
     g.setTab(0, 0);
     lastKerf = { items };
-    $('preview').innerHTML = window.ExportKit.svg(items, { pad: 5 });
+    $('preview').innerHTML = window.ExportKit.svg(items, { pad: 5, preview: true });
     $('partsList').innerHTML = '<span class="partchip">' + n + ' زوج • كيرف ' + k0.toFixed(2) + ' إلى ' + k1.toFixed(2) + '</span>';
     showView('flat');
   }
@@ -437,6 +489,10 @@
     $('exportHingeSvg').onclick = () => exportHinge('svg');
     $('exportHingeDxf').onclick = () => exportHinge('dxf');
     $('impFile').onchange = () => importFiles(Array.from($('impFile').files));
+    if ($('nsAngAuto')) $('nsAngAuto').onchange = () => {
+      const off = $('nsAngAuto').checked;
+      document.querySelectorAll('#nsAngManual .angchk, #nsAngCustom, #nsAngStep').forEach(el => { el.disabled = off; });
+    };
     $('addPiece').onclick = () => addPieceRow();
     $('addTextRow').onclick = () => addTextRow();
     $('runNest').onclick = () => runNesting().catch(e => alert('حصلت مشكلة: ' + e.message));

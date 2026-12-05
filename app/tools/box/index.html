@@ -141,6 +141,12 @@
   <!-- ===== NESTING ===== -->
   <section id="sec-nest" class="section" style="display:none">
     <div class="card">
+      <h2>استيراد ملف (SVG / DXF)</h2>
+      <p class="hint">ارفع ملف التصميم اللى عايز تترتبه. بيتقرا بالمم، والقطعة بتتحط على اللوح بالعدد اللى تحدده وبأى زاوية من اللى تحت.</p>
+      <input id="impFile" type="file" accept=".svg,.dxf,image/svg+xml" multiple>
+      <div id="impRows"></div>
+    </div>
+    <div class="card">
       <h2>اللوح</h2>
       <div class="grid3">
         <label>طول اللوح (مم)<input id="nsSheetW" type="number" value="600"></label>
@@ -152,6 +158,9 @@
         <div>
           <p class="hint">زوايا التدوير المسموحة:</p>
           <div class="chips">
+            <label class="chip"><input id="nsAngAuto" type="checkbox"> تلقائي (أوفر استغلال)</label>
+          </div>
+          <div class="chips" id="nsAngManual">
             <label class="chip"><input class="angchk" type="checkbox" value="0" checked> 0°</label>
             <label class="chip"><input class="angchk" type="checkbox" value="5"> 5°</label>
             <label class="chip"><input class="angchk" type="checkbox" value="10"> 10°</label>
@@ -174,12 +183,6 @@
       <h2>القطع (مستطيلات)</h2>
       <div id="pieceRows"></div>
       <button id="addPiece">+ قطعة</button>
-    </div>
-    <div class="card">
-      <h2>استيراد ملف (SVG / DXF)</h2>
-      <p class="hint">ارفع ملف التصميم اللى عايز تترتبه. بيتقرا بالمم، والقطعة بتتحط على اللوح بالعدد اللى تحدده وبأى زاوية من اللى فوق.</p>
-      <input id="impFile" type="file" accept=".svg,.dxf,image/svg+xml" multiple>
-      <div id="impRows"></div>
     </div>
     <div class="card">
       <h2>كلمات / أسماء</h2>

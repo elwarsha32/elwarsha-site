@@ -21,10 +21,12 @@
     const b = E.bbox(items);
     const pad = opts.pad != null ? opts.pad : 5;
     const w = b.x1 - b.x0 + 2 * pad, h = b.y1 - b.y0 + 2 * pad;
+    const nss = opts.preview ? ' vector-effect="non-scaling-stroke"' : '';
+    const itemW = opts.preview ? 1.6 : 0.1, sheetW = opts.preview ? 1.2 : 0.2, sheetCol = opts.preview ? '#555555' : '#999999';
     let s = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    s += '<svg xmlns="http://www.w3.org/2000/svg" width="' + r3(w) + 'mm" height="' + r3(h) + 'mm" viewBox="0 0 ' + r3(w) + ' ' + r3(h) + '">\n';
+    s += '<svg xmlns="http://www.w3.org/2000/svg" width="' + r3(w) + 'mm" height="' + r3(h) + 'mm" viewBox="0 0 ' + r3(w) + ' ' + r3(h) + '"' + (opts.preview ? ' style="background:#ffffff"' : '') + '>\n';
     if (opts.sheet) {
-      s += '<rect x="' + r3(pad) + '" y="' + r3(pad) + '" width="' + r3(opts.sheet.w) + '" height="' + r3(opts.sheet.h) + '" fill="none" stroke="#999999" stroke-width="0.2" stroke-dasharray="3 2"/>\n';
+      s += '<rect x="' + r3(pad) + '" y="' + r3(pad) + '" width="' + r3(opts.sheet.w) + '" height="' + r3(opts.sheet.h) + '" fill="none" stroke="' + sheetCol + '" stroke-width="' + sheetW + '" stroke-dasharray="6 4"' + nss + '/>\n';
     }
     let idn = 1;
     for (const it of items) {
@@ -35,7 +37,7 @@
         if (!it.open) d += 'Z';
       }
       const col = COLORS[it.layer] || COLORS.cut;
-      s += '<path id="' + (it.id ? it.id + '-' + (idn++) : 'item' + (idn++)) + '" d="' + d + '" fill="' + (it.layer === 'engrave' ? col : 'none') + '" fill-opacity="0.25" stroke="' + col + '" stroke-width="0.1"/>\n';
+      s += '<path id="' + (it.id ? it.id + '-' + (idn++) : 'item' + (idn++)) + '" d="' + d + '" fill="' + (it.layer === 'engrave' ? col : 'none') + '" fill-opacity="0.25" stroke="' + col + '" stroke-width="' + itemW + '"' + nss + '/>\n';
     }
     s += '</svg>\n';
     return s;
