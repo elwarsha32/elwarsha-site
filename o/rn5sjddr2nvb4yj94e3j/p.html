@@ -1,0 +1,127 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>معاينة الماكينات</title>
+<meta name="robots" content="noindex,nofollow"><style>
+  :root{
+    --bg:#f1f3f7; --card:#fff; --ink:#0f172a; --muted:#667085; --line:#e4e7ec;
+    --brand:#f97316; --brand-d:#ea580c; --blue:#2563eb; --green:#15803d; --red:#b91c1c;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Cairo','Noto Kufi Arabic',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.6}
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
+  header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;
+    padding:12px 0;border-bottom:3px solid var(--brand)}
+  .hd{display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:760px;margin:0 auto;padding:0 14px}
+  .hd .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .hd .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#f97316,#ea580c);
+    display:grid;place-items:center;font-weight:900;font-size:18px;flex:0 0 auto}
+  .hd h1{margin:0;font-size:17px;font-weight:900;white-space:nowrap}
+  .hd .who{font-size:11.5px;color:#cbd5e1;font-weight:700}
+  .hd .out{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+    border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:800}
+  .tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px 0;max-width:760px;margin:0 auto}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;
+    font-weight:800;font-size:13.5px;color:#475467}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:14px;margin:12px 0}
+  .card h2{margin:0 0 10px;font-size:15px;font-weight:900}
+  .hint{font-size:12px;color:var(--muted);font-weight:600;margin:4px 0 10px}
+  label.f{display:block;margin:0 0 10px}
+  label.f span{display:block;font-size:12px;font-weight:800;color:#475467;margin-bottom:4px}
+  input[type=text],input[type=number],input[type=password],textarea,select{
+    width:100%;padding:10px 12px;border:1px solid #d0d5dd;border-radius:11px;background:#fff;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+  textarea{min-height:70px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:14px;background:#e9edf3;color:#344054}
+  .btn.pri{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+  .btn.dan{background:#fee4e2;color:#b42318}
+  .btn.gho{background:#fff;border:1px solid #d0d5dd}
+  .btn:disabled{opacity:.55}
+  .item{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:9px;margin:8px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .item:active{background:#fafbfc}
+  .th{width:74px;height:50px;border-radius:11px;background:#f2f4f7;border:1px solid #eaecf0;
+    object-fit:contain;flex:0 0 auto}
+  .it-b{flex:1;min-width:0}
+  .it-t{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it-m{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+  .pill.h{background:#fef0c7;color:#b54708}
+  .pill.p{background:#dcfce7;color:#15803d}
+  .search{display:flex;gap:8px;margin:12px 0 4px}
+  .search input{flex:1}
+  .add{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:900;white-space:nowrap}
+  .savebar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:#0f172a;color:#fff;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;
+    box-shadow:0 -8px 24px rgba(15,23,42,.18)}
+  .savebar.on{display:flex}
+  .savebar .t{flex:1;font-size:12.5px;font-weight:800;color:#e2e8f0}
+  .sheet{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:none}
+  .sheet.on{display:block}
+  .sheet-in{position:absolute;inset-inline:0;bottom:0;max-height:94vh;overflow:auto;background:#f7f8fa;
+    border-radius:20px 20px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+  .sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .sheet-hd b{font-size:16px;font-weight:900}
+  .x{border:0;background:#e9edf3;border-radius:10px;width:34px;height:34px;font-size:16px;font-weight:900}
+  .toast{position:fixed;inset-inline:0;bottom:76px;z-index:80;display:flex;justify-content:center;pointer-events:none}
+  .toast b{background:#0f172a;color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;
+    opacity:0;transform:translateY(8px);transition:.25s}
+  .toast.on b{opacity:1;transform:none}
+  .login{max-width:460px;margin:8vh auto;padding:0 14px}
+  .login .card{padding:20px}
+  .login h1{font-size:20px;margin:0 0 6px;font-weight:900}
+  .login p{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 14px}
+  .err{background:#fee4e2;color:#b42318;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:800;margin:10px 0}
+  .ok{background:#dcfce7;color:#15803d;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:800;margin:10px 0}
+  .empty{text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:26px 0}
+  .svc{display:grid;grid-template-columns:1fr;gap:8px;border:1px dashed #e4e7ec;border-radius:12px;padding:10px;margin:8px 0}
+  .thumb-lg{width:100%;max-height:190px;object-fit:contain;background:#f2f4f7;border:1px solid #eaecf0;border-radius:12px}
+  .sw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d0d5dd;border-radius:11px;padding:9px 12px;margin:0 0 10px}
+  .sw input{width:auto;transform:scale(1.25)}
+  .sw span{font-size:13px;font-weight:800;color:#344054}
+  .loadmore{display:block;width:100%;margin:10px 0;background:#fff;border:1px solid #d0d5dd;border-radius:12px;padding:11px;font-weight:900}
+  .spin{display:grid;place-items:center;padding:60px 0;color:var(--muted);font-weight:800;font-size:13px}
+  .spin i{width:26px;height:26px;border:3px solid #e4e7ec;border-top-color:var(--brand);border-radius:50%;
+    display:block;margin-bottom:10px;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:420px){ .row{grid-template-columns:1fr} }
+</style></head><body>
+<header><div class="hd"><div class="brand"><div class="mark">9</div><div><h1>لوحة التحكم</h1>
+<div class="who">elwarsha32 · متصل</div></div></div><button class="out">خروج</button></div></header>
+<div class="tabs"><button class="tab ">الموقع</button><button class="tab ">التصاميم</button><button class="tab ">النصوص والأسعار</button><button class="tab ">المكتبة</button><button class="tab on">الماكينات</button></div><div class="wrap" id="view"><div class="card"><h2>ملاحظة تحت الماكينات</h2><label class="f"><span>النص اللي بيظهر تحت القايمة</span><textarea id="mn" rows="3">مرجع عام لأنواع الماكينات من مواقع الشركات والموزعين، وليست بالضرورة ماكينات الورشة. الماكينات المعلّمة «ماكينة الورشة» هي اللي عندنا فعلا.</textarea></label></div><div class="card"><h2>الماكينات (10)</h2><p class="hint">المواصفات: كل سطر «الاسم: القيمة».</p><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">xTool P2</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="0" data-k="name" type="text" value="xTool P2"></label><label class="f"><span>الماركة</span><input data-m="0" data-k="brand" type="text" value="xTool"></label></div><label class="f"><span>النوع</span><select data-m="0" data-k="type"><option value="co2" selected>ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="0" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="0" data-k="source" type="text" dir="ltr" value="https://support.xtool.com/article/86"></label><label class="f"><span>صورة</span><input data-m="0" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="0" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="0" data-k="specs" rows="6">الليزر: 55 واط CO2 (أنبوب زجاج)
+مساحة الشغل: 600 × 305 مم
+أقصى سرعة: 600 مم/ث
+حركة محور Z: 75 مم
+أقصى سُمك قص (مرة واحدة): خشب جوز أسود 18 مم، أكريليك 20 مم</textarea></label><button class="btn dan" data-mdel="0" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">Nova 35</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="1" data-k="name" type="text" value="Nova 35"></label><label class="f"><span>الماركة</span><input data-m="1" data-k="brand" type="text" value="Thunder Laser"></label></div><label class="f"><span>النوع</span><select data-m="1" data-k="type"><option value="co2" selected>ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="1" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="1" data-k="source" type="text" dir="ltr" value="https://www.thunderlaserusa.com/wp-content/uploads/2023/12/Technical-Specs-Nova35.pdf"></label><label class="f"><span>صورة</span><input data-m="1" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="1" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="1" data-k="specs" rows="6">الليزر: 80 أو 100 واط CO2 (أنبوب زجاج مغلق)
+مساحة الشغل: 900 × 600 مم (35.4 × 23.6 بوصة)
+أقصى سرعة نقش: 1000 مم/ث
+الملفات: LightBurn مرفق، يستورد أي ملف رسومي
+التبريد: شيلر مياه CW5000</textarea></label><button class="btn dan" data-mdel="1" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">Speedy 400</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="2" data-k="name" type="text" value="Speedy 400"></label><label class="f"><span>الماركة</span><input data-m="2" data-k="brand" type="text" value="Trotec"></label></div><label class="f"><span>النوع</span><select data-m="2" data-k="type"><option value="co2" selected>ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="2" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="2" data-k="source" type="text" dir="ltr" value="https://www.troteclaser.com/static/pdf/speedy-400/Datasheet_Speedy400C-8070-VDP_en.pdf"></label><label class="f"><span>صورة</span><input data-m="2" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="2" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="2" data-k="specs" rows="6">مساحة الشغل: 1016 × 610 مم (40 × 24 بوصة)
+أقصى ارتفاع للقطعة: 305 مم
+أقصى سرعة: 4.32 م/ث
+البرنامج: Ruby (من الشركة)
+ملاحظة: نسخة flexx فيها ليزر فايبر إضافي للمعادن</textarea></label><button class="btn dan" data-mdel="2" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">Maker AF2028-60</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="3" data-k="name" type="text" value="Maker AF2028-60"></label><label class="f"><span>الماركة</span><input data-m="3" data-k="brand" type="text" value="OMTech"></label></div><label class="f"><span>النوع</span><select data-m="3" data-k="type"><option value="co2" selected>ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="3" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="3" data-k="source" type="text" dir="ltr" value="https://omtech.com/products/af2028-60-60w-co2-laser-engraver-cutting-machine-with-20-x-28-working-area"></label><label class="f"><span>صورة</span><input data-m="3" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="3" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="3" data-k="specs" rows="6">الليزر: 60 واط CO2
+مساحة الشغل: 20 × 28 بوصة (حوالي 508 × 711 مم)
+مميزات: فوكس تلقائي، تمرير من 4 اتجاهات</textarea></label><button class="btn dan" data-mdel="3" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">فئة 1390 (ماكينات CO2 صينية)</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="4" data-k="name" type="text" value="فئة 1390 (ماكينات CO2 صينية)"></label><label class="f"><span>الماركة</span><input data-m="4" data-k="brand" type="text" value="عدة موردين"></label></div><label class="f"><span>النوع</span><select data-m="4" data-k="type"><option value="co2" selected>ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="4" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="4" data-k="source" type="text" dir="ltr" value="https://www.arguslaser.net/argus-100w-150w-1390-cnc-co2-laser-cutting-machine-rf-laser-machine-co2-laser-engraver.html"></label><label class="f"><span>صورة</span><input data-m="4" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="4" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="4" data-k="specs" rows="6">مساحة الشغل: 1300 × 900 مم
+قدرة شائعة: 100 إلى 150 واط
+الخامات: خشب، أكريليك، جلد، قماش، ورق، بلاستيك (غير معادن)</textarea></label><button class="btn dan" data-mdel="4" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">Shapeoko Pro XXL</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="5" data-k="name" type="text" value="Shapeoko Pro XXL"></label><label class="f"><span>الماركة</span><input data-m="5" data-k="brand" type="text" value="Carbide 3D"></label></div><label class="f"><span>النوع</span><select data-m="5" data-k="type"><option value="co2">ليزر CO2</option><option value="router" selected>راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="5" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="5" data-k="source" type="text" dir="ltr" value="https://www.sparkfun.com/shapeoko-pro-xxl-with-router.html"></label><label class="f"><span>صورة</span><input data-m="5" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="5" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="5" data-k="specs" rows="6">مساحة القص: 838.2 × 838.2 × 101.6 مم (33 × 33 × 4 بوصة)
+الحجم الكلي: 1270 × 1066.8 × 482.6 مم</textarea></label><button class="btn dan" data-mdel="5" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">PRSalpha</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="6" data-k="name" type="text" value="PRSalpha"></label><label class="f"><span>الماركة</span><input data-m="6" data-k="brand" type="text" value="ShopBot"></label></div><label class="f"><span>النوع</span><select data-m="6" data-k="type"><option value="co2">ليزر CO2</option><option value="router" selected>راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="6" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="6" data-k="source" type="text" dir="ltr" value="https://datasheets.globalspec.com/ds/shopbot-tools/prsalpha-96-60/78eb8176-8479-4e88-821c-a3df9e565b2d"></label><label class="f"><span>صورة</span><input data-m="6" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="6" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="6" data-k="specs" rows="6">المحاور: 3 محاور، هيكل جانتري
+مسار X (موديل 96-60): 2591 مم
+مسار Y (موديل 96-60): 1575 مم
+أقصى مساحة (حسب الموزع): 3.66 × 1.52 × 0.15 م</textarea></label><button class="btn dan" data-mdel="6" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">فئة 1325 ATC (بتغيير عدة تلقائي)</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="7" data-k="name" type="text" value="فئة 1325 ATC (بتغيير عدة تلقائي)"></label><label class="f"><span>الماركة</span><input data-m="7" data-k="brand" type="text" value="عدة موردين"></label></div><label class="f"><span>النوع</span><select data-m="7" data-k="type"><option value="co2">ليزر CO2</option><option value="router" selected>راوتر CNC</option><option value="fiber">فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="7" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="7" data-k="source" type="text" dir="ltr" value="https://www.robotecnc.com/Produtcts/CNCROUTER/atcrou/2795.html"></label><label class="f"><span>صورة</span><input data-m="7" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="7" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="7" data-k="specs" rows="6">مساحة الشغل: 1300 × 2500 × 300 مم
+السبيندل: 9 كيلوواط HSD تبريد هوائي
+بدل العدة: تلقائي (8 عدد)
+التحكم: Syntec (نقل البرنامج بـ USB)</textarea></label><button class="btn dan" data-mdel="7" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">F1 Ultra</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="8" data-k="name" type="text" value="F1 Ultra"></label><label class="f"><span>الماركة</span><input data-m="8" data-k="brand" type="text" value="xTool"></label></div><label class="f"><span>النوع</span><select data-m="8" data-k="type"><option value="co2">ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber" selected>فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="8" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="8" data-k="source" type="text" dir="ltr" value="https://support.xtool.com/article/3036"></label><label class="f"><span>صورة</span><input data-m="8" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="8" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="8" data-k="specs" rows="6">الليزر: فايبر IR 20 واط (1064 نانومتر) + ديود 20 واط
+مساحة الشغل: 220 × 220 × 145 مم
+أقصى سرعة: 10,000 مم/ث
+الاستخدام: حفر وتعليم المعادن وقص المعادن الرقيقة</textarea></label><button class="btn dan" data-mdel="8" style="width:100%">حذف الماكينة</button></details><details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">فئة قص المعادن 3015 (Raycus)</summary><div class="row"><label class="f"><span>الاسم</span><input data-m="9" data-k="name" type="text" value="فئة قص المعادن 3015 (Raycus)"></label><label class="f"><span>الماركة</span><input data-m="9" data-k="brand" type="text" value="عدة موردين"></label></div><label class="f"><span>النوع</span><select data-m="9" data-k="type"><option value="co2">ليزر CO2</option><option value="router">راوتر CNC</option><option value="fiber" selected>فايبر ليزر</option></select></label><label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="9" data-k="mine" type="checkbox" style="width:auto"></label><label class="f"><span>رابط المصدر</span><input data-m="9" data-k="source" type="text" dir="ltr" value="https://www.raymaxmachinery.com/3015-raycus-1000w-1500w-2000w-fiber-laser-cutting-machine-best-price/"></label><label class="f"><span>صورة</span><input data-m="9" data-k="img" type="text" dir="ltr" value=""><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="9" style="display:none"></label></label><label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="9" data-k="specs" rows="6">مساحة الشغل: 3000 × 1500 مم
+القدرة: من 500 إلى 3000 واط
+الطول الموجي: 1064 نانومتر
+السُمك (ماكينات 1.5 إلى 60 كيلوواط): من 1 إلى 200 مم حسب القدرة والمعدن (مصدر آخر: stylecnc.com)</textarea></label><button class="btn dan" data-mdel="9" style="width:100%">حذف الماكينة</button></details><button class="btn gho" id="mAdd" style="width:100%;margin-top:8px">+ ماكينة جديدة</button></div></div>
+<div class="savebar on" id="bar"><div class="t">فيه تعديلات لسه متحفظتش</div><button class="btn pri">حفظ</button></div>
+</body></html>

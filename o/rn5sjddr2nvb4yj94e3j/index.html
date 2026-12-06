@@ -289,6 +289,7 @@ function render(){
     ['designs', 'التصاميم'],
     ['texts', 'النصوص والأسعار'],
     ['lib', 'المكتبة'],
+    ['mach', 'الماكينات'],
   ];
   $('app').innerHTML = `
   <header><div class="hd">
@@ -307,6 +308,7 @@ function render(){
   if (S.tab === 'site') renderSite();
   else if (S.tab === 'designs') renderDesigns();
   else if (S.tab === 'texts') renderTexts();
+  else if (S.tab === 'mach') renderMachines();
   else renderLib();
 }
 
@@ -478,6 +480,14 @@ function compressImage(file, maxW, quality){
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('الصيغة دي مش مدعومة')); };
     img.src = url;
   });
+}
+async function uploadAny(file, folder){
+  const blob = await compressImage(file, 1200, 0.85);
+  if (blob.size > 4.5 * 1024 * 1024) throw new Error('الصورة كبيرة أوي');
+  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+  const name = (folder || 'files/up/') + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6) + '.webp';
+  await ghPutBinary(name, b64, 'لوحة التحكم: صورة جديدة');
+  return name;
 }
 async function uploadImage(file, d){
   const blob = await compressImage(file, 1400, 0.82);
@@ -732,6 +742,7 @@ function renderSite(){
       else if (kind === 'num') inp = '<input data-p="' + path + '" type="number" step="0.005" value="' + esc(val) + '">';
       else if (kind === 'csv') inp = '<input data-p="' + path + '" data-csv="1" type="text" value="' + esc(Array.isArray(v) ? v.join('، ') : val) + '">';
       else inp = '<input data-p="' + path + '" type="text"' + ltr + ' value="' + esc(val) + '">';
+      if (/logoDark|logoLight|brand\.icon/.test(path)) inp += '<label class="btn gho s" style="margin-top:6px;display:inline-block">📷 ارفع صورة من الموبايل<input type="file" accept="image/*" data-up="' + path + '" style="display:none"></label>';
       h += '<label class="f"><span>' + esc(label) + '</span>' + inp + '</label>';
     });
     h += '</div>';
@@ -777,7 +788,7 @@ function renderSite(){
       '<div class="row"><label class="f"><span>العنوان</span><input data-sec="' + i + '" data-k="t" type="text" value="' + esc(x.t || '') + '"></label>' +
       '<label class="f"><span>السطر الصغير</span><input data-sec="' + i + '" data-k="s" type="text" value="' + esc(x.s || '') + '"></label></div>' +
       '<div class="row"><label class="f"><span>الرابط</span><input data-sec="' + i + '" data-k="href" type="text" dir="ltr" value="' + esc(x.href || '') + '"></label>' +
-      '<label class="f"><span>صورة</span><input data-sec="' + i + '" data-k="img" type="text" dir="ltr" value="' + esc(x.img || '') + '"></label></div>' +
+      '<label class="f"><span>صورة</span><input data-sec="' + i + '" data-k="img" type="text" dir="ltr" value="' + esc(x.img || '') + '"><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-up="sec:' + i + '" style="display:none"></label></label></div>' +
       '<button class="btn dan" data-secdel="' + i + '" style="width:100%">حذف الكارت</button></div>').join('') +
     '<button class="btn gho" id="secAdd" style="width:100%;margin-top:8px">+ كارت جديد</button></div>';
 
@@ -801,6 +812,18 @@ function bindSite(){
     else if (t.dataset.pg){ st.pages[t.dataset.pg] = st.pages[t.dataset.pg] || {}; st.pages[t.dataset.pg][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.sec != null){ const i = +t.dataset.sec; st.home3d.sections[i] = st.home3d.sections[i] || {}; st.home3d.sections[i][t.dataset.k] = t.value; markDirty('s'); }
   };
+  v.onchange = async e => {
+    const f = e.target;
+    if (!f || f.type !== 'file' || !f.dataset.up || !f.files || !f.files[0]) return;
+    const key = f.dataset.up;
+    try {
+      toast('بيرفع الصورة…');
+      const path = await uploadAny(f.files[0]);
+      if (key.indexOf('sec:') === 0) S.site.home3d.sections[+key.slice(4)].img = path;
+      else setP(S.site, key, path);
+      markDirty('s'); toast('الصورة اترفعت ✓'); renderSite();
+    } catch (err) { toast('مقدرتش أرفع: ' + err.message); }
+  };
   v.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.stpAdd){ S.site.texts = S.site.texts || {}; S.site.texts.steps = S.site.texts.steps || []; S.site.texts.steps.push({ t: 'خطوة جديدة', d: '' }); markDirty('s'); renderSite(); }
@@ -811,6 +834,66 @@ function bindSite(){
     else if (b.dataset.navdel != null){ S.site.nav.splice(+b.dataset.navdel, 1); markDirty('s'); renderSite(); }
     else if (b.id === 'secAdd'){ S.site.home3d.sections.push({ t: 'كارت جديد', s: '', href: '', icon: 'tool' }); markDirty('s'); renderSite(); }
     else if (b.dataset.secdel != null){ S.site.home3d.sections.splice(+b.dataset.secdel, 1); markDirty('s'); renderSite(); }
+  };
+}
+
+/* ---------- الماكينات (content.json) ---------- */
+function specText(m){ return (m.specs || []).map(x => (x.k || '') + ': ' + (x.v || '')).join('\n'); }
+function specParse(t){
+  return String(t || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const i = l.indexOf(':');
+    return i < 0 ? { k: l, v: '' } : { k: l.slice(0, i).trim(), v: l.slice(i + 1).trim() };
+  });
+}
+function renderMachines(){
+  const c = S.content; c.machinesRef = c.machinesRef || [];
+  let h = '<div class="card"><h2>ملاحظة تحت الماكينات</h2><label class="f"><span>النص اللي بيظهر تحت القايمة</span><textarea id="mn" rows="3">' + esc(c.machineNote || '') + '</textarea></label></div>';
+  h += '<div class="card"><h2>الماكينات (' + c.machinesRef.length + ')</h2><p class="hint">المواصفات: كل سطر «الاسم: القيمة».</p>';
+  c.machinesRef.forEach((m, i) => {
+    h += '<details style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><summary style="cursor:pointer;font-weight:900;font-size:14px">' + esc(m.name || ('ماكينة ' + (i + 1))) + '</summary>' +
+      '<div class="row"><label class="f"><span>الاسم</span><input data-m="' + i + '" data-k="name" type="text" value="' + esc(m.name || '') + '"></label>' +
+      '<label class="f"><span>الماركة</span><input data-m="' + i + '" data-k="brand" type="text" value="' + esc(m.brand || '') + '"></label></div>' +
+      '<label class="f"><span>النوع</span><select data-m="' + i + '" data-k="type">' +
+        ['co2', 'router', 'fiber'].map(t => '<option value="' + t + '"' + (m.type === t ? ' selected' : '') + '>' + ({co2:'ليزر CO2',router:'راوتر CNC',fiber:'فايبر ليزر'}[t]) + '</option>').join('') +
+      '</select></label>' +
+      '<label class="f"><span>ماكينة الورشة؟ (علم)</span><input data-m="' + i + '" data-k="mine" type="checkbox"' + (m.mine ? ' checked' : '') + ' style="width:auto"></label>' +
+      '<label class="f"><span>رابط المصدر</span><input data-m="' + i + '" data-k="source" type="text" dir="ltr" value="' + esc(m.source || '') + '"></label>' +
+      '<label class="f"><span>صورة</span><input data-m="' + i + '" data-k="img" type="text" dir="ltr" value="' + esc(m.img || '') + '"><label class="btn gho s" style="margin-top:6px;display:inline-block">📷 رفع صورة<input type="file" accept="image/*" data-mup="' + i + '" style="display:none"></label></label>' +
+      '<label class="f"><span>المواصفات (سطر لكل مواصفة: الاسم: القيمة)</span><textarea data-m="' + i + '" data-k="specs" rows="6">' + esc(specText(m)) + '</textarea></label>' +
+      '<button class="btn dan" data-mdel="' + i + '" style="width:100%">حذف الماكينة</button></details>';
+  });
+  h += '<button class="btn gho" id="mAdd" style="width:100%;margin-top:8px">+ ماكينة جديدة</button></div>';
+  $('view').innerHTML = h;
+  bindMachines();
+}
+function bindMachines(){
+  const v = $('view'); if (!v) return;
+  const mn = $('mn'); if (mn) mn.oninput = () => { S.content.machineNote = mn.value; markDirty('c'); };
+  v.oninput = e => {
+    const t = e.target;
+    if (t.dataset.m == null) return;
+    const m = S.content.machinesRef[+t.dataset.m];
+    if (!m) return;
+    if (t.dataset.k === 'mine') m.mine = t.checked;
+    else if (t.dataset.k === 'specs') m.specs = specParse(t.value);
+    else m[t.dataset.k] = t.value;
+    markDirty('c');
+  };
+  v.onchange = async e => {
+    const f = e.target;
+    if (f && f.type === 'file' && f.dataset.mup != null && f.files && f.files[0]){
+      try {
+        toast('بيرفع الصورة…');
+        const path = await uploadAny(f.files[0]);
+        S.content.machinesRef[+f.dataset.mup].img = path;
+        markDirty('c'); toast('الصورة اترفعت ✓'); renderMachines();
+      } catch (err) { toast('مقدرتش أرفع: ' + err.message); }
+    }
+  };
+  v.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'mAdd'){ S.content.machinesRef.push({ id: 'm' + Date.now().toString(36), type: 'co2', name: 'ماكينة جديدة', brand: '', mine: true, specs: [] }); markDirty('c'); renderMachines(); }
+    else if (b.dataset.mdel != null){ S.content.machinesRef.splice(+b.dataset.mdel, 1); markDirty('c'); renderMachines(); }
   };
 }
 
