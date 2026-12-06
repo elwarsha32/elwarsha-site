@@ -214,6 +214,15 @@ function renderLogin(err){
       </label>
       <button class="btn pri" id="go" style="width:100%">دخول</button>
       <p class="hint" style="margin-top:12px">الكود بيتخزن على الجهاز ده بس، ومش بيتبعت لأي مكان غير جيت هاب نفسه. لو ضاع، بيتغيّر من إعدادات جيت هاب في ثانية.</p>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-weight:900;font-size:14px">من فين أجيب الكود؟</summary>
+        <ol style="margin:10px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--muted);font-weight:700">
+          <li>افتح لينك الكود الآمن اللي جالك على واتساب من إنستنكت، من المتصفح (كروم أو سفاري) مش من جوّه واتساب لو الصفحة طلعت فاضية.</li>
+          <li>لو طلب منك تسجيل دخول، سجّل دخول في تطبيق إنستنكت الأول بنفس رقمك، وبعدين افتح اللينك تاني.</li>
+          <li>هتلاقي الكود مكتوب، اضغط «نسخ»، وارجع هنا وحطه في الخانة اللي فوق واضغط «دخول».</li>
+          <li>بعد أول مرة، الجهاز هيفضل داخل لوحده، ومش هتحتاج الكود تاني.</li>
+        </ol>
+      </details>
     </div>
   </div>`;
   $('go').onclick = async () => {
