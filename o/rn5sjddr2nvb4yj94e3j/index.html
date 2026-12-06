@@ -201,64 +201,18 @@ async function detectRoot(){
 
 /* ---------- تسجيل الدخول ---------- */
 function renderLogin(err){
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
   $('app').innerHTML = `
   <header><div class="hd">
     <div class="brand"><div class="mark">9</div><div><h1>لوحة التحكم</h1><div class="who">الورشة · تصميم وتنفيذ ليزر</div></div></div>
   </div></header>
-  <div class="login">
-    <div class="card">
-      <h1>دخول المالك</h1>
-      <p>الصفحة دي ليك لوحدك. حط كود الدخول (التوكن) اللي جالك في اللينك الآمن، وهيفضل محفوظ على موبايلك ومش هتحتاجه تاني.</p>
-      ${err ? `<div class="err">${esc(err)}</div>` : ''}
-      <label class="f"><span>كود الدخول</span>
-        <input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_… أو ghp_…">
-      </label>
-      <button class="btn pri" id="go" style="width:100%">دخول</button>
-      <p class="hint" style="margin-top:12px">الكود بيتخزن على الجهاز ده بس، ومش بيتبعت لأي مكان غير جيت هاب نفسه. لو ضاع، بيتغيّر من إعدادات جيت هاب في ثانية.</p>
-      <details style="margin-top:14px">
-        <summary style="cursor:pointer;font-weight:900;font-size:14px">من فين أجيب الكود؟</summary>
-        <ol style="margin:10px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--muted);font-weight:700">
-          <li>افتح لينك الكود الآمن اللي جالك على واتساب من إنستنكت، من المتصفح (كروم أو سفاري) مش من جوّه واتساب لو الصفحة طلعت فاضية.</li>
-          <li>لو طلب منك تسجيل دخول، سجّل دخول في تطبيق إنستنكت الأول بنفس رقمك، وبعدين افتح اللينك تاني.</li>
-          <li>هتلاقي الكود مكتوب، اضغط «نسخ»، وارجع هنا وحطه في الخانة اللي فوق واضغط «دخول».</li>
-          <li>بعد أول مرة، الجهاز هيفضل داخل لوحده، ومش هتحتاج الكود تاني.</li>
-        </ol>
-      </details>
-      <details style="margin-top:10px">
-        <summary style="cursor:pointer;font-weight:900;font-size:14px">مش قادر تجيب الكود من إنستنكت؟ اعمل واحد بنفسك</summary>
-        <ol style="margin:10px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--muted);font-weight:700">
-          <li>افتح جوجل كروم أو سفاري واكتب github.com، وسجّل دخول بحساب elwarsha32.</li>
-          <li>لو مش فاكر الباسورد: اضغط Forgot password? وهييجي كود على إيميل elwarsha32@gmail.com، حط الكود واختار باسورد جديد. متبعتش الباسورد لأي حد.</li>
-          <li>افتح اللينك ده: github.com/settings/tokens?type=beta واضغط Generate new token.</li>
-          <li>الاسم: elwarsha-admin، والمدة: سنة.</li>
-          <li>Repository access: Only select repositories → elwarsha-site.</li>
-          <li>Permissions → Repository permissions → Contents = Read and write.</li>
-          <li>اضغط Generate token، وانسخ الكود اللي بيبدأ بـ github_pat_ وحطه في الخانة اللي فوق.</li>
-          <li>ونفس الصفحة فيها توكن قديم اسمه «Elwarsha site admin panel» — امسحه عشان حسابك يبقى نضيف.</li>
-        </ol>
-      </details>
-    </div>
-  </div>`;
-  $('go').onclick = async () => {
-    const t = $('tok').value.trim();
-    if (!t) return;
-    $('go').disabled = true; $('go').textContent = 'بيتحقق…';
-    S.token = t;
-    try {
-      const u = await gh('/user');
-      S.user = u.login;
-      const r = await gh('/repos/' + REPO);
-      if (!r.permissions || !r.permissions.push) throw new Error('التوكن مالوش صلاحية كتابة على المستودع');
-      localStorage.setItem(LS_KEY, t);
-      await boot();
-    } catch(e){
-      S.token = ''; localStorage.removeItem(LS_KEY);
-      renderLogin(e.message);
-    }
-  };
+  <div class="login"><div class="card">
+    <h1>التعديل متوقف مؤقتًا</h1>
+    <p>الصفحة دي اتقفل فيها الدخول وحفظ الأكواد، عشان مفيش كود تعديل يتخزن على موقع منشور. الموقع نفسه شغال زي ما هو، ومفيش حاجة اتغيّرت فيه.</p>
+    <p class="hint">هيتفعّل تسجيل دخول أأمن قبل ما التعديل يرجع.</p>
+  </div></div>`;
 }
 
-/* ---------- تشغيل ---------- */
 async function boot(){
   $('app').innerHTML = '<div class="spin"><i></i>بيحمّل بيانات الموقع…</div>';
   try {
@@ -898,9 +852,7 @@ function bindMachines(){
 }
 
 (function start(){
-  const t = localStorage.getItem(LS_KEY);
-  if (t){ S.token = t; boot(); }
-  else renderLogin();
+  renderLogin();
 })();
 </script>
 </body>
