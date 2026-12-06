@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f172a">
+<title>لوحة التحكم · الورشة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f1f3f7; --card:#fff; --ink:#0f172a; --muted:#667085; --line:#e4e7ec;
+    --brand:#f97316; --brand-d:#ea580c; --blue:#2563eb; --green:#15803d; --red:#b91c1c;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Cairo','Noto Kufi Arabic',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.6}
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
+  header{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;
+    padding:12px 0;border-bottom:3px solid var(--brand)}
+  .hd{display:flex;align-items:center;gap:10px;justify-content:space-between;max-width:760px;margin:0 auto;padding:0 14px}
+  .hd .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .hd .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#f97316,#ea580c);
+    display:grid;place-items:center;font-weight:900;font-size:18px;flex:0 0 auto}
+  .hd h1{margin:0;font-size:17px;font-weight:900;white-space:nowrap}
+  .hd .who{font-size:11.5px;color:#cbd5e1;font-weight:700}
+  .hd .out{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;
+    border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:800}
+  .tabs{display:flex;gap:6px;overflow:auto;padding:10px 14px 0;max-width:760px;margin:0 auto}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;
+    font-weight:800;font-size:13.5px;color:#475467}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:14px;margin:12px 0}
+  .card h2{margin:0 0 10px;font-size:15px;font-weight:900}
+  .hint{font-size:12px;color:var(--muted);font-weight:600;margin:4px 0 10px}
+  label.f{display:block;margin:0 0 10px}
+  label.f span{display:block;font-size:12px;font-weight:800;color:#475467;margin-bottom:4px}
+  input[type=text],input[type=number],input[type=password],textarea,select{
+    width:100%;padding:10px 12px;border:1px solid #d0d5dd;border-radius:11px;background:#fff;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+  textarea{min-height:70px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:14px;background:#e9edf3;color:#344054}
+  .btn.pri{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+  .btn.dan{background:#fee4e2;color:#b42318}
+  .btn.gho{background:#fff;border:1px solid #d0d5dd}
+  .btn:disabled{opacity:.55}
+  .item{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:9px;margin:8px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .item:active{background:#fafbfc}
+  .th{width:74px;height:50px;border-radius:11px;background:#f2f4f7;border:1px solid #eaecf0;
+    object-fit:contain;flex:0 0 auto}
+  .it-b{flex:1;min-width:0}
+  .it-t{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it-m{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+  .pill.h{background:#fef0c7;color:#b54708}
+  .pill.p{background:#dcfce7;color:#15803d}
+  .search{display:flex;gap:8px;margin:12px 0 4px}
+  .search input{flex:1}
+  .add{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:900;white-space:nowrap}
+  .savebar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:#0f172a;color:#fff;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;
+    box-shadow:0 -8px 24px rgba(15,23,42,.18)}
+  .savebar.on{display:flex}
+  .savebar .t{flex:1;font-size:12.5px;font-weight:800;color:#e2e8f0}
+  .sheet{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:none}
+  .sheet.on{display:block}
+  .sheet-in{position:absolute;inset-inline:0;bottom:0;max-height:94vh;overflow:auto;background:#f7f8fa;
+    border-radius:20px 20px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+  .sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .sheet-hd b{font-size:16px;font-weight:900}
+  .x{border:0;background:#e9edf3;border-radius:10px;width:34px;height:34px;font-size:16px;font-weight:900}
+  .toast{position:fixed;inset-inline:0;bottom:76px;z-index:80;display:flex;justify-content:center;pointer-events:none}
+  .toast b{background:#0f172a;color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;
+    opacity:0;transform:translateY(8px);transition:.25s}
+  .toast.on b{opacity:1;transform:none}
+  .login{max-width:460px;margin:8vh auto;padding:0 14px}
+  .login .card{padding:20px}
+  .login h1{font-size:20px;margin:0 0 6px;font-weight:900}
+  .login p{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 14px}
+  .err{background:#fee4e2;color:#b42318;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:800;margin:10px 0}
+  .ok{background:#dcfce7;color:#15803d;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:800;margin:10px 0}
+  .empty{text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:26px 0}
+  .svc{display:grid;grid-template-columns:1fr;gap:8px;border:1px dashed #e4e7ec;border-radius:12px;padding:10px;margin:8px 0}
+  .thumb-lg{width:100%;max-height:190px;object-fit:contain;background:#f2f4f7;border:1px solid #eaecf0;border-radius:12px}
+  .sw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d0d5dd;border-radius:11px;padding:9px 12px;margin:0 0 10px}
+  .sw input{width:auto;transform:scale(1.25)}
+  .sw span{font-size:13px;font-weight:800;color:#344054}
+  .loadmore{display:block;width:100%;margin:10px 0;background:#fff;border:1px solid #d0d5dd;border-radius:12px;padding:11px;font-weight:900}
+  .spin{display:grid;place-items:center;padding:60px 0;color:var(--muted);font-weight:800;font-size:13px}
+  .spin i{width:26px;height:26px;border:3px solid #e4e7ec;border-top-color:var(--brand);border-radius:50%;
+    display:block;margin-bottom:10px;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:420px){ .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"><i></i>لحظة…</div></div>
+<div class="toast" id="toast"><b></b></div>
+
+<script>
+/* ============ لوحة تحكم موقع الورشة — صفحة واحدة، بدون سيرفر ============
+   كل حفظ = كوميت على مستودع الموقع عبر GitHub API.
+   الدخول بتوكن خاص بالمالك، بيتخزن على الجهاز بس.                        */
+
+const REPO = 'elwarsha32/elwarsha-site';
+const BRANCH = 'main';
+const API = 'https://api.github.com';
+const LS_KEY = 'ew_admin_token';
+
+const S = {
+  token: '', root: '../', user: '',
+  content: null, csha: null, files: null, fsha: null,
+  tab: 'designs', dirtyC: false, dirtyF: false,
+  q: '', lq: '', libLimit: 40, sheet: null, busy: false,
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+
+function toast(msg){
+  const t = $('toast'); t.querySelector('b').textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+/* ---------- base64 (UTF-8 آمن، بيتقطع على دفعات للملفات الكبيرة) ---------- */
+function b64encode(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '', CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin);
+}
+function b64decode(b64){
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opts){
+  opts = opts || {};
+  const r = await fetch(API + path, {
+    method: opts.method || 'GET',
+    headers: {
+      'Authorization': 'Bearer ' + S.token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  if (!r.ok) {
+    let msg = 'HTTP ' + r.status;
+    try { const j = await r.json(); if (j && j.message) msg = j.message; } catch(e){}
+    if (r.status === 401) msg = 'التوكن غلط أو انتهت صلاحيته';
+    if (r.status === 403) msg = 'التوكن مش معاه صلاحية تعديل (' + msg + ')';
+    if (r.status === 404) msg = 'مالقيتش المستودع أو الملف — راجع صلاحية التوكن';
+    const err = new Error(msg); err.status = r.status; throw err;
+  }
+  return r.json();
+}
+async function ghFile(path){
+  const d = await gh('/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH);
+  return { sha: d.sha, text: b64decode(d.content) };
+}
+async function ghPut(path, text, sha, message){
+  const body = { message: message, content: b64encode(text), branch: BRANCH };
+  if (sha) body.sha = sha;
+  const d = await gh('/repos/' + REPO + '/contents/' + path, { method: 'PUT', body: body });
+  return d.content ? d.content.sha : null;
+}
+async function ghPutBinary(path, b64, message){
+  const d = await gh('/repos/' + REPO + '/contents/' + path, { method: 'PUT', body: { message: message, content: b64, branch: BRANCH } });
+  return d.content ? d.content.sha : null;
+}
+async function ghDelete(path, sha, message){
+  await gh('/repos/' + REPO + '/contents/' + path, { method: 'DELETE', body: { message: message, sha: sha, branch: BRANCH } });
+}
+
+/* ---------- اكتشاف مكان الموقع (الجذر) ---------- */
+async function detectRoot(){
+  const tries = ['../', '../../', '../../../', './'];
+  for (const p of tries){
+    try {
+      const r = await fetch(p + 'content.json?x=' + Date.now());
+      if (r.ok){ const j = await r.json(); if (j && j.designs) return p; }
+    } catch(e){}
+  }
+  return '../';
+}
+
+/* ---------- تسجيل الدخول ---------- */
+function renderLogin(err){
+  $('app').innerHTML = `
+  <header><div class="hd">
+    <div class="brand"><div class="mark">9</div><div><h1>لوحة التحكم</h1><div class="who">الورشة · تصميم وتنفيذ ليزر</div></div></div>
+  </div></header>
+  <div class="login">
+    <div class="card">
+      <h1>دخول المالك</h1>
+      <p>الصفحة دي ليك لوحدك. حط كود الدخول (التوكن) اللي جالك في اللينك الآمن، وهيفضل محفوظ على موبايلك ومش هتحتاجه تاني.</p>
+      ${err ? `<div class="err">${esc(err)}</div>` : ''}
+      <label class="f"><span>كود الدخول</span>
+        <input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_… أو ghp_…">
+      </label>
+      <button class="btn pri" id="go" style="width:100%">دخول</button>
+      <p class="hint" style="margin-top:12px">الكود بيتخزن على الجهاز ده بس، ومش بيتبعت لأي مكان غير جيت هاب نفسه. لو ضاع، بيتغيّر من إعدادات جيت هاب في ثانية.</p>
+    </div>
+  </div>`;
+  $('go').onclick = async () => {
+    const t = $('tok').value.trim();
+    if (!t) return;
+    $('go').disabled = true; $('go').textContent = 'بيتحقق…';
+    S.token = t;
+    try {
+      const u = await gh('/user');
+      S.user = u.login;
+      const r = await gh('/repos/' + REPO);
+      if (!r.permissions || !r.permissions.push) throw new Error('التوكن مالوش صلاحية كتابة على المستودع');
+      localStorage.setItem(LS_KEY, t);
+      await boot();
+    } catch(e){
+      S.token = ''; localStorage.removeItem(LS_KEY);
+      renderLogin(e.message);
+    }
+  };
+}
+
+/* ---------- تشغيل ---------- */
+async function boot(){
+  $('app').innerHTML = '<div class="spin"><i></i>بيحمّل بيانات الموقع…</div>';
+  try {
+    S.root = await detectRoot();
+    if (!S.user){ const u = await gh('/user'); S.user = u.login; }
+    const [c, f] = await Promise.all([ghFile('content.json'), ghFile('files.json')]);
+    S.content = JSON.parse(c.text); S.csha = c.sha;
+    S.files = JSON.parse(f.text); S.fsha = f.sha;
+    S.dirtyC = S.dirtyF = false;
+    render();
+  } catch(e){
+    $('app').innerHTML = `<div class="login"><div class="card"><div class="err">${esc(e.message)}</div>
+      <button class="btn gho" onclick="logout()">رجوع</button></div></div>`;
+  }
+}
+function logout(){
+  localStorage.removeItem(LS_KEY); S.token = ''; S.content = null; S.files = null;
+  renderLogin();
+}
+window.logout = logout;
+
+/* ---------- الهيكل ---------- */
+function render(){
+  const tabs = [
+    ['designs', 'التصاميم'],
+    ['texts', 'النصوص والأسعار'],
+    ['lib', 'المكتبة'],
+  ];
+  $('app').innerHTML = `
+  <header><div class="hd">
+    <div class="brand"><div class="mark">9</div><div><h1>لوحة التحكم</h1>
+      <div class="who">${esc(S.user || '')} · متصل</div></div></div>
+    <button class="out" onclick="logout()">خروج</button>
+  </div></header>
+  <div class="tabs">${tabs.map(([k, t]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
+  <div class="wrap" id="view"></div>
+  <div class="savebar ${(S.dirtyC || S.dirtyF) ? 'on' : ''}" id="bar">
+    <div class="t">فيه تعديلات لسه متحفظتش</div>
+    <button class="btn pri" id="saveBtn">حفظ</button>
+  </div>`;
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; S.q = ''; render(); });
+  $('saveBtn').onclick = saveAll;
+  if (S.tab === 'designs') renderDesigns();
+  else if (S.tab === 'texts') renderTexts();
+  else renderLib();
+}
+
+function markDirty(which){
+  if (which === 'c') S.dirtyC = true; else S.dirtyF = true;
+  const bar = $('bar'); if (bar) bar.classList.add('on');
+}
+
+/* ---------- حفظ ---------- */
+async function saveAll(){
+  const btn = $('saveBtn');
+  btn.disabled = true; btn.textContent = 'بيحفظ…';
+  const parts = [];
+  try {
+    if (S.dirtyC){
+      S.csha = await ghPut('content.json', JSON.stringify(S.content, null, 1), S.csha, 'لوحة التحكم: تحديث بيانات الموقع');
+      S.dirtyC = false; parts.push('نصوص وأسعار');
+    }
+    if (S.dirtyF){
+      S.fsha = await ghPut('files.json', JSON.stringify(S.files), S.fsha, 'لوحة التحكم: تحديث المكتبة');
+      S.dirtyF = false; parts.push('مكتبة');
+    }
+    toast('اتحفظ ✓ ' + (parts.length ? parts.join(' و ') : '') + ' — الموقع بيتحدث خلال دقيقة');
+    render();
+  } catch(e){
+    toast('مقدرتش أحفظ: ' + e.message);
+    btn.disabled = false; btn.textContent = 'حفظ';
+  }
+}
+
+/* ---------- التصاميم ---------- */
+function renderDesigns(){
+  const list = S.content.designs || [];
+  const q = S.q.trim();
+  const shown = !q ? list : list.filter(d =>
+    String(d.num || '').includes(q) || (d.title || '').includes(q) || (d.cat || '').includes(q));
+  $('view').innerHTML = `
+  <div class="search">
+    <input id="dq" type="text" placeholder="ابحث برقم التصميم أو الاسم أو القسم" value="${esc(S.q)}">
+    <button class="add" id="addD">+ تصميم</button>
+  </div>
+  <div class="hint">${shown.length} تصميم${q ? ' مطابق للبحث' : ''} · دوس على أي تصميم تعدّله</div>
+  ${shown.map(d => {
+    const i = list.indexOf(d);
+    return `<div class="item" data-d="${i}">
+      <img class="th" loading="lazy" src="${esc(S.root + (d.preview || ''))}" alt="">
+      <div class="it-b">
+        <div class="it-t">${esc(d.title || 'بدون اسم')}${d.hidden ? '<span class="pill h">مخفي</span>' : ''}${d.price ? '<span class="pill p">' + esc(d.price) + '</span>' : ''}</div>
+        <div class="it-m">#${esc(d.num)} · ${esc(d.cat || '')} · ${esc(d.size || '')}</div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">مفيش نتائج</div>'}`;
+  $('dq').oninput = e => { S.q = e.target.value; renderDesigns(); $('dq').focus(); };
+  document.querySelectorAll('[data-d]').forEach(el => el.onclick = () => openDesign(Number(el.dataset.d)));
+  $('addD').onclick = addDesign;
+}
+
+function addDesign(){
+  const list = S.content.designs;
+  const maxNum = list.reduce((m, d) => Math.max(m, num(d.num)), 0);
+  const d = { id: 'd' + (maxNum + 1), num: maxNum + 1, title: '', cat: (S.content.cats || ['أشكال'])[0], desc: '',
+    size: '', preview: '', svg: '', dxf: '', zip: '', price: '', hidden: false,
+    added: new Date().toISOString().slice(0, 10), material: '', thickness: '', photo: '' };
+  list.unshift(d);
+  markDirty('c');
+  renderDesigns();
+  openDesign(0);
+}
+
+function openDesign(i){
+  const d = S.content.designs[i];
+  if (!d) return;
+  const cats = S.content.cats || [];
+  $('app').insertAdjacentHTML('beforeend', `
+  <div class="sheet on" id="sh"><div class="sheet-in">
+    <div class="sheet-hd"><b>تعديل التصميم #${esc(d.num)}</b><button class="x" id="shx">✕</button></div>
+    <div class="card">
+      <img class="thumb-lg" id="pv" src="${esc(S.root + (d.preview || ''))}" alt="">
+      <div class="row" style="margin-top:10px">
+        <label class="f"><span>صورة جديدة (من الموبايل)</span>
+          <input id="fImg" type="file" accept="image/*" style="display:none">
+          <button class="btn gho" id="fImgBtn" style="width:100%">اختار صورة من الموبايل</button>
+        </label>
+        <label class="f"><span>رقم التصميم</span><input id="fNum" type="number" value="${esc(d.num)}"></label>
+      </div>
+      <label class="f"><span>الاسم</span><input id="fTitle" type="text" value="${esc(d.title)}"></label>
+      <div class="row">
+        <label class="f"><span>القسم</span><select id="fCat">${cats.map(c => `<option ${c === d.cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+        <label class="f"><span>المقاس</span><input id="fSize" type="text" value="${esc(d.size)}" placeholder="108×19 سم"></label>
+      </div>
+      <label class="f"><span>الوصف</span><textarea id="fDesc">${esc(d.desc)}</textarea></label>
+      <div class="row">
+        <label class="f"><span>السعر (اتركه فاضي لو مش عايزه يظهر)</span><input id="fPrice" type="text" value="${esc(d.price)}" placeholder="250 ج"></label>
+        <label class="f"><span>الخامة</span><input id="fMat" type="text" value="${esc(d.material)}" placeholder="أكريليك 3 مم"></label>
+      </div>
+      <label class="f"><span>السُمك</span><input id="fThk" type="text" value="${esc(d.thickness)}" placeholder="3 مم"></label>
+      <div class="row">
+        <label class="f"><span>ملف SVG</span><input id="fSvg" type="text" dir="ltr" value="${esc(d.svg)}"></label>
+        <label class="f"><span>ملف DXF</span><input id="fDxf" type="text" dir="ltr" value="${esc(d.dxf)}"></label>
+      </div>
+      <label class="f"><span>ملف ZIP</span><input id="fZip" type="text" dir="ltr" value="${esc(d.zip)}"></label>
+      <div class="sw"><input id="fHid" type="checkbox" ${d.hidden ? 'checked' : ''}><span>مخفي من الموقع</span></div>
+      <div class="row">
+        <button class="btn pri" id="shSave">حفظ التعديل</button>
+        <button class="btn dan" id="shDel">حذف التصميم</button>
+      </div>
+    </div>
+  </div></div>`);
+  const close = () => { const s = $('sh'); if (s) s.remove(); };
+  $('shx').onclick = close;
+  $('sh').onclick = e => { if (e.target.id === 'sh') close(); };
+  $('fImgBtn').onclick = () => $('fImg').click();
+  $('fImg').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      toast('بيصغّر الصورة ويرفعها…');
+      const path = await uploadImage(f, d);
+      $('pv').src = S.root + path + '?x=' + Date.now();
+      $('pv').dataset.new = path;
+      toast('اترفعت ✓');
+    } catch(err){ toast('الرفع فشل: ' + err.message); }
+  };
+  $('shSave').onclick = () => {
+    d.num = num($('fNum').value) || d.num;
+    d.title = $('fTitle').value.trim();
+    d.cat = $('fCat').value;
+    d.size = $('fSize').value.trim();
+    d.desc = $('fDesc').value.trim();
+    d.price = $('fPrice').value.trim();
+    d.material = $('fMat').value.trim();
+    d.thickness = $('fThk').value.trim();
+    d.svg = $('fSvg').value.trim();
+    d.dxf = $('fDxf').value.trim();
+    d.zip = $('fZip').value.trim();
+    d.hidden = $('fHid').checked;
+    if ($('pv').dataset.new) d.preview = $('pv').dataset.new;
+    markDirty('c'); close(); renderDesigns(); toast('التعديل جاهز — دوس حفظ');
+  };
+  $('shDel').onclick = () => {
+    if (!confirm('تحذف التصميم «' + (d.title || d.num) + '» نهائي؟')) return;
+    const k = S.content.designs.indexOf(d);
+    S.content.designs.splice(k, 1);
+    markDirty('c'); close(); renderDesigns(); toast('اتشال — دوس حفظ');
+  };
+}
+
+/* ---------- رفع صورة ---------- */
+function compressImage(file, maxW, quality){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+      const w = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
+      const h = Math.max(1, Math.round((img.naturalHeight || maxW) * scale));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+      cx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b => b ? resolve(b) : reject(new Error('الصورة مش مقروءة')), 'image/webp', quality || 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('الصيغة دي مش مدعومة')); };
+    img.src = url;
+  });
+}
+async function uploadImage(file, d){
+  const blob = await compressImage(file, 1400, 0.82);
+  if (blob.size > 4.5 * 1024 * 1024) throw new Error('الصورة كبيرة أوي');
+  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+  const name = 'files/d/' + (d.num || Date.now()) + '-' + Math.random().toString(36).slice(2, 6) + '.webp';
+  await ghPutBinary(name, b64, 'لوحة التحكم: صورة التصميم ' + (d.num || ''));
+  return name;
+}
+
+/* ---------- النصوص والأسعار ---------- */
+function renderTexts(){
+  const c = S.content;
+  $('view').innerHTML = `
+  <div class="card">
+    <h2>الموقع</h2>
+    <label class="f"><span>عنوان الموقع (يظهر في التاب)</span><input id="tTitle" type="text" value="${esc(c.title)}"></label>
+    <label class="f"><span>الوصف تحت الاسم</span><input id="tSub" type="text" value="${esc(c.subtitle)}"></label>
+    <label class="f"><span>عنوان جوجل (SEO)</span><input id="tSeo" type="text" value="${esc(c.seoTitle)}"></label>
+    <label class="f"><span>وصف جوجل (SEO)</span><textarea id="tSeoD">${esc(c.seoDesc)}</textarea></label>
+  </div>
+  <div class="card">
+    <h2>التواصل</h2>
+    <label class="f"><span>رقم الواتساب اللي بتوصلك عليه الطلبات</span><input id="tWa" type="text" dir="ltr" value="${esc(c.whatsapp)}"></label>
+    <label class="f"><span>العنوان</span><input id="tAddr" type="text" value="${esc(c.contact.address || '')}"></label>
+    <label class="f"><span>مواعيد الشغل</span><input id="tHours" type="text" value="${esc(c.contact.hours || '')}"></label>
+    <label class="f"><span>يوتيوب</span><input id="tYt" type="text" dir="ltr" value="${esc(c.contact.youtube || '')}"></label>
+    <label class="f"><span>تيك توك</span><input id="tTt" type="text" dir="ltr" value="${esc(c.contact.tiktok || '')}"></label>
+    <label class="f"><span>لينك الخريطة</span><input id="tMap" type="text" dir="ltr" value="${esc(c.contact.maps || '')}"></label>
+  </div>
+  <div class="card">
+    <h2>الخدمات والأسعار</h2>
+    <div id="svcBox">${(c.services || []).map((s, i) => `
+      <div class="svc">
+        <label class="f"><span>اسم الخدمة</span><input data-sv="title" data-i="${i}" type="text" value="${esc(s.title)}"></label>
+        <label class="f"><span>الوصف</span><input data-sv="desc" data-i="${i}" type="text" value="${esc(s.desc)}"></label>
+        <div class="row">
+          <label class="f"><span>السعر</span><input data-sv="price" data-i="${i}" type="text" value="${esc(s.price || '')}" placeholder="من 100 ج / للمتر"></label>
+          <div style="display:flex;align-items:flex-end"><button class="btn dan" data-svdel="${i}" style="width:100%">حذف الخدمة</button></div>
+        </div>
+      </div>`).join('')}</div>
+    <button class="btn gho" id="svcAdd" style="width:100%;margin-top:8px">+ خدمة جديدة</button>
+  </div>
+  <div class="card">
+    <h2>أقسام التصاميم</h2>
+    <div id="catsBox">${(c.cats || []).map((cat, i) => `
+      <div class="row" style="margin-bottom:8px">
+        <input data-cat="${i}" type="text" value="${esc(cat)}">
+        <button class="btn dan" data-catdel="${i}">حذف</button>
+      </div>`).join('')}</div>
+    <button class="btn gho" id="catAdd" style="width:100%">+ قسم جديد</button>
+  </div>`;
+
+  const touch = () => { markDirty('c'); };
+  const bind = (id, fn) => { const el = $(id); if (el) el.oninput = () => { fn(el.value); touch(); }; };
+  bind('tTitle', v => S.content.title = v);
+  bind('tSub', v => S.content.subtitle = v);
+  bind('tSeo', v => S.content.seoTitle = v);
+  bind('tSeoD', v => S.content.seoDesc = v);
+  bind('tWa', v => S.content.whatsapp = v.replace(/\D/g, ''));
+  bind('tAddr', v => S.content.contact.address = v);
+  bind('tHours', v => S.content.contact.hours = v);
+  bind('tYt', v => S.content.contact.youtube = v);
+  bind('tTt', v => S.content.contact.tiktok = v);
+  bind('tMap', v => S.content.contact.maps = v);
+
+  document.querySelectorAll('[data-sv]').forEach(el => el.oninput = () => {
+    S.content.services[Number(el.dataset.i)][el.dataset.sv] = el.value; touch();
+  });
+  document.querySelectorAll('[data-svdel]').forEach(el => el.onclick = () => {
+    if (!confirm('تحذف الخدمة دي؟')) return;
+    S.content.services.splice(Number(el.dataset.svdel), 1); touch(); renderTexts();
+  });
+  $('svcAdd').onclick = () => {
+    S.content.services = S.content.services || [];
+    S.content.services.push({ id: 's' + (S.content.services.length + 1), title: '', desc: '', price: '' });
+    touch(); renderTexts();
+  };
+  document.querySelectorAll('[data-cat]').forEach(el => el.oninput = () => {
+    S.content.cats[Number(el.dataset.cat)] = el.value; touch();
+  });
+  document.querySelectorAll('[data-catdel]').forEach(el => el.onclick = () => {
+    if (!confirm('تحذف القسم ده من القائمة؟ (التصاميم اللي فيه مش هتتمسح)')) return;
+    S.content.cats.splice(Number(el.dataset.catdel), 1); touch(); renderTexts();
+  });
+  $('catAdd').onclick = () => { S.content.cats.push('قسم جديد'); touch(); renderTexts(); };
+}
+
+/* ---------- المكتبة ---------- */
+function renderLib(){
+  const items = S.files.items || [];
+  const cats = S.files.cats || [];
+  const q = S.lq.trim();
+  const catTitle = it => ((cats.find(c => c.id === it.cat) || {}).title || '');
+  const shown = !q ? items : items.filter(it =>
+    String(it.n || '').includes(q) || (it.title || '').includes(q) || catTitle(it).includes(q));
+  const page = shown.slice(0, S.libLimit);
+  $('view').innerHTML = `
+  <div class="search"><input id="lq" type="text" placeholder="ابحث في ${items.length} ملف (رقم أو اسم)" value="${esc(S.lq)}"></div>
+  <div class="hint">${shown.length} ملف${q ? ' مطابق' : ''} · بتظهر ${page.length}</div>
+  ${page.map(it => {
+    const i = items.indexOf(it);
+    const cat = (cats.find(c => c.id === it.cat) || {}).title || it.cat || '';
+    return `<div class="item" data-l="${i}">
+      <img class="th" loading="lazy" src="${esc(S.root + (it.preview || ''))}" alt="">
+      <div class="it-b">
+        <div class="it-t">${esc(it.title || ('ملف #' + it.n))}</div>
+        <div class="it-m">#${esc(it.n)} · ${esc(cat)}${it.size ? ' · ' + esc(it.size) : ''}</div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="empty">مفيش نتائج</div>'}
+  ${shown.length > page.length ? `<button class="loadmore" id="more">اعرض كمان ${Math.min(40, shown.length - page.length)}</button>` : ''}`;
+  $('lq').oninput = e => { S.lq = e.target.value; S.libLimit = 40; renderLib(); $('lq').focus(); };
+  document.querySelectorAll('[data-l]').forEach(el => el.onclick = () => openLib(Number(el.dataset.l)));
+  if ($('more')) $('more').onclick = () => { S.libLimit += 40; renderLib(); };
+}
+
+function openLib(i){
+  const it = S.files.items[i];
+  if (!it) return;
+  const cats = S.files.cats || [];
+  $('app').insertAdjacentHTML('beforeend', `
+  <div class="sheet on" id="sh"><div class="sheet-in">
+    <div class="sheet-hd"><b>ملف #${esc(it.n)}</b><button class="x" id="shx">✕</button></div>
+    <div class="card">
+      <img class="thumb-lg" src="${esc(S.root + (it.preview || ''))}" alt="">
+      <label class="f" style="margin-top:10px"><span>الاسم</span><input id="lTitle" type="text" value="${esc(it.title)}"></label>
+      <div class="row">
+        <label class="f"><span>القسم</span><select id="lCat">${cats.map(c => `<option value="${esc(c.id)}" ${c.id === it.cat ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select></label>
+        <label class="f"><span>المقاس</span><input id="lSize" type="text" value="${esc(it.size || '')}"></label>
+      </div>
+      <div class="row">
+        <button class="btn pri" id="shSave">حفظ التعديل</button>
+        <button class="btn dan" id="shDel">حذف الملف</button>
+      </div>
+      <p class="hint">حذف الملف بيشيله من قائمة المكتبة. ملفاته على الموقع بتفضل مكانها لحد ما تتمسح من المستودع.</p>
+    </div>
+  </div></div>`);
+  const close = () => { const s = $('sh'); if (s) s.remove(); };
+  $('shx').onclick = close;
+  $('sh').onclick = e => { if (e.target.id === 'sh') close(); };
+  $('shSave').onclick = () => {
+    it.title = $('lTitle').value.trim();
+    it.cat = $('lCat').value;
+    it.size = $('lSize').value.trim();
+    markDirty('f'); close(); renderLib(); toast('التعديل جاهز — دوس حفظ');
+  };
+  $('shDel').onclick = () => {
+    if (!confirm('تحذف الملف من المكتبة؟')) return;
+    S.files.items.splice(S.files.items.indexOf(it), 1);
+    markDirty('f'); close(); renderLib(); toast('اتشال — دوس حفظ');
+  };
+}
+
+/* ---------- بداية ---------- */
+(function start(){
+  const t = localStorage.getItem(LS_KEY);
+  if (t){ S.token = t; boot(); }
+  else renderLogin();
+})();
+</script>
+</body>
+</html>
