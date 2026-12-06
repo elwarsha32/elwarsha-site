@@ -660,6 +660,40 @@ const SITE_FIELDS = [
   ['home3d.speed','سرعة الدوران','الصفحة ثلاثية الأبعاد','num'],
   ['home3d.cardW','عرض الكارت','الصفحة ثلاثية الأبعاد','num'],
   ['home3d.cardH','طول الكارت','الصفحة ثلاثية الأبعاد','num'],
+  ['texts.priceAsk','بدل السعر لما مفيش سعر','نصوص عامة'],
+  ['texts.searchPlaceholder','نص خانة البحث','نصوص عامة'],
+  ['texts.allCat','كلمة «الكل»','نصوص عامة'],
+  ['texts.favCat','كلمة «المفضلة»','نصوص عامة'],
+  ['texts.noResults','نص «مفيش نتائج»','نصوص عامة'],
+  ['texts.more','نص «عرض المزيد»','نصوص عامة'],
+  ['texts.openTool','نص «فتح الأداة»','نصوص عامة'],
+  ['texts.services.ask','زر السعر في الخدمات','نصوص الأزرار'],
+  ['texts.services.waIntro','بداية رسالة الواتساب للخدمة','نصوص الأزرار'],
+  ['texts.design.order','زر «اطلب هذا التصميم»','نصوص الأزرار'],
+  ['texts.design.share','زر المشاركة','نصوص الأزرار'],
+  ['texts.design.similar','عنوان «تصاميم مشابهة»','نصوص الأزرار'],
+  ['texts.design.preview','عنوان «معاينة أولية»','نصوص الأزرار'],
+  ['texts.design.note','تنبيه تحت الملفات','نصوص الأزرار'],
+  ['texts.basket.ask','زر المفضلة','نصوص الأزرار'],
+  ['texts.contact.whatsapp','زر واتساب','نصوص الأزرار'],
+  ['texts.contact.youtube','زر يوتيوب','نصوص الأزرار'],
+  ['texts.contact.tiktok','زر تيك توك','نصوص الأزرار'],
+  ['texts.contact.map','زر الخريطة','نصوص الأزرار'],
+  ['texts.contact.waMsg','أول رسالة واتساب','نصوص الأزرار'],
+  ['texts.form.name','اسم الحقل: الاسم','نصوص الفورم'],
+  ['texts.form.type','اسم الحقل: نوع الطلب','نصوص الفورم'],
+  ['texts.form.designNo','اسم الحقل: رقم التصميم','نصوص الفورم'],
+  ['texts.form.size','اسم الحقل: المقاس','نصوص الفورم'],
+  ['texts.form.qty','اسم الحقل: الكمية','نصوص الفورم'],
+  ['texts.form.material','اسم الحقل: الخامة','نصوص الفورم'],
+  ['texts.form.link','اسم الحقل: الرابط','نصوص الفورم'],
+  ['texts.form.details','اسم الحقل: التفاصيل','نصوص الفورم'],
+  ['texts.form.submit','زر إرسال الطلب','نصوص الفورم'],
+  ['texts.form.types','أنواع الطلب (افصل بفاصلة)','نصوص الفورم','csv'],
+  ['texts.form.materials','الخامات (افصل بفاصلة)','نصوص الفورم','csv'],
+  ['texts.machineTypes.co2','اسم نوع: CO2','نصوص عامة'],
+  ['texts.machineTypes.router','اسم نوع: راوتر','نصوص عامة'],
+  ['texts.machineTypes.fiber','اسم نوع: فايبر','نصوص عامة'],
 ];
 const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
 function setP(o, p, v){
@@ -674,6 +708,7 @@ function renderSite(){
   st.brand = st.brand || {}; st.theme = st.theme || {}; st.seo = st.seo || {};
   st.cta = st.cta || {}; st.footer = st.footer || {}; st.pages = st.pages || {};
   st.home3d = st.home3d || {}; st.home3d.sections = st.home3d.sections || []; st.nav = st.nav || [];
+  st.texts = st.texts || {}; st.texts.steps = st.texts.steps || []; st.texts.tools = st.texts.tools || [];
 
   const groups = [];
   SITE_FIELDS.forEach(f => { let g = groups.find(x => x[0] === f[2]); if (!g){ g = [f[2], []]; groups.push(g); } g[1].push(f); });
@@ -688,6 +723,7 @@ function renderSite(){
       let inp;
       if (kind === 'color') inp = '<input data-p="' + path + '" type="color" value="' + (/^#[0-9a-f]{6}$/i.test(val) ? val : '#f5a623') + '">';
       else if (kind === 'num') inp = '<input data-p="' + path + '" type="number" step="0.005" value="' + esc(val) + '">';
+      else if (kind === 'csv') inp = '<input data-p="' + path + '" data-csv="1" type="text" value="' + esc(Array.isArray(v) ? v.join('، ') : val) + '">';
       else inp = '<input data-p="' + path + '" type="text"' + ltr + ' value="' + esc(val) + '">';
       h += '<label class="f"><span>' + esc(label) + '</span>' + inp + '</label>';
     });
@@ -697,6 +733,13 @@ function renderSite(){
   h += '<div class="card"><h2>القائمة العلوية</h2><p class="hint">كل لينك: النص اللي ظاهر، والرابط.</p><div>' +
     st.nav.map((n, i) => '<div class="row" style="margin-bottom:8px"><input data-nav="' + i + '" data-k="label" type="text" value="' + esc(n.label || '') + '" placeholder="النص"><div style="display:flex;gap:6px"><input data-nav="' + i + '" data-k="href" type="text" dir="ltr" value="' + esc(n.href || '') + '" placeholder="designs/"><button class="btn dan" data-navdel="' + i + '">×</button></div></div>').join('') +
     '</div><button class="btn gho" id="navAdd" style="width:100%">+ لينك جديد</button></div>';
+
+  const rowsEditor = (arr, attr, tpl, label) => '<div class="card"><h2>' + label + '</h2>' +
+    (arr || []).map((x, i) => '<div class="row" style="margin-bottom:8px"><input data-' + attr + '="' + i + '" data-k="t" type="text" value="' + esc(x.t || '') + '" placeholder="العنوان">' +
+      '<div style="display:flex;gap:6px"><input data-' + attr + '="' + i + '" data-k="d" type="text" value="' + esc(x.d || '') + '" placeholder="الوصف"><button class="btn dan" data-' + attr + 'del="' + i + '">×</button></div></div>').join('') +
+    '<button class="btn gho" data-' + attr + 'add="1" style="width:100%">+ إضافة</button></div>';
+  h += rowsEditor(st.texts && st.texts.steps, 'stp', null, 'خطوات «إزاي تطلب؟»');
+  h += rowsEditor(st.texts && st.texts.tools, 'tls', null, 'أدوات صفحة الأدوات');
 
   h += '<div class="card"><h2>الصفحات: العنوان والوصف</h2><p class="hint">العنوان بيظهر في التاب وفي جوجل، والمقدمة بتظهر جوّه الصفحة.</p>';
   Object.keys(st.pages).forEach(k => {
@@ -726,14 +769,24 @@ function bindSite(){
   const v = $('view'); if (!v) return;
   v.oninput = e => {
     const t = e.target, st = S.site;
-    if (t.dataset.p){ setP(st, t.dataset.p, t.value); markDirty('s'); }
+    if (t.dataset.p){
+      if (t.dataset.csv) setP(st, t.dataset.p, t.value.split(/[،,]/).map(x => x.trim()).filter(Boolean));
+      else setP(st, t.dataset.p, t.value);
+      markDirty('s');
+    }
+    else if (t.dataset.stp != null){ st.texts = st.texts || {}; st.texts.steps = st.texts.steps || []; const i = +t.dataset.stp; st.texts.steps[i] = st.texts.steps[i] || {}; st.texts.steps[i][t.dataset.k] = t.value; markDirty('s'); }
+    else if (t.dataset.tls != null){ st.texts = st.texts || {}; st.texts.tools = st.texts.tools || []; const i = +t.dataset.tls; st.texts.tools[i] = st.texts.tools[i] || {}; st.texts.tools[i][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.nav != null){ const i = +t.dataset.nav; st.nav[i] = st.nav[i] || {}; st.nav[i][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.pg){ st.pages[t.dataset.pg] = st.pages[t.dataset.pg] || {}; st.pages[t.dataset.pg][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.sec != null){ const i = +t.dataset.sec; st.home3d.sections[i] = st.home3d.sections[i] || {}; st.home3d.sections[i][t.dataset.k] = t.value; markDirty('s'); }
   };
   v.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'navAdd'){ S.site.nav.push({ label: 'لينك جديد', href: '' }); markDirty('s'); renderSite(); }
+    if (b.dataset.stpAdd){ S.site.texts = S.site.texts || {}; S.site.texts.steps = S.site.texts.steps || []; S.site.texts.steps.push({ t: 'خطوة جديدة', d: '' }); markDirty('s'); renderSite(); }
+    else if (b.dataset.stpDel != null){ S.site.texts.steps.splice(+b.dataset.stpDel, 1); markDirty('s'); renderSite(); }
+    else if (b.dataset.tlsAdd){ S.site.texts = S.site.texts || {}; S.site.texts.tools = S.site.texts.tools || []; S.site.texts.tools.push({ t: 'أداة جديدة', d: '' }); markDirty('s'); renderSite(); }
+    else if (b.dataset.tlsDel != null){ S.site.texts.tools.splice(+b.dataset.tlsDel, 1); markDirty('s'); renderSite(); }
+    else if (b.id === 'navAdd'){ S.site.nav.push({ label: 'لينك جديد', href: '' }); markDirty('s'); renderSite(); }
     else if (b.dataset.navdel != null){ S.site.nav.splice(+b.dataset.navdel, 1); markDirty('s'); renderSite(); }
     else if (b.id === 'secAdd'){ S.site.home3d.sections.push({ t: 'كارت جديد', s: '', href: '', icon: 'tool' }); markDirty('s'); renderSite(); }
     else if (b.dataset.secdel != null){ S.site.home3d.sections.splice(+b.dataset.secdel, 1); markDirty('s'); renderSite(); }
