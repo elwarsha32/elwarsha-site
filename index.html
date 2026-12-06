@@ -21,7 +21,7 @@
   html,body{height:100%;margin:0}
   body{
     background:
-      radial-gradient(1000px 620px at 50% 42%, #f5a62322, transparent 68%),
+      radial-gradient(1000px 620px at 50% 42%, var(--glow,#f5a62322), transparent 68%),
       radial-gradient(700px 420px at 85% 92%, #4a7bff12, transparent 70%),
       var(--bg);
     color:var(--tx);
@@ -85,8 +85,8 @@
 </head>
 <body>
 <div class="bar">
-  <a href="home.html">النسخة العادية</a>
-  <span class="brand"><img src="icons/wordmark-white.png" alt="الورشة">تصميم وقص وحفر بالليزر</span>
+  <a id="barLink" href="home.html">النسخة العادية</a>
+  <span class="brand"><img id="barLogo" src="icons/wordmark-white.png" alt="الورشة"><span id="barTag">تصميم وقص وحفر بالليزر</span></span>
 </div>
 
 <div class="stage" id="stage">
@@ -95,7 +95,7 @@
 </div>
 
 <div class="hint">
-  <p><b>اسحب</b> بالماوس أو بإصبعك تلف حوالين الورشة، <b>واضغط على أي كارت</b> يفتح صفحته.</p>
+  <p id="hintP"><b>اسحب</b> بالماوس أو بإصبعك تلف حوالين الورشة، <b>واضغط على أي كارت</b> يفتح صفحته.</p>
   <div class="dots" id="dots"></div>
 </div>
 
@@ -154,7 +154,7 @@
   }
 
   function paint() {
-    ring.style.transform = 'rotateX(5deg) rotateY(' + theta + 'deg)';
+    ring.style.transform = 'rotateX(' + (window.S3D_TILT || 5) + 'deg) rotateY(' + theta + 'deg)';
     const norm = ((-theta % 360) + 360) % 360;
     const active = Math.round(norm / STEP) % N;
     cards.forEach((c, i) => {

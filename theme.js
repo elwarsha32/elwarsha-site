@@ -77,6 +77,17 @@
       if (ft && s.footer && s.footer.text) ft.textContent = s.footer.text;
 
       var isCat = !!(document.body.dataset.cat);
+      if (isCat && s.catPages) {
+        var path = location.pathname, ks = Object.keys(s.catPages), hit = null, i2;
+        for (i2 = 0; i2 < ks.length; i2++) { if (path.indexOf('/' + ks[i2] + '/') >= 0) { hit = s.catPages[ks[i2]]; break; } }
+        if (hit) {
+          if (hit.title) document.title = hit.title;
+          meta('name', 'description', hit.desc);
+          var ch1 = document.querySelector('.pagehead h1'); if (ch1 && hit.h1) ch1.textContent = hit.h1;
+          var cp = document.querySelector('.pagehead p'); if (cp && hit.intro) cp.textContent = hit.intro;
+          var ccr = document.querySelector('.pagehead .crumb span'); if (ccr && hit.crumb) ccr.textContent = hit.crumb;
+        }
+      }
       var pg = isCat ? null : (s.pages || {})[key];   /* صفحات الأقسام ليها عناوينها الخاصة */
       if (pg) {
         if (pg.title) document.title = pg.title;
@@ -95,6 +106,18 @@
 
       var h = s.home3d || {};
       if (is3d) {
+        if (h.glow) {
+          var g = String(h.glow).replace('#', '');
+          if (g.length === 6) {
+            var r2 = parseInt(g.substr(0, 2), 16), g2 = parseInt(g.substr(2, 2), 16), b2 = parseInt(g.substr(4, 2), 16);
+            root.setProperty('--glow', 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',0.14)');
+          }
+        }
+        var bt = document.getElementById('barTag'); if (bt && h.tagline) bt.textContent = h.tagline;
+        var bl = document.getElementById('barLink');
+        if (bl) { if (h.barLink) bl.textContent = h.barLink; if (h.barLinkHref) bl.href = h.barLinkHref; }
+        var hp = document.getElementById('hintP'); if (hp && h.hint) hp.innerHTML = h.hint;
+        var lg = document.getElementById('barLogo'); if (lg && b.logoDark) lg.src = b.logoDark;
         if (h.cardW) root.setProperty('--card', h.cardW + 'px');
         if (h.cardH) root.setProperty('--cardh', h.cardH + 'px');
         var stage = document.getElementById('stage');
@@ -107,6 +130,7 @@
     if (!s) return;
     window.SITE = s;
     if (s.home3d && s.home3d.speed) window.S3D_SPEED = Number(s.home3d.speed) || 0.075;
+    if (s.home3d && s.home3d.tilt) window.S3D_TILT = Number(s.home3d.tilt) || 5;
     if (document.body) apply(s);
     else document.addEventListener('DOMContentLoaded', function () { apply(s); });
   }

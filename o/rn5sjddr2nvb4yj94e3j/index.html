@@ -660,6 +660,12 @@ const SITE_FIELDS = [
   ['home3d.speed','سرعة الدوران','الصفحة ثلاثية الأبعاد','num'],
   ['home3d.cardW','عرض الكارت','الصفحة ثلاثية الأبعاد','num'],
   ['home3d.cardH','طول الكارت','الصفحة ثلاثية الأبعاد','num'],
+  ['home3d.tilt','ميل الكروت (درجة)','الصفحة ثلاثية الأبعاد','num'],
+  ['home3d.glow','لون التوهج','الصفحة ثلاثية الأبعاد','color'],
+  ['home3d.tagline','النص جنب اللوجو','الصفحة ثلاثية الأبعاد'],
+  ['home3d.barLink','نص لينك «النسخة العادية»','الصفحة ثلاثية الأبعاد'],
+  ['home3d.barLinkHref','رابط النسخة العادية','الصفحة ثلاثية الأبعاد'],
+  ['home3d.hint','تعليمات السحب','الصفحة ثلاثية الأبعاد'],
   ['texts.priceAsk','بدل السعر لما مفيش سعر','نصوص عامة'],
   ['texts.searchPlaceholder','نص خانة البحث','نصوص عامة'],
   ['texts.allCat','كلمة «الكل»','نصوص عامة'],
@@ -709,6 +715,7 @@ function renderSite(){
   st.cta = st.cta || {}; st.footer = st.footer || {}; st.pages = st.pages || {};
   st.home3d = st.home3d || {}; st.home3d.sections = st.home3d.sections || []; st.nav = st.nav || [];
   st.texts = st.texts || {}; st.texts.steps = st.texts.steps || []; st.texts.tools = st.texts.tools || [];
+  st.catPages = st.catPages || {};
 
   const groups = [];
   SITE_FIELDS.forEach(f => { let g = groups.find(x => x[0] === f[2]); if (!g){ g = [f[2], []]; groups.push(g); } g[1].push(f); });
@@ -752,6 +759,19 @@ function renderSite(){
   });
   h += '</div>';
 
+  const cps = st.catPages || {};
+  h += '<div class="card"><h2>صفحات الأقسام (' + Object.keys(cps).length + ')</h2><p class="hint">لكل قسم: العنوان الكبير، المقدمة، وعنوان ووصف جوجل.</p>';
+  Object.keys(cps).forEach(k => {
+    const c = cps[k] || {};
+    h += '<details style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><summary style="cursor:pointer;font-weight:900;font-size:13px">' + esc(k) + '</summary>' +
+      '<label class="f"><span>العنوان الكبير</span><input data-cp="' + k + '" data-k="h1" type="text" value="' + esc(c.h1 || '') + '"></label>' +
+      '<label class="f"><span>المقدمة</span><input data-cp="' + k + '" data-k="intro" type="text" value="' + esc(c.intro || '') + '"></label>' +
+      '<label class="f"><span>كلمة المسار</span><input data-cp="' + k + '" data-k="crumb" type="text" value="' + esc(c.crumb || '') + '"></label>' +
+      '<label class="f"><span>عنوان جوجل</span><input data-cp="' + k + '" data-k="title" type="text" value="' + esc(c.title || '') + '"></label>' +
+      '<label class="f"><span>وصف جوجل</span><input data-cp="' + k + '" data-k="desc" type="text" value="' + esc(c.desc || '') + '"></label></details>';
+  });
+  h += '</div>';
+
   h += '<div class="card"><h2>كروت الصفحة ثلاثية الأبعاد</h2><p class="hint">ترتيب الكروت اللي بتلف حوالين الورشة. الصورة أو أيقونة (laser / tool / app / wa).</p>' +
     st.home3d.sections.map((x, i) => '<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px">' +
       '<div class="row"><label class="f"><span>العنوان</span><input data-sec="' + i + '" data-k="t" type="text" value="' + esc(x.t || '') + '"></label>' +
@@ -777,6 +797,7 @@ function bindSite(){
     else if (t.dataset.stp != null){ st.texts = st.texts || {}; st.texts.steps = st.texts.steps || []; const i = +t.dataset.stp; st.texts.steps[i] = st.texts.steps[i] || {}; st.texts.steps[i][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.tls != null){ st.texts = st.texts || {}; st.texts.tools = st.texts.tools || []; const i = +t.dataset.tls; st.texts.tools[i] = st.texts.tools[i] || {}; st.texts.tools[i][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.nav != null){ const i = +t.dataset.nav; st.nav[i] = st.nav[i] || {}; st.nav[i][t.dataset.k] = t.value; markDirty('s'); }
+    else if (t.dataset.cp){ st.catPages = st.catPages || {}; st.catPages[t.dataset.cp] = st.catPages[t.dataset.cp] || {}; st.catPages[t.dataset.cp][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.pg){ st.pages[t.dataset.pg] = st.pages[t.dataset.pg] || {}; st.pages[t.dataset.pg][t.dataset.k] = t.value; markDirty('s'); }
     else if (t.dataset.sec != null){ const i = +t.dataset.sec; st.home3d.sections[i] = st.home3d.sections[i] || {}; st.home3d.sections[i][t.dataset.k] = t.value; markDirty('s'); }
   };
