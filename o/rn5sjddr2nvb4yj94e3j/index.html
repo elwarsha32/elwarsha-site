@@ -223,6 +223,19 @@ function renderLogin(err){
           <li>بعد أول مرة، الجهاز هيفضل داخل لوحده، ومش هتحتاج الكود تاني.</li>
         </ol>
       </details>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;font-weight:900;font-size:14px">مش قادر تجيب الكود من إنستنكت؟ اعمل واحد بنفسك</summary>
+        <ol style="margin:10px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--muted);font-weight:700">
+          <li>افتح جوجل كروم أو سفاري واكتب github.com، وسجّل دخول بحساب elwarsha32.</li>
+          <li>لو مش فاكر الباسورد: اضغط Forgot password? وهييجي كود على إيميل elwarsha32@gmail.com، حط الكود واختار باسورد جديد. متبعتش الباسورد لأي حد.</li>
+          <li>افتح اللينك ده: github.com/settings/tokens?type=beta واضغط Generate new token.</li>
+          <li>الاسم: elwarsha-admin، والمدة: سنة.</li>
+          <li>Repository access: Only select repositories → elwarsha-site.</li>
+          <li>Permissions → Repository permissions → Contents = Read and write.</li>
+          <li>اضغط Generate token، وانسخ الكود اللي بيبدأ بـ github_pat_ وحطه في الخانة اللي فوق.</li>
+          <li>ونفس الصفحة فيها توكن قديم اسمه «Elwarsha site admin panel» — امسحه عشان حسابك يبقى نضيف.</li>
+        </ol>
+      </details>
     </div>
   </div>`;
   $('go').onclick = async () => {
