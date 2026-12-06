@@ -81,6 +81,7 @@
     .face .art img{padding:12px 8px 76px}
   }
 </style>
+<script src="theme.js"></script>
 </head>
 <body>
 <div class="bar">
@@ -100,7 +101,7 @@
 
 <script>
 (function(){
-  const SECTIONS = [
+  const SECTIONS = (window.SITE && window.SITE.home3d && window.SITE.home3d.sections && window.SITE.home3d.sections.length) ? window.SITE.home3d.sections : [
     {t:'التصاميم', s:'معرض التصاميم', href:'designs/', img:'files/d/141.webp'},
     {t:'ملفات القص', s:'مكتبة DXF و SVG', href:'files/', img:'files/x/islamic/islamic4_large_star12_circle_250.webp'},
     {t:'بارامتريك', s:'تصميم بأي مقاس', href:'files/param/', img:'files/x/param/param_hex_2.webp'},
@@ -172,7 +173,7 @@
       vel *= 0.94;
       if (Math.abs(vel) < 0.02) {
         vel = 0;
-        if (performance.now() - lastActive > 1500) theta += 0.075;
+        if (performance.now() - lastActive > 1500) theta += (window.S3D_SPEED || 0.075);
       }
       paint();
     }

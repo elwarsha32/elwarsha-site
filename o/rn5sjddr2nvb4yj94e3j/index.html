@@ -119,7 +119,8 @@ const LS_KEY = 'ew_admin_token';
 const S = {
   token: '', root: '../', user: '',
   content: null, csha: null, files: null, fsha: null,
-  tab: 'designs', dirtyC: false, dirtyF: false,
+  site: null, ssha: null, dirtyS: false,
+  tab: 'site', dirtyC: false, dirtyF: false,
   q: '', lq: '', libLimit: 40, sheet: null, busy: false,
 };
 
@@ -266,7 +267,9 @@ async function boot(){
     const [c, f] = await Promise.all([ghFile('content.json'), ghFile('files.json')]);
     S.content = JSON.parse(c.text); S.csha = c.sha;
     S.files = JSON.parse(f.text); S.fsha = f.sha;
-    S.dirtyC = S.dirtyF = false;
+    try { const sj = await ghFile('site.json'); S.site = JSON.parse(sj.text); S.ssha = sj.sha; }
+    catch(e){ S.site = null; S.ssha = null; }
+    S.dirtyC = S.dirtyF = S.dirtyS = false;
     render();
   } catch(e){
     $('app').innerHTML = `<div class="login"><div class="card"><div class="err">${esc(e.message)}</div>
@@ -282,6 +285,7 @@ window.logout = logout;
 /* ---------- الهيكل ---------- */
 function render(){
   const tabs = [
+    ['site', 'الموقع'],
     ['designs', 'التصاميم'],
     ['texts', 'النصوص والأسعار'],
     ['lib', 'المكتبة'],
@@ -294,19 +298,22 @@ function render(){
   </div></header>
   <div class="tabs">${tabs.map(([k, t]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
   <div class="wrap" id="view"></div>
-  <div class="savebar ${(S.dirtyC || S.dirtyF) ? 'on' : ''}" id="bar">
+  <div class="savebar ${(S.dirtyC || S.dirtyF || S.dirtyS) ? 'on' : ''}" id="bar">
     <div class="t">فيه تعديلات لسه متحفظتش</div>
     <button class="btn pri" id="saveBtn">حفظ</button>
   </div>`;
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; S.q = ''; render(); });
   $('saveBtn').onclick = saveAll;
-  if (S.tab === 'designs') renderDesigns();
+  if (S.tab === 'site') renderSite();
+  else if (S.tab === 'designs') renderDesigns();
   else if (S.tab === 'texts') renderTexts();
   else renderLib();
 }
 
 function markDirty(which){
-  if (which === 'c') S.dirtyC = true; else S.dirtyF = true;
+  if (which === 'c') S.dirtyC = true;
+  else if (which === 's') S.dirtyS = true;
+  else S.dirtyF = true;
   const bar = $('bar'); if (bar) bar.classList.add('on');
 }
 
@@ -323,6 +330,10 @@ async function saveAll(){
     if (S.dirtyF){
       S.fsha = await ghPut('files.json', JSON.stringify(S.files), S.fsha, 'لوحة التحكم: تحديث المكتبة');
       S.dirtyF = false; parts.push('مكتبة');
+    }
+    if (S.dirtyS){
+      S.ssha = await ghPut('site.json', JSON.stringify(S.site, null, 1), S.ssha, 'لوحة التحكم: تحديث إعدادات الموقع');
+      S.dirtyS = false; parts.push('إعدادات الموقع');
     }
     toast('اتحفظ ✓ ' + (parts.length ? parts.join(' و ') : '') + ' — الموقع بيتحدث خلال دقيقة');
     render();
@@ -622,6 +633,113 @@ function openLib(i){
 }
 
 /* ---------- بداية ---------- */
+
+/* ---------- إعدادات الموقع (site.json) ---------- */
+const SITE_FIELDS = [
+  ['brand.name','اسم الموقع','الهوية'],
+  ['brand.tagline','الوصف المختصر','الهوية'],
+  ['brand.mark','الحرف/الرقم في المربع','الهوية'],
+  ['brand.logoDark','اللوجو على خلفية غامقة (مسار الصورة)','الهوية'],
+  ['brand.logoLight','اللوجو على خلفية فاتحة','الهوية'],
+  ['brand.icon','أيقونة الموقع (favicon)','الهوية'],
+  ['theme.primary','اللون الأساسي','الألوان والخط','color'],
+  ['theme.bg','لون الخلفية','الألوان والخط','color'],
+  ['theme.text','لون النص','الألوان والخط','color'],
+  ['theme.muted','لون النص الباهت','الألوان والخط','color'],
+  ['theme.card','لون الكروت','الألوان والخط','color'],
+  ['theme.radius','استدارة الزوايا (مثال 16px)','الألوان والخط'],
+  ['theme.font','الخط','الألوان والخط'],
+  ['cta.label','نص زر «اطلب الآن»','الطلب والفوتر'],
+  ['cta.href','رابط زر الطلب','الطلب والفوتر'],
+  ['footer.text','نص الفوتر','الطلب والفوتر'],
+  ['seo.title','عنوان الموقع لمحركات البحث','محركات البحث'],
+  ['seo.desc','وصف الموقع لمحركات البحث','محركات البحث'],
+  ['seo.ogImage','صورة المشاركة','محركات البحث'],
+  ['seo.themeColor','لون شريط المتصفح','محركات البحث'],
+  ['seo.canonical','الرابط الأساسي','محركات البحث'],
+  ['home3d.speed','سرعة الدوران','الصفحة ثلاثية الأبعاد','num'],
+  ['home3d.cardW','عرض الكارت','الصفحة ثلاثية الأبعاد','num'],
+  ['home3d.cardH','طول الكارت','الصفحة ثلاثية الأبعاد','num'],
+];
+const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
+function setP(o, p, v){
+  const ks = p.split('.'); let t = o;
+  for (let i = 0; i < ks.length - 1; i++){ if (!t[ks[i]] || typeof t[ks[i]] !== 'object') t[ks[i]] = {}; t = t[ks[i]]; }
+  t[ks[ks.length - 1]] = v;
+}
+
+function renderSite(){
+  if (!S.site) S.site = {};
+  const st = S.site;
+  st.brand = st.brand || {}; st.theme = st.theme || {}; st.seo = st.seo || {};
+  st.cta = st.cta || {}; st.footer = st.footer || {}; st.pages = st.pages || {};
+  st.home3d = st.home3d || {}; st.home3d.sections = st.home3d.sections || []; st.nav = st.nav || [];
+
+  const groups = [];
+  SITE_FIELDS.forEach(f => { let g = groups.find(x => x[0] === f[2]); if (!g){ g = [f[2], []]; groups.push(g); } g[1].push(f); });
+
+  let h = '';
+  groups.forEach(g => {
+    h += '<div class="card"><h2>' + esc(g[0]) + '</h2>';
+    g[1].forEach(f => {
+      const path = f[0], label = f[1], kind = f[3];
+      const v = getP(st, path), val = v == null ? '' : String(v);
+      const ltr = /href|logo|icon|ogImage|canonical|font/i.test(path) ? ' dir="ltr"' : '';
+      let inp;
+      if (kind === 'color') inp = '<input data-p="' + path + '" type="color" value="' + (/^#[0-9a-f]{6}$/i.test(val) ? val : '#f5a623') + '">';
+      else if (kind === 'num') inp = '<input data-p="' + path + '" type="number" step="0.005" value="' + esc(val) + '">';
+      else inp = '<input data-p="' + path + '" type="text"' + ltr + ' value="' + esc(val) + '">';
+      h += '<label class="f"><span>' + esc(label) + '</span>' + inp + '</label>';
+    });
+    h += '</div>';
+  });
+
+  h += '<div class="card"><h2>القائمة العلوية</h2><p class="hint">كل لينك: النص اللي ظاهر، والرابط.</p><div>' +
+    st.nav.map((n, i) => '<div class="row" style="margin-bottom:8px"><input data-nav="' + i + '" data-k="label" type="text" value="' + esc(n.label || '') + '" placeholder="النص"><div style="display:flex;gap:6px"><input data-nav="' + i + '" data-k="href" type="text" dir="ltr" value="' + esc(n.href || '') + '" placeholder="designs/"><button class="btn dan" data-navdel="' + i + '">×</button></div></div>').join('') +
+    '</div><button class="btn gho" id="navAdd" style="width:100%">+ لينك جديد</button></div>';
+
+  h += '<div class="card"><h2>الصفحات: العنوان والوصف</h2><p class="hint">العنوان بيظهر في التاب وفي جوجل، والمقدمة بتظهر جوّه الصفحة.</p>';
+  Object.keys(st.pages).forEach(k => {
+    const p = st.pages[k] || {};
+    h += '<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b style="font-size:13px">' + esc(k) + '</b>' +
+      '<label class="f"><span>العنوان</span><input data-pg="' + k + '" data-k="title" type="text" value="' + esc(p.title || '') + '"></label>' +
+      '<label class="f"><span>الوصف</span><input data-pg="' + k + '" data-k="desc" type="text" value="' + esc(p.desc || '') + '"></label>' +
+      '<div class="row"><label class="f"><span>العنوان الكبير</span><input data-pg="' + k + '" data-k="h1" type="text" value="' + esc(p.h1 || '') + '"></label>' +
+      '<label class="f"><span>المقدمة</span><input data-pg="' + k + '" data-k="intro" type="text" value="' + esc(p.intro || '') + '"></label></div></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="card"><h2>كروت الصفحة ثلاثية الأبعاد</h2><p class="hint">ترتيب الكروت اللي بتلف حوالين الورشة. الصورة أو أيقونة (laser / tool / app / wa).</p>' +
+    st.home3d.sections.map((x, i) => '<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px">' +
+      '<div class="row"><label class="f"><span>العنوان</span><input data-sec="' + i + '" data-k="t" type="text" value="' + esc(x.t || '') + '"></label>' +
+      '<label class="f"><span>السطر الصغير</span><input data-sec="' + i + '" data-k="s" type="text" value="' + esc(x.s || '') + '"></label></div>' +
+      '<div class="row"><label class="f"><span>الرابط</span><input data-sec="' + i + '" data-k="href" type="text" dir="ltr" value="' + esc(x.href || '') + '"></label>' +
+      '<label class="f"><span>صورة</span><input data-sec="' + i + '" data-k="img" type="text" dir="ltr" value="' + esc(x.img || '') + '"></label></div>' +
+      '<button class="btn dan" data-secdel="' + i + '" style="width:100%">حذف الكارت</button></div>').join('') +
+    '<button class="btn gho" id="secAdd" style="width:100%;margin-top:8px">+ كارت جديد</button></div>';
+
+  $('view').innerHTML = h;
+  bindSite();
+}
+
+function bindSite(){
+  const v = $('view'); if (!v) return;
+  v.oninput = e => {
+    const t = e.target, st = S.site;
+    if (t.dataset.p){ setP(st, t.dataset.p, t.value); markDirty('s'); }
+    else if (t.dataset.nav != null){ const i = +t.dataset.nav; st.nav[i] = st.nav[i] || {}; st.nav[i][t.dataset.k] = t.value; markDirty('s'); }
+    else if (t.dataset.pg){ st.pages[t.dataset.pg] = st.pages[t.dataset.pg] || {}; st.pages[t.dataset.pg][t.dataset.k] = t.value; markDirty('s'); }
+    else if (t.dataset.sec != null){ const i = +t.dataset.sec; st.home3d.sections[i] = st.home3d.sections[i] || {}; st.home3d.sections[i][t.dataset.k] = t.value; markDirty('s'); }
+  };
+  v.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'navAdd'){ S.site.nav.push({ label: 'لينك جديد', href: '' }); markDirty('s'); renderSite(); }
+    else if (b.dataset.navdel != null){ S.site.nav.splice(+b.dataset.navdel, 1); markDirty('s'); renderSite(); }
+    else if (b.id === 'secAdd'){ S.site.home3d.sections.push({ t: 'كارت جديد', s: '', href: '', icon: 'tool' }); markDirty('s'); renderSite(); }
+    else if (b.dataset.secdel != null){ S.site.home3d.sections.splice(+b.dataset.secdel, 1); markDirty('s'); renderSite(); }
+  };
+}
+
 (function start(){
   const t = localStorage.getItem(LS_KEY);
   if (t){ S.token = t; boot(); }
